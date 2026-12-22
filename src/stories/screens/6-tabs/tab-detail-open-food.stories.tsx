@@ -27,6 +27,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "Tab detail — open food",
     render: () => (
         <AppShell
             title={editorTitle}

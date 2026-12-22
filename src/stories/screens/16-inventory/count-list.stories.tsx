@@ -17,6 +17,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "Count list",
     render: () => (
         <AppShell
             title="Inventory Counts"

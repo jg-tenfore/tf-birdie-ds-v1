@@ -23,6 +23,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "Screen overflow menu",
     render: () => (
         <AppShell
             title="Quick Order"

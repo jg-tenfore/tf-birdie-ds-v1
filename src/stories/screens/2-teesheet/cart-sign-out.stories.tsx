@@ -21,6 +21,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "Cart sign out",
     render: () => (
         <AppShell
             title="Cart Sign Out"

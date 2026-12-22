@@ -1,0 +1,86 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Banner, Code, DocButton, DocLink, DocPage, DocTable, Grid, NavCard, P, Pill, ScreenCard, Section, StatusPill, screen } from "../docs-kit/docs-kit";
+
+<Meta title="Start Here/Buck and Birdie" />
+
+<DocPage>
+
+<Banner
+  eyebrow="Buck and Birdie"
+  title="Buck is the back office. Birdie is the counter. Fox is the golfer."
+  pills={<><Pill tone="brand">Same TenFore green</Pill><Pill>Different component stacks</Pill><Pill>4 places V1 meets Buck</Pill></>}
+  actions={<><DocButton href="https://jg-tenfore.github.io/tf-buck-ds-v1/">Buck’s Storybook</DocButton><DocLink href="https://jg-tenfore.github.io/tf-fox-ds-v1/">Fox’s Storybook</DocLink></>}
+>
+  TenFore has three products that staff and golfers touch. <strong>Buck</strong> is the back office, in a browser, where a club’s managers set things up and run reports. <strong>Birdie</strong> is the point of sale at the counter and in the hand. <strong>Fox</strong> is the golfer’s own web app. Each has its own design system and Storybook.
+</Banner>
+
+<Section title="Three systems, one brand">
+<Grid cols={3}>
+  <NavCard eyebrow="Back office" title="Buck" href="https://jg-tenfore.github.io/tf-buck-ds-v1/" cta="Buck’s Storybook">
+    Managers, in a browser: setup, reports and lookups. Repo <Code>tf-buck-ds-v1</Code>.
+  </NavCard>
+  <NavCard eyebrow="Point of sale" title="Birdie" to="start-here-overview--overview" cta="Start Here">
+    Staff at the counter and on the handheld, all day. This Storybook, repo <Code>tf-birdie-ds-v1</Code>.
+  </NavCard>
+  <NavCard eyebrow="Golfer web" title="Fox" href="https://jg-tenfore.github.io/tf-fox-ds-v1/" cta="Fox’s Storybook">
+    Golfers booking and paying for themselves. Repo <Code>tf-fox-ds-v1</Code>.
+  </NavCard>
+</Grid>
+<div style={{ marginTop: 16 }}>
+<DocTable
+  widths={["22%", "39%", "39%"]}
+  columns={["", "Birdie", "Buck and Fox"]}
+  rows={[
+    ["Components", "Material UI v9, Emotion", "Untitled UI, Tailwind CSS, React Aria"],
+    ["Why", "Android tablets already speak Material Design, so patterns proven here keep their meaning on the device.", "Browser apps, mouse and keyboard first."],
+    ["Shared", "The TenFore brand green and its scale", "The same palette"],
+    ["Not shared", "None of the component code. Untitled UI, Tailwind and React Aria are never ported into Birdie.", "—"],
+  ]}
+/>
+</div>
+</Section>
+
+<Section title="Where Birdie V1 meets Buck" intro="Every place a V1 review touched Buck, newest first, with where it came from.">
+<DocTable
+  widths={["28%", "50%", "10%", "12%"]}
+  columns={["What", "What it means for the counter", "From", "Status"]}
+  rows={[
+    [<DocLink to="reviews-nov-11-rainchecks-the-opening-default-summary--overview">Buck’s rain check report can’t find a rain check by its ID</DocLink>, "Found on the Nov 11 call: searching an ID in Buck’s Reports, Credits, Rain Checks returns nothing; the customer’s name finds the same record. A Buck bug, not a Birdie design question. Recorded so it isn’t lost; it needs an owner.", "Nov 11", <StatusPill tone="open">Needs an owner</StatusPill>],
+    [<DocLink to="reviews-nov-2-bay-sheet-for-cody-nov-3-follow-up--overview">Clinics and coaching</DocLink>, "From the Nov 3 call: the coaching back end is to be built on Crane Web rather than Fox, and will probably need a coach and instructor flow in Buck. Justin drafts a first pass from the clinic designs; Jared scopes it after.", "Nov 3", <StatusPill tone="next" />],
+    [<DocLink to="reviews-aug-31-rainchecks-the-chosen-solution-summary--overview">Rainchecks without a trip to Buck</DocLink>, "The chosen redeem design puts a raincheck’s full history, including where it was spent, at the tender. The searchable listing gives the counter the lookup a manager used to open Buck for.", "Aug 31", <StatusPill tone="done">Chosen</StatusPill>],
+    [<DocLink to="reviews-aug-24-the-raincheck-nobody-can-find-summary--overview">The raincheck nobody can find</DocLink>, "The incident that started it: the tender hid a spent raincheck, so staff fetched a manager to look it up in Buck, who found it had been used at another course.", "Aug 24", <StatusPill tone="done" />],
+  ]}
+/>
+</Section>
+
+<Section title="See it on the counter">
+<Grid cols={3}>
+  <ScreenCard
+    src={screen("reviews-aug-24-the-raincheck-nobody-can-find-1-the-counter-moment--option-b")}
+    eyebrow="Aug 24"
+    title="The counter moment"
+    lookAt="the history a manager used to open Buck for, now at the tender."
+    links={[{ label: "The review", to: "reviews-aug-24-the-raincheck-nobody-can-find-summary--overview" }]}
+  />
+  <ScreenCard
+    src={screen("reviews-aug-31-rainchecks-the-chosen-solution-1-the-rain-tender--history")}
+    eyebrow="Aug 31 · chosen"
+    title="Available and History"
+    lookAt="a spent raincheck shown where it was spent, not hidden."
+    links={[{ label: "The review", to: "reviews-aug-31-rainchecks-the-chosen-solution-summary--overview" }]}
+  />
+  <ScreenCard
+    src={screen("prototypes-tablet-checkout--rain-check")}
+    eyebrow="As it ships"
+    title="The RAIN tender today"
+    lookAt="what the counter sees before any of the above."
+    links={[{ label: "Stories", to: "prototypes-tablet-checkout--rain-check" }]}
+  />
+</Grid>
+</Section>
+
+<P>
+  V1 doesn’t yet trace each counter area to the Buck screen that sets it up. If that mapping is wanted here, it starts from a pass through Buck’s Storybook, area by area.
+</P>
+
+</DocPage>

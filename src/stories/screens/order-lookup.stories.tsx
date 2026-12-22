@@ -27,6 +27,7 @@ type Story = StoryObj<typeof meta>;
 
 /** The screen as it opens — scope set to today's date and the signed-in course. */
 export const Search: Story = {
+    name: "Order Lookup",
     render: () => (
         <AppShell
             title="Order Lookup"

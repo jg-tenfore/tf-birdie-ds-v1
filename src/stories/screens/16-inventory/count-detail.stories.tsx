@@ -19,6 +19,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "Count detail",
     render: () => (
         <AppShell title="3484 - 78987" active="inventory" topBarRight={<RefreshAction withScanner />} actionBar={CountActionBar}>
             <InventoryCountDetail section="Accessories" lines={accessoriesCountLines} />

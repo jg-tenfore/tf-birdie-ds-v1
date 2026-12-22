@@ -18,6 +18,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "List view — course picker",
     render: () => (
         <TeeSheetScreen view="list" courseMenu={<CourseMenu />}>
             <TeeSheetListView rows={listRows} />

@@ -27,6 +27,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "Order notes dialog",
     render: () => (
         <>
             <AppShell title="Quick Order" active="quickorder" orderPanel={twoLineOrder} actionBar={<ActionButton>Back</ActionButton>}>

@@ -32,6 +32,7 @@ type Story = StoryObj<typeof meta>;
 
 /** Live — move the radios and watch the credit and the percentage follow. */
 export const Default: Story = {
+    name: "Create raincheck",
     render: function CreateRaincheckStory() {
         const [holesPlayed, setHolesPlayed] = useState(5);
         const [player, setPlayer] = useState("10314910");

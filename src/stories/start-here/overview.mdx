@@ -1,0 +1,196 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Code, DocButton, DocPage, DocTable, Grid, Hero, HeroScreen, NavCard, P, Pill, ScreenCard, Section, art, mobilePrototype, screen, tabletPrototype } from "../docs-kit/docs-kit";
+import { LATEST_REVIEW, REVIEWS, reviewTitle } from "./start-parts";
+
+<Meta title="Start Here/Overview" />
+
+<DocPage>
+
+<Hero
+  eyebrow="TenFore Birdie V1 design system"
+  title="Birdie as it ships, and the system it’s heading to."
+  art={art("hero-overview")}
+  pills={<><Pill>Counter terminal 1280×800</Pill><Pill>Handheld 402×797</Pill><Pill>{REVIEWS.length} dated reviews</Pill></>}
+  actions={<><DocButton href={tabletPrototype("#/teesheet")}>Open the tablet prototype</DocButton><DocButton variant="secondary" to="start-here-how-to-review--overview">How to review</DocButton></>}
+  screens={<>
+    <HeroScreen src={screen("prototypes-tablet-tee-sheet-grid-view--default")} label="Tablet · the tee sheet, as it ships" to="prototypes-tablet-tee-sheet-grid-view--default" />
+    <HeroScreen src={screen("prototypes-mobile-pro-shop--items-in-order")} frame="handheld" label="Handheld · an order in the Pro Shop" to="prototypes-mobile-pro-shop--items-in-order" />
+    <HeroScreen src={screen("prototypes-tablet-tee-sheet-tee-time-detail-foursome--default")} label="Tablet · a foursome’s tee time" to="prototypes-tablet-tee-sheet-tee-time-detail-foursome--default" />
+  </>}
+  footnote="Live screens from this Storybook, at the counter terminal’s and the handheld’s own sizes. Every customer, order and price is invented."
+>
+  Birdie is TenFore’s point of sale for golf courses: the pro shop, the tee sheet, the court and bay sheets, the restaurant and the jobs behind the counter. Birdie V1 is the app that ships today, captured screen by screen, plus the design system it should move towards.
+</Hero>
+
+<P>
+  <strong>Two things live here, and they look different on purpose.</strong> The <strong>Prototypes</strong> are a pixel-faithful replica of the shipping app, transcribed from screenshots: ALL CAPS buttons, 4px corners, slate bars. They record what staff use today and are never “improved”. The <strong>Design System</strong> is the target: 48dp touch targets, 16px body text, sentence-case buttons, brand green kept for the one action to take. Each has its own theme, and Storybook picks the right one for every story.
+</P>
+<P>
+  <strong>This is a specification, not the shipping app.</strong> Birdie will be built in Expo and React Native. This Storybook exists so layout, spacing, type, colour and interaction are settled and visible before they are translated to native. It runs on Material UI because Android tablets already speak Material Design, so a pattern proven here keeps its meaning on the device.
+</P>
+
+<div style={{ marginTop: 24 }}>
+<Grid cols={3}>
+  <NavCard eyebrow="The apps" title="Prototypes" to="start-here-prototypes--overview" cta="See the prototypes">
+    Four working apps over one store: V1 and V2, each on the tablet and the handheld. What each is and when to open it.
+  </NavCard>
+  <NavCard eyebrow="The rules" title="Style guide" to="start-here-style-guide--overview" cta="Read the style guide">
+    The 48dp floor, the 800px height budget, 16px type, sentence case, no hover, 8px gaps, and the two themes, each beside a real screen.
+  </NavCard>
+  <NavCard eyebrow="The hardware" title="Devices" to="start-here-devices--overview" cta="See the devices">
+    The landscape counter terminal and the handheld, and the other sizes the viewport toolbar checks against.
+  </NavCard>
+  <NavCard eyebrow="The plan" title="Process & roadmap" to="start-here-process-roadmap--overview" cta="See every round">
+    Every dated review from Aug 20 to Nov 12, and how a round of work goes from a call to a decision.
+  </NavCard>
+  <NavCard eyebrow="Your turn" title="How to review" to="start-here-how-to-review--overview" cta="Start reviewing">
+    Where reviews live, how to leave feedback, how to see a screen at device size, and why old links still work.
+  </NavCard>
+  <NavCard eyebrow="The latest review" title={reviewTitle(LATEST_REVIEW)} to={LATEST_REVIEW.id} cta="Open the latest">
+    {LATEST_REVIEW.body}
+  </NavCard>
+</Grid>
+</div>
+
+<Section title="Open the tablet, area by area" intro="Six places to start in the replica. Each card opens the stories here, or the same screen in the prototype.">
+<Grid cols={3}>
+  <ScreenCard
+    src={screen("prototypes-tablet-tee-sheet-grid-view--default")}
+    eyebrow="Tee Sheet"
+    title="The day, as a grid"
+    links={[
+      { label: "Stories", to: "prototypes-tablet-tee-sheet-grid-view--default" },
+      { label: "Open in the prototype", href: tabletPrototype("#/teesheet") },
+    ]}
+  >
+    Times in a grid, leagues and blocks in their own colours, and the list, multi-course and back-9 views beside it.
+  </ScreenCard>
+  <ScreenCard
+    src={screen("prototypes-tablet-pro-shop-items-in-order--default")}
+    eyebrow="Pro Shop"
+    title="The register"
+    links={[
+      { label: "Stories", to: "prototypes-tablet-pro-shop-items-in-order--default" },
+      { label: "Open in the prototype", href: tabletPrototype("#/proshop") },
+    ]}
+  >
+    The order panel on the left, the device’s tile grid on the right, and the slate action bar along the bottom.
+  </ScreenCard>
+  <ScreenCard
+    src={screen("prototypes-tablet-checkout--credit")}
+    eyebrow="Checkout"
+    title="Taking payment"
+    links={[
+      { label: "Stories", to: "prototypes-tablet-checkout--credit" },
+      { label: "Open in the prototype", href: tabletPrototype("#/pay") },
+    ]}
+  >
+    Credit, cash, gift card, rain check, check and member charge, one story each.
+  </ScreenCard>
+  <ScreenCard
+    src={screen("prototypes-tablet-bay-sheet--bay-sheet")}
+    eyebrow="Bay Sheet"
+    title="Bays through the day"
+    links={[
+      { label: "Stories", to: "prototypes-tablet-bay-sheet--bay-sheet" },
+      { label: "The V2 rebuild", to: "reviews-oct-30-bay-sheet-summary--overview" },
+    ]}
+  >
+    The shipping bay sheet. Its rebuild against the Oct 30 PRD lives in Reviews and in the V2 prototype.
+  </ScreenCard>
+  <ScreenCard
+    src={screen("prototypes-tablet-tabs-tab-detail--default")}
+    eyebrow="Restaurant"
+    title="A tab"
+    links={[
+      { label: "Stories", to: "prototypes-tablet-tabs-tab-detail--default" },
+      { label: "Open in the prototype", href: tabletPrototype("/tabs/t-4128") },
+    ]}
+  >
+    Tabs, Tables, Quick Order, Reservations, Orders & Tips and the Table Chart, under the Restaurant heading.
+  </ScreenCard>
+  <ScreenCard
+    src={screen("prototypes-tablet-global-nav-navigation-drawer--open")}
+    eyebrow="Global Nav"
+    title="The flyout drawer"
+    links={[
+      { label: "Stories", to: "prototypes-tablet-global-nav-navigation-drawer--open" },
+      { label: "Every tablet screen", to: "prototypes-tablet-screen-index--overview" },
+    ]}
+  >
+    The hamburger opens every destination: Pro Shop, Restaurant, then the rest, in the shipping app’s order.
+  </ScreenCard>
+</Grid>
+</Section>
+
+<Section title="Where things are" intro="Five folders in the sidebar, in this order.">
+<Grid cols={3}>
+  <NavCard eyebrow="1 · You are here" title="Start Here">
+    This page, the prototypes, the style guide, devices, process and roadmap, how to review, Buck and Birdie, and every deep link.
+  </NavCard>
+  <NavCard eyebrow="2" title="Prototypes" to="prototypes-tablet-screen-index--overview" cta="Tablet screen index">
+    The shipping app, one story per screen and state: <strong>Tablet</strong> and <strong>Mobile</strong> by nav area, and <strong>Flows</strong> for the journeys that cross screens (rainchecks, refunds, clinics, gift cards, memberships).
+  </NavCard>
+  <NavCard eyebrow="3" title="Design System" to="design-system-styles-colors--palette" cta="See the colours">
+    Styles (colours, type, spacing, radius, touch targets, icons, logos), the MUI components grouped by purpose, and the prototype seam.
+  </NavCard>
+  <NavCard eyebrow="4" title="Reviews" to={LATEST_REVIEW.id} cta="Open the latest">
+    One folder per round, newest first, named by date. Each opens on a Summary of what was asked, what was drawn and what was decided.
+  </NavCard>
+  <NavCard eyebrow="5" title="Archive" to="archive-rainchecks-record-and-register-3-the-credit-on-the-record--default" cta="See the archive">
+    Earlier concepts kept as a record, such as the raincheck credit on the customer record and redeeming at the register.
+  </NavCard>
+</Grid>
+</Section>
+
+<Section title="Try the prototypes" intro="Separate Vite apps, built from the same components as these stories. One store under all four, so a sale rung up on any of them is the same object.">
+<Grid cols={3}>
+  <NavCard eyebrow="V1 · Tablet" title="The counter terminal" href={tabletPrototype("#/teesheet")} cta="Open V1 on the tablet">
+    Frozen at the shape it ships today, so V2 can be compared screen for screen. Sign in with any four digits.
+  </NavCard>
+  <NavCard eyebrow="V1 · Handheld" title="The same app, in one hand" href={mobilePrototype("#/proshop")} cta="Open V1 on the handheld">
+    A real re-layout at 402×797, not the tablet squeezed: bottom navigation instead of an order panel beside the content.
+  </NavCard>
+  <NavCard eyebrow="V2 · Tablet" title="Where new work lands" href={tabletPrototype("#/baysheet", "v2")} cta="Open V2 on the tablet">
+    The bay sheet rebuilt against the Oct 30 PRD, plus Clinics, Gift card reload, Memberships and Refunds from the Pro Shop.
+  </NavCard>
+  <NavCard eyebrow="All four" title="Prototypes" to="start-here-prototypes--overview" cta="What each one is">
+    V1 and V2 on both devices: what is in each, what differs, and how the Prototypes folder in the sidebar maps to them.
+  </NavCard>
+  <NavCard eyebrow="Links" title="Every screen has an address" to="start-here-deep-links--overview" cta="Every deep link">
+    The prototypes use hash routes like <Code>#/teesheet/7:10 AM</Code>. Same path on the tablet and the handheld.
+  </NavCard>
+  <NavCard eyebrow="Locally" title="Run it yourself">
+    <Code>npm run storybook</Code> for this Storybook, <Code>npm run dev:app</Code> for the prototypes (four entries: <Code>/</Code>, <Code>/mobile.html</Code>, <Code>/v2.html</Code>, <Code>/v2-mobile.html</Code>).
+  </NavCard>
+</Grid>
+</Section>
+
+<Section title="The constraint that shapes everything" intro="From this repo’s own rules. The Style guide shows each one beside a screen.">
+<DocTable
+  widths={["24%", "76%"]}
+  columns={["Constraint", "Rule"]}
+  rows={[
+    [<strong>Fingers, not cursors</strong>, "Nothing tappable is under 48dp. Primary actions are 56, tender keys 64, irreversible actions 80. Hover is never load-bearing."],
+    [<strong>Wide, not tall</strong>, "800px of height is the scarce resource. Chrome takes 136 of it; panels scroll inside, the page never does."],
+    [<strong>Glanceable</strong>, "Body text starts at 16px, buttons are sentence case, and the brand green is kept for the one action to take."],
+    [<strong>Not responsive</strong>, "The counter terminal is a landscape tablet with no portrait layout and no hamburger collapse. The handheld is a second layout, not a breakpoint."],
+  ]}
+/>
+</Section>
+
+<Section title="For engineering">
+<Grid cols={3}>
+  <NavCard eyebrow="Theme" title="The theme is the deliverable" to="design-system-styles-touch-targets--sizes" cta="Touch targets">
+    <Code>src/theme/birdie-theme.ts</Code> makes a plain Button 56dp, a plain IconButton 48dp and a plain TextField 56dp. When this goes to Expo, the theme ports first.
+  </NavCard>
+  <NavCard eyebrow="Two themes" title="Replica and target, never mixed">
+    Stories under <Code>src/stories/screens/</Code>, or with <Code>parameters.replica</Code>, render on <Code>appReplicaTheme</Code>. Everything else gets <Code>birdieTheme</Code>. Stories never wrap their own ThemeProvider.
+  </NavCard>
+  <NavCard eyebrow="Stack" title="What it is built on" href="https://github.com/jg-tenfore/tf-birdie-ds-v1/blob/main/CLAUDE.md" cta="CLAUDE.md">
+    React 19, TypeScript, Material UI v9 with Emotion and CSS theme variables, Storybook 10, Vite. Files are kebab-case; raw values live in <Code>src/theme/tokens.ts</Code>.
+  </NavCard>
+</Grid>
+</Section>
+
+</DocPage>

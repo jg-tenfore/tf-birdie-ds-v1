@@ -4,6 +4,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import { ThemeProvider, useColorScheme } from "@mui/material/styles";
 import type { Preview } from "@storybook/react-vite";
 
+import { AutoDocsPage } from "../src/stories/design-system/ds-docs/auto-docs-page";
 import { appReplicaTheme } from "../src/theme/app-replica-theme";
 import { birdieTheme } from "../src/theme/birdie-theme";
 import { devices } from "../src/theme/tokens";
@@ -55,6 +56,10 @@ const preview: Preview = {
         // Fullscreen is the right default for a POS system: nearly every story is
         // a panel, a rail, or a whole screen that needs the real device canvas.
         layout: "fullscreen",
+
+        // Design System component pages get v2's DS template (header, primary story at size,
+        // usage, stories, props); every other docs page falls back to Storybook's default.
+        docs: { page: AutoDocsPage },
 
         viewport: { options: viewportOptions },
 

@@ -1,0 +1,173 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Banner, Callout, Code, DocButton, DocLink, DocPage, Grid, NavCard, NumberedRow, P, Pill, ScreenCard, Section, mobilePrototype, screen, tabletPrototype } from "../docs-kit/docs-kit";
+import { LATEST_REVIEW, PinNote, REVIEWS, reviewTitle } from "./start-parts";
+
+<Meta title="Start Here/How to review" />
+
+<DocPage>
+
+<Banner
+  eyebrow="How to review"
+  title="Open the review’s Summary, click through its screens, and answer its question."
+  pills={<><Pill>Reviews live in Reviews</Pill><Pill>Summary first</Pill><Pill>Send a link</Pill></>}
+  actions={<><DocButton to={LATEST_REVIEW.id}>Open the latest review</DocButton><DocButton variant="secondary" href={tabletPrototype("#/teesheet")}>Open the tablet prototype</DocButton></>}
+>
+  You’re judging whether a screen works at a busy counter: whether the next step is obvious, whether it says what happened to the money, whether it holds on the device, and whether the words are the ones staff use. Every round has a question; the Summary says what it is.
+</Banner>
+
+<Section title="Set up">
+<NumberedRow
+  items={[
+    { title: "Start at the Summary", body: <>Each round is a folder in <strong>Reviews</strong>, newest first, named by date and subject. It opens on a <strong>Summary</strong>: the words that started it, the options, and what is still to decide.</> },
+    { title: "Click through the options", body: "Under the Summary, each option has its screens, one state per story, and an end-to-end run you can click through like the app." },
+    { title: "Compare with what ships", body: <>Open the same screen under <strong>Prototypes</strong>, or in the V1 prototype, to see what staff use today. V2 is where chosen designs are built.</> },
+  ]}
+/>
+</Section>
+
+<Section title="Where reviews live" intro={`${REVIEWS.length} rounds so far. The three newest:`}>
+<Grid cols={3}>
+  {REVIEWS.slice(-3).reverse().map((r) => (
+    <ScreenCard key={r.id} src={screen(r.shot)} eyebrow={r.date} title={r.name} links={[{ label: "Open the Summary", to: r.id }]}>
+      {r.body}
+    </ScreenCard>
+  ))}
+</Grid>
+<P>
+  Every round, oldest first, is on <DocLink to="start-here-process-roadmap--overview">Process & roadmap</DocLink>.
+</P>
+</Section>
+
+<Section title="The screens to know first" intro="If you’re new to Birdie, click through these in the V1 prototype before reading a review. They cover most of a day at the counter.">
+<Grid cols={3}>
+  <ScreenCard
+    src={screen("prototypes-tablet-tee-sheet-grid-view--default")}
+    badge="1"
+    eyebrow="Tablet · Tee Sheet"
+    title="The day on the tee sheet"
+    lookAt="whether you can tell who is booked, paid and blocked at a glance."
+    links={[
+      { label: "Open the prototype", href: tabletPrototype("#/teesheet") },
+      { label: "Stories", to: "prototypes-tablet-tee-sheet-grid-view--default" },
+    ]}
+  />
+  <ScreenCard
+    src={screen("prototypes-tablet-tee-sheet-tee-time-detail-foursome--default")}
+    badge="2"
+    eyebrow="Tablet · Tee Sheet"
+    title="A foursome’s tee time"
+    lookAt="the row of actions per player: which ones are red, and which one is green."
+    links={[
+      { label: "Open the prototype", href: tabletPrototype("/teesheet/7:10 AM") },
+      { label: "Stories", to: "prototypes-tablet-tee-sheet-tee-time-detail-foursome--default" },
+    ]}
+  />
+  <ScreenCard
+    src={screen("prototypes-tablet-pro-shop-items-in-order--default")}
+    badge="3"
+    eyebrow="Tablet · Pro Shop"
+    title="An order in the Pro Shop"
+    lookAt="the order panel on the left, the tiles, and the bar along the bottom."
+    links={[
+      { label: "Open the prototype", href: tabletPrototype("#/proshop") },
+      { label: "Stories", to: "prototypes-tablet-pro-shop-items-in-order--default" },
+    ]}
+  />
+  <ScreenCard
+    src={screen("prototypes-tablet-checkout--credit")}
+    badge="4"
+    eyebrow="Tablet · Checkout"
+    title="Taking payment"
+    lookAt="the tenders, and what the screen says once the money is taken."
+    links={[
+      { label: "Open the prototype", href: tabletPrototype("#/pay") },
+      { label: "Stories", to: "prototypes-tablet-checkout--credit" },
+    ]}
+  />
+  <ScreenCard
+    src={screen("prototypes-tablet-customer-search-customer-record--default")}
+    badge="5"
+    eyebrow="Tablet · Customer Search"
+    title="A customer’s record"
+    lookAt="what a manager would otherwise go to the back office for."
+    links={[
+      { label: "Open the prototype", href: tabletPrototype("/customersearch/458336") },
+      { label: "Stories", to: "prototypes-tablet-customer-search-customer-record--default" },
+    ]}
+  />
+  <ScreenCard
+    src={screen("prototypes-mobile-checkout--credit")}
+    frame="handheld"
+    badge="6"
+    eyebrow="Handheld · Checkout"
+    title="Payment on the handheld"
+    lookAt="what the phone keeps from the tablet, and what it gives up."
+    links={[
+      { label: "Open the prototype", href: mobilePrototype("#/proshop") },
+      { label: "Stories", to: "prototypes-mobile-checkout--credit" },
+    ]}
+  />
+</Grid>
+<Callout title="Opening a prototype link:">
+  <PinNote />
+</Callout>
+</Section>
+
+<Section title="What to look at on each screen">
+<Grid cols={3}>
+  <NavCard eyebrow="Flow" title="Is the next step obvious?">
+    With a foursome waiting at the counter, can you get from the tee time to paid without hunting?
+  </NavCard>
+  <NavCard eyebrow="Money" title="Does it say what happened?">
+    A raincheck that was spent should say where. A refund should say what is left. The Aug 24 incident started with a screen that said nothing.
+  </NavCard>
+  <NavCard eyebrow="Device" title="Does it hold at 1280×800?">
+    And on the handheld at 402×797. Anything cut off, cramped or scrolling the whole page?
+  </NavCard>
+  <NavCard eyebrow="Touch" title="Can you hit it with a finger?">
+    48dp at the least, 8px between targets, and the costly actions the biggest. Nothing should need a hover.
+  </NavCard>
+  <NavCard eyebrow="Words" title="Are these the words staff use?">
+    Labels, buttons and messages. On Oct 21 a fill count gave way to how many dates are still open, because the count told Weston nothing.
+  </NavCard>
+  <NavCard eyebrow="Back office" title="Should Buck own this?" to="start-here-buck-and-birdie--overview" cta="Buck and Birdie">
+    If the counter is asking for something a manager set up once, say so.
+  </NavCard>
+</Grid>
+</Section>
+
+<Section title="See a screen at device size">
+<Grid cols={2}>
+  <NavCard eyebrow="In Storybook" title="The viewport toolbar" to="start-here-devices--overview" cta="Devices">
+    Every story opens at its device’s size: tablet stories at 1280×800, handheld stories at 402×797. The viewport toolbar switches to the other tablet sizes to check a layout.
+  </NavCard>
+  <NavCard eyebrow="In the prototype" title="Size the window" href={tabletPrototype("#/teesheet")} cta="Open the tablet prototype">
+    The prototype fills the browser window. Size the window to 1280×800, or use the browser’s device toolbar at 402×797 for <Code>mobile.html</Code>.
+  </NavCard>
+</Grid>
+</Section>
+
+<Section title="Leaving feedback" intro="Name the screen, then say one of three things.">
+<Grid cols={3}>
+  <NavCard eyebrow="Say" title="Keep">
+    This works as drawn.
+  </NavCard>
+  <NavCard eyebrow="Say" title="Change">
+    What’s wrong and what you’d expect instead. Point at the exact piece.
+  </NavCard>
+  <NavCard eyebrow="Say" title="Choose">
+    Which option, and why. If it’s a mix, which part from which. A screenshot or a short recording helps.
+  </NavCard>
+</Grid>
+<Callout title="Send a link, not a description.">
+  Every story has its own address: copy it from the address bar and it opens that exact screen and state for whoever you send it to. Prototype screens have addresses too (<DocLink to="start-here-deep-links--overview">every deep link</DocLink>). Bring it to the next call or send it to Justin; its words are what the next round’s Summary quotes.
+</Callout>
+</Section>
+
+<Section title="Old links still work" intro="The sidebar was regrouped on Dec 22, 2026, which changed every story’s address.">
+<P>
+  A link shared before then, in Linear, Slack or email, still opens the right page. A small script runs before Storybook reads the address and forwards any of about six hundred old addresses to where that page lives now. The old Introduction page forwards to Start Here › Overview. Nothing needs updating by hand; if an old link ever lands on the wrong page, send it to Justin.
+</P>
+</Section>
+
+</DocPage>

@@ -43,4 +43,4 @@ type Story = StoryObj<typeof meta>;
  * overflow sheet — four date buttons on one row leaves the date 180px and puts
  * the two chevrons a mis-tap apart.
  */
-export const CourtSheet: Story = { name: "Court sheet", render: () => <MobileCourtSheet /> };
+export const CourtSheet: Story = { render: () => <MobileCourtSheet /> };

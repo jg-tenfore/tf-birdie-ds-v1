@@ -34,6 +34,7 @@ type Story = StoryObj<typeof meta>;
  * row of headings over empty space.
  */
 export const NoTippablePayments: Story = {
+    name: "Orders & Tips",
     render: () => (
         <AppShell
             title="Orders & Tips"

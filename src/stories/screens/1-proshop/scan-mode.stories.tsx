@@ -18,6 +18,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "Scan Mode on",
     render: () => (
         <AppShell
             title="Pro Shop Order"

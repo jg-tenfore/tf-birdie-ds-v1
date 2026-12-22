@@ -1,0 +1,74 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Banner, Callout, Code, DocPage, DocTable, P, Pill, Section, SubHead } from "../docs-kit/docs-kit";
+import { BAY_SHEET_DIALOG_LINKS, DeepLink, PrototypeLinks } from "../SiteLink";
+import { PinNote, RouteStyles, RouteTable, routeAreas, routeCount, v2OnlyCount } from "./start-parts";
+
+<Meta title="Start Here/Deep links" />
+
+<DocPage>
+
+<RouteStyles />
+
+<div className="sh-routes">
+
+<Banner
+  eyebrow="Deep links"
+  title="Every screen in the prototypes has its own address."
+  pills={<><Pill tone="brand">{routeCount} routes</Pill><Pill>Same path on tablet and handheld</Pill><Pill>{v2OnlyCount} on the V2 tablet only</Pill></>}
+>
+  The address bar tracks the screen you’re on, so copying it shares that screen: a tee time, a player’s edit form, a tab, a customer’s record. Back and Forward step through screens the way you’d expect.
+</Banner>
+
+<Section title="The four prototypes" intro="The same scheme works on all of them. Paths are identical on the tablet and the handheld: #/teesheet/7:10 AM is the same tee time on either.">
+<PrototypeLinks />
+<Callout tone="amber" title="Sign in first.">
+  <PinNote />
+</Callout>
+<P>
+  Links use a <Code>#</Code> hash. GitHub Pages serves static files with no fallback, so a path like <Code>…/prototype/teesheet</Code> would 404. A hash never reaches the server, so the same link works on Pages, on the dev server and from a local copy. An address the app doesn’t know goes to <Code>#/signin</Code>.
+</P>
+</Section>
+
+<Section title="Every route, by area" intro="Each link opens the V1 tablet (or the V2 tablet, for routes only V2 has). A route with a parameter shows a working example against the sample data, and its pattern underneath.">
+{routeAreas().map((a) => (
+  <div key={a} style={{ marginBottom: 24 }}>
+    <SubHead>{a}</SubHead>
+    <RouteTable area={a} />
+  </div>
+))}
+</Section>
+
+<Section title="The V2 bay sheet’s dialogs" intro="Every dialog on the rebuilt bay sheet has an address of its own. V2 tablet only.">
+<DocTable
+  widths={["45%", "55%"]}
+  columns={["Link", "Opens"]}
+  rows={BAY_SHEET_DIALOG_LINKS.map((l) => [<DeepLink to="v2-tablet" hash={l.hash} />, l.opens])}
+/>
+</Section>
+
+<Section title="Worth copying">
+<P>Each opens the prototype in a new tab.</P>
+<ul>
+  <li><DeepLink hash="/teesheet/7:10 AM" /> a foursome’s tee time</li>
+  <li><DeepLink hash="/teesheet/7:10 AM/0/raincheck" /> issuing a raincheck from the first player</li>
+  <li><DeepLink hash="/teesheet/7:10 AM/0/cartsignout" /> signing out a cart</li>
+  <li><DeepLink hash="/coursheet/Tennis Court 1/6:00 AM" /> a court booking</li>
+  <li><DeepLink hash="/tabs/t-4128" /> an open tab</li>
+  <li><DeepLink hash="/customersearch/458336" /> a customer’s record</li>
+  <li><DeepLink to="v1-mobile" hash="/teesheet" /> the tee sheet on the handheld</li>
+  <li><DeepLink to="v2-tablet" hash="/baysheet/reservation/r-7" /> a standing lesson on the V2 bay sheet</li>
+</ul>
+</Section>
+
+<Section title="Two limits, on purpose">
+<P>
+  <strong>The store lives in the tab.</strong> The prototypes keep everything in memory, with no server behind them. A new tab starts empty and signed out, which is why a link lands on the PIN pad. Inside one tab, changing the address keeps the store, so the cart you built is still there.
+</P>
+<P>
+  <strong>An order isn’t in the address.</strong> A cart is far too big for a link, so a link restores the screen, not your line items. Payment (<Code>#/pay</Code>) takes the cart as it stands, so ring something up first.
+</P>
+</Section>
+
+</div>
+
+</DocPage>

@@ -21,6 +21,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "List view — tee time menu",
     render: () => (
         <TeeSheetScreen view="list">
             <TeeSheetListView rows={listRowsWithCartKey} slotMenu={<SlotSettingsMenu />} />

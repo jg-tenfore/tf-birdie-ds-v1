@@ -1,0 +1,43 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Banner, Callout, DocLink, DocPage, Pill, Section } from "../docs-kit/docs-kit";
+import { FlowSections, FlowsNote, FlowsTable, flowCounts } from "./flows-overview";
+
+<Meta title="Prototypes/Flows/Overview" />
+
+<DocPage>
+
+<Banner
+    eyebrow="Prototypes · Flows"
+    title="Five journeys, end to end"
+    pills={
+        <>
+            <Pill tone="brand">{flowCounts()}</Pill>
+            <Pill>Rainchecks</Pill>
+            <Pill>Refunds</Pill>
+            <Pill>Clinics</Pill>
+            <Pill>Gift Cards</Pill>
+            <Pill>Memberships</Pill>
+        </>
+    }
+    actions={<DocLink to="prototypes-tablet-screen-index--overview">Every tablet screen, by area</DocLink>}
+>
+    The tablet screens strung together into the five jobs that cross several of them: give a raincheck and spend it, refund an order, sell a
+    clinic, a gift card or a membership. Each journey has its own overview, its steps as stories, and a live end-to-end story you can click
+    through.
+</Banner>
+
+<Section title="At a glance">
+    <FlowsNote />
+    <FlowsTable />
+</Section>
+
+<Section title="Opening a route">
+    <Callout title="A deep link starts at the PIN pad">
+        A route opened in a fresh tab lands on sign-in first: type any four digits (1234 works). After sign-in the app goes to Pro Shop, not
+        to the link, so click the route again in that same tab. Refunds, Clinics and Memberships open on the V2 tablet, where they were built.
+    </Callout>
+</Section>
+
+<FlowSections />
+
+</DocPage>

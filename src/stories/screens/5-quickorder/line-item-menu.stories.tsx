@@ -22,6 +22,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "Line item menu",
     render: () => (
         <AppShell
             title="Quick Order"

@@ -40,6 +40,6 @@ type Story = StoryObj<typeof meta>;
 
 /** Start on the **Memberships** tile in the Pro Shop grid. */
 export const SellAMembership: Story = {
-    name: "Sell a membership",
+    name: "End to end",
     render: () => <MembershipJourney />,
 };

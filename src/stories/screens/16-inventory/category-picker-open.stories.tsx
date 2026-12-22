@@ -19,6 +19,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "Category picker open",
     render: () => (
         <Box sx={{ position: "relative", height: "100vh" }}>
             <AppShell

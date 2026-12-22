@@ -33,6 +33,7 @@ type Story = StoryObj<typeof meta>;
  * with 0.
  */
 export const OpenShift: Story = {
+    name: "Shift",
     render: () => (
         <AppShell
             title="Shift"

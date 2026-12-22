@@ -59,5 +59,6 @@ type Story = StoryObj<typeof meta>;
  * tidy up a background.
  */
 export const Search: Story = {
+    name: "Order Lookup",
     render: () => <MobileOrderLookup />,
 };

@@ -34,5 +34,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "1 — Booking with a raincheck",
     render: () => <TeeTimeDetailScreen detail={detailFoursome} />,
 };

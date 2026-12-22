@@ -19,6 +19,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "Search results",
     render: () => (
         <AppShell title="Customer Search" active="customersearch" topBarRight={AddCustomerAction}>
             <CustomerSearchField value="weston" />

@@ -37,7 +37,6 @@ type Story = StoryObj<typeof meta>;
  * 6:00 AM open. Both pager arrows are greyed because there is only one page.
  */
 export const CourtSheet: Story = {
-    name: "Court sheet",
     render: () => (
         <AppShell
             title="Court Sheet"

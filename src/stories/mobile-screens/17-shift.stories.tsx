@@ -54,6 +54,6 @@ type Story = StoryObj<typeof meta>;
  * defect is preserved rather than quietly fixed.
  */
 export const OpenShift: Story = {
-    name: "Open shift",
+    name: "Shift",
     render: () => <MobileShift />,
 };

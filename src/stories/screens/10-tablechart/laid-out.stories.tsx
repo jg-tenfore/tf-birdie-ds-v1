@@ -26,6 +26,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "Laid out",
     render: () => (
         <AppShell title="Table Chart" active="tablechart" topBarRight={newTableAction} actionBar={<ChartActionBar room="Main Dining" />}>
             <TableChartRoom room="bigroom" label="Main Dining" selectedId="t15" />

@@ -17,6 +17,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "Items in order",
     render: () => (
         <AppShell
             title="Pro Shop Order"

@@ -16,5 +16,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "Tee time detail — open time",
     render: () => <TeeTimeDetailScreen detail={detailEmpty} />,
 };

@@ -19,6 +19,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "Back 9 view — front and back",
     render: () => (
         <TeeSheetScreen view="back9">
             <TeeSheetBackNineView />
