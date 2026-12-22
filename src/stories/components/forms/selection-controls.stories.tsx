@@ -24,6 +24,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  */
 const meta = {
     title: "Design System/Components/Forms/Selection Controls",
+    tags: ["autodocs"],
     component: Checkbox,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Checkbox>;

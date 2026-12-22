@@ -26,6 +26,17 @@ export const DocPage = ({ title, intro, children }: { title: string; intro?: Rea
     </Box>
 );
 
+/**
+ * A Design System › Styles reference sheet: the sections only. The page's title and intro are the
+ * docs template's banner (`ds-docs/content/design-system-styles-*.tsx`), so the sheet doesn't
+ * repeat them; on its own in the canvas it reads as a plain token sheet.
+ */
+export const Sheet = ({ children }: { children: ReactNode }) => (
+    <Box sx={{ p: 4, bgcolor: "background.default", minHeight: "100%" }}>
+        <Stack spacing={5}>{children}</Stack>
+    </Box>
+);
+
 export const DocSection = ({ title, note, children }: { title: string; note?: ReactNode; children: ReactNode }) => (
     <Stack spacing={2}>
         <Stack spacing={0.5}>

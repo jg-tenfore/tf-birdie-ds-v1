@@ -19,6 +19,7 @@ import { radius, touchTarget } from "@/theme/tokens";
  */
 const meta = {
     title: "Design System/Components/Actions/Toggle Button",
+    tags: ["autodocs"],
     component: ToggleButtonGroup,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof ToggleButtonGroup>;

@@ -24,12 +24,13 @@ import { touchTarget } from "@/theme/tokens";
  * List, Checkbox, and Buttons. It's a genuinely good fit for landscape: two
  * full-height panes side by side is a layout a phone can't do at all.
  *
- * Used in Birdie for back-office assignment (which items route to which printer,
- * which employees are on a shift). Never in a selling flow — it's a
- * considered, two-handed interaction.
+ * No Birdie screen uses it yet (the usage scan finds none). If one does, it fits
+ * back-office assignment (which items route to which printer, which employees
+ * are on a shift), never a selling flow: it's a considered, two-handed interaction.
  */
 const meta = {
     title: "Design System/Components/Forms/Transfer List",
+    tags: ["autodocs"],
     parameters: { layout: "padded" },
 } satisfies Meta;
 

@@ -19,8 +19,10 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * detail to something already labeled — never for supplying the only label.
  */
 const meta = {
-    title: "Design System/Components/Feedback & Status/Tooltip",
+    title: "Design System/Components/Typography & Content/Tooltip",
+    id: "design-system-components-feedback-status-tooltip",
     component: Tooltip,
+    tags: ["autodocs"],
     parameters: { layout: "padded" },
     args: { title: "Tooltip", children: <span /> },
 } satisfies Meta<typeof Tooltip>;

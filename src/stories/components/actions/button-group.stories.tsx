@@ -14,6 +14,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  */
 const meta = {
     title: "Design System/Components/Actions/Button Group",
+    tags: ["autodocs"],
     component: ButtonGroup,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof ButtonGroup>;

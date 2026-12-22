@@ -21,6 +21,7 @@ import { fontFamily, touchTarget } from "@/theme/tokens";
  */
 const meta = {
     title: "Design System/Components/Forms/Text Field",
+    tags: ["autodocs"],
     component: TextField,
     parameters: { layout: "centered" },
     args: { label: "Guest name", placeholder: "Search members", helperText: "", error: false, disabled: false },

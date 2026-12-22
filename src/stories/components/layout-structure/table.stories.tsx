@@ -32,6 +32,7 @@ import { fontFamily, touchTarget } from "@/theme/tokens";
 const meta = {
     title: "Design System/Components/Layout & Structure/Table",
     component: Table,
+    tags: ["autodocs"],
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Table>;
 

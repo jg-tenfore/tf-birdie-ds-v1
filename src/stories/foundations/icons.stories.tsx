@@ -16,7 +16,7 @@ import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import WifiOffOutlinedIcon from "@mui/icons-material/WifiOffOutlined";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { DocPage, DocSection, Grid, Token } from "../shared/doc-shell";
+import { DocSection, Grid, Sheet, Token } from "../shared/doc-shell";
 
 /**
  * Icons come from @mui/icons-material — the Material Symbols set, which is the
@@ -25,6 +25,7 @@ import { DocPage, DocSection, Grid, Token } from "../shared/doc-shell";
  */
 const meta = {
     title: "Design System/Styles/Icons",
+    tags: ["autodocs"],
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -48,17 +49,14 @@ const coreIcons: { Icon: SvgIconComponent; name: string; use: string }[] = [
 
 const sizes = [
     { px: 20, name: "small", use: "Inline with body text, dense table rows" },
-    { px: 24, name: "medium (default)", use: "Buttons, list items, app bar" },
-    { px: 32, name: "large", use: "Nav rail, empty states" },
+    { px: 24, name: "medium (default)", use: "Buttons, list items, drawer destinations, app bar" },
+    { px: 32, name: "large", use: "Empty states, featured icons" },
     { px: 40, name: "xlarge", use: "Tender keys, product tiles" },
 ];
 
 export const Library: Story = {
     render: () => (
-        <DocPage
-            title="Icons"
-            intro="Material Symbols via @mui/icons-material — the same set Android ships, so the POS reads as native on the device."
-        >
+        <Sheet>
             <DocSection
                 title="Sizes"
                 note="24px is the default and the size the 48dp touch floor is built around. Below 20px an icon is decorative, not functional — never make a 16px icon the only label for an action."
@@ -82,7 +80,7 @@ export const Library: Story = {
 
             <DocSection
                 title="Core set"
-                note="Outlined is the house style — filled variants are reserved for the selected state in the nav rail, so fill carries meaning rather than decoration."
+                note="Outlined is the house style — filled variants are reserved for a selected state (the current drawer destination, a picked tab), so fill carries meaning rather than decoration."
             >
                 <Grid min={160}>
                     {coreIcons.map(({ Icon, name, use }) => (
@@ -110,7 +108,7 @@ export const Library: Story = {
 
             <DocSection
                 title="Labeling"
-                note="An icon alone is ambiguous under time pressure. In the nav rail and on any destructive action, pair the icon with a text label — the 88px rail is sized to fit both."
+                note="An icon alone is ambiguous under time pressure. In the drawer, in the bottom bar and on any destructive action, pair the icon with a text label."
             >
                 <Stack direction="row" spacing={3}>
                     <Stack spacing={1} sx={{ alignItems: "center", width: 88, py: 1.5, borderRadius: 2, bgcolor: "action.selected" }}>
@@ -120,10 +118,10 @@ export const Library: Story = {
                         </Typography>
                     </Stack>
                     <Typography variant="body2" sx={{ color: "text.secondary", alignSelf: "center", maxWidth: 420 }}>
-                        Icon + label in an 88px rail. This is why the rail is 88px and not 64px.
+                        Icon + label in an 88px tile. A finger finds the word faster than the glyph.
                     </Typography>
                 </Stack>
             </DocSection>
-        </DocPage>
+        </Sheet>
     ),
 };

@@ -28,6 +28,7 @@ import { layout, touchTarget } from "@/theme/tokens";
 const meta = {
     title: "Design System/Components/Layout & Structure/Surfaces",
     component: Paper,
+    tags: ["autodocs"],
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Paper>;
 

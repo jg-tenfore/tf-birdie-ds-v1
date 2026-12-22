@@ -21,6 +21,7 @@ import { touchTarget } from "@/theme/tokens";
  */
 const meta = {
     title: "Design System/Components/Navigation/Breadcrumbs, Link & Pagination",
+    tags: ["autodocs"],
     parameters: { layout: "padded" },
 } satisfies Meta;
 

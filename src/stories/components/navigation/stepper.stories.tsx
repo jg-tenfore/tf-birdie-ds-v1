@@ -18,6 +18,7 @@ import { touchTarget } from "@/theme/tokens";
  */
 const meta = {
     title: "Design System/Components/Navigation/Stepper",
+    tags: ["autodocs"],
     component: Stepper,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Stepper>;

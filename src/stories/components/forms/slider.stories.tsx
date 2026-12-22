@@ -16,6 +16,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  */
 const meta = {
     title: "Design System/Components/Forms/Slider",
+    tags: ["autodocs"],
     component: Slider,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Slider>;

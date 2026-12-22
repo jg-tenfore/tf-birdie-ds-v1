@@ -15,6 +15,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 const meta = {
     title: "Design System/Components/Feedback & Status/Alert",
     component: Alert,
+    tags: ["autodocs"],
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Alert>;
 

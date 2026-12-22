@@ -20,6 +20,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  */
 const meta = {
     title: "Design System/Components/Forms/Select",
+    tags: ["autodocs"],
     component: Select,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Select>;

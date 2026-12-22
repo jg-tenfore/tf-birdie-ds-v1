@@ -19,6 +19,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  */
 const meta = {
     title: "Design System/Components/Actions/Floating Action Button",
+    tags: ["autodocs"],
     component: Fab,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Fab>;

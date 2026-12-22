@@ -15,6 +15,7 @@ import { brand } from "@/theme/tokens";
 const meta = {
     title: "Design System/Components/Media & Visuals/Avatar",
     component: Avatar,
+    tags: ["autodocs"],
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Avatar>;
 

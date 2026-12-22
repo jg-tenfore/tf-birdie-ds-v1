@@ -7,7 +7,7 @@ import BackspaceOutlinedIcon from "@mui/icons-material/BackspaceOutlined";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { touchTarget } from "@/theme/tokens";
-import { Card, DocPage, DocSection, Token } from "../shared/doc-shell";
+import { Card, DocSection, Sheet, Token } from "../shared/doc-shell";
 
 /**
  * The rule that separates this system from a desktop one.
@@ -18,6 +18,7 @@ import { Card, DocPage, DocSection, Token } from "../shared/doc-shell";
  */
 const meta = {
     title: "Design System/Styles/Touch Targets",
+    tags: ["autodocs"],
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -53,10 +54,7 @@ const tiers = [
 
 export const Sizes: Story = {
     render: () => (
-        <DocPage
-            title="Touch Targets"
-            intro="Sized for a finger, not a cursor — and specifically for a finger belonging to someone standing, hurrying, and possibly wearing a glove."
-        >
+        <Sheet>
             <DocSection
                 title="The four tiers"
                 note="Size tracks the cost of a mis-tap. A wrong tab costs a second; a wrong Refund costs a phone call to a member. That is why Charge is 80dp and a tab is 48dp."
@@ -156,6 +154,6 @@ export const Sizes: Story = {
                     </Typography>
                 </Card>
             </DocSection>
-        </DocPage>
+        </Sheet>
     ),
 };

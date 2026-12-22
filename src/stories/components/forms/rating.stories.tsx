@@ -15,6 +15,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  */
 const meta = {
     title: "Design System/Components/Forms/Rating",
+    tags: ["autodocs"],
     component: Rating,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Rating>;

@@ -20,6 +20,7 @@ import { fontFamily, touchTarget } from "@/theme/tokens";
 const meta = {
     title: "Design System/Components/Layout & Structure/Card",
     component: Card,
+    tags: ["autodocs"],
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Card>;
 

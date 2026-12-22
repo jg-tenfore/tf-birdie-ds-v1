@@ -18,6 +18,7 @@ import { fontFamily } from "@/theme/tokens";
 const meta = {
     title: "Design System/Components/Feedback & Status/Progress",
     component: LinearProgress,
+    tags: ["autodocs"],
     parameters: { layout: "padded" },
 } satisfies Meta<typeof LinearProgress>;
 

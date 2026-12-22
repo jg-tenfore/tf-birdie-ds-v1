@@ -17,6 +17,7 @@ import { touchTarget } from "@/theme/tokens";
  */
 const meta = {
     title: "Design System/Components/Navigation/Tabs",
+    tags: ["autodocs"],
     component: Tabs,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Tabs>;
@@ -76,7 +77,7 @@ export const Scrollable: Story = {
             />
             <Typography variant="body2" sx={{ color: "text.secondary", maxWidth: 720 }}>
                 Scrollable tabs are a last resort: anything off-screen is effectively invisible to an operator working at speed. Prefer to
-                re-group, or move the long list into the nav rail.
+                re-group, or move the long list into the drawer.
             </Typography>
         </Stack>
     ),

@@ -21,6 +21,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  */
 const meta = {
     title: "Design System/Components/Actions/Speed Dial",
+    tags: ["autodocs"],
     component: SpeedDial,
     parameters: { layout: "padded" },
     // Stories render their own instance; this satisfies SpeedDial's required
@@ -39,6 +40,9 @@ const actions = [
 ];
 
 export const Default: Story = {
+    // The dial renders open, and its labels are tooltips that portal to the
+    // body; in an iframe they stay in the story instead of covering the docs page.
+    parameters: { docs: { story: { inline: false, iframeHeight: 520 } } },
     render: () => (
         <Box sx={{ p: 3 }}>
             <Box

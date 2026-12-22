@@ -1,0 +1,198 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { Banner, Callout, Code, DocButton, DocPage, Grid, NavCard, P, Section, art, mobilePrototype, tabletPrototype } from "../docs-kit/docs-kit";
+import { DsInventory, GroupCards, InventoryPills, NumberedCards, OpenDecisions, Pipeline, StatusLegend } from "./ds-overview-parts";
+
+<Meta title="Design System/Overview" />
+
+<DocPage>
+
+<Banner
+    eyebrow="Birdie design system"
+    title="The rules Birdie is built from, for a tablet at the counter."
+    art={art("ds-overview")}
+    pills={<InventoryPills />}
+    actions={
+        <>
+            <DocButton to="design-system-styles-colors--overview">Start with Colors</DocButton>
+            <DocButton variant="secondary" to="design-system-components-actions-button--overview">
+                The reference page: Button
+            </DocButton>
+        </>
+    }
+>
+    Birdie’s design system is <strong>MUI v9 with one theme, <Code>birdieTheme</Code></strong>, set up for a landscape Android tablet:
+    48dp targets, 16px body text, sentence-case buttons, and a frame that never scrolls. It is the <strong>target state</strong>. The
+    tablet and handheld prototypes are something else: a faithful replica of the shipping app on its own theme, kept as-is so it can be
+    argued with. Every page here says what an element is, whether a Birdie screen uses it, where, and how to build with it.
+    <span style={{ display: "block", marginTop: 10, fontSize: 12.5, fontStyle: "italic" }}>
+        Banner: the system’s blueprint, a measuring grid, a green’s contour map, a ball’s flight and a device outline, drawn as one plan.
+    </span>
+</Banner>
+
+<P>
+    <strong>For designers and PMs:</strong> read the principles, then the two groups, then the open decisions, which are the questions
+    this system needs answered. <strong>For engineers:</strong> the pipeline says where a value comes from, the inventory says what is
+    used, and the last section says how to add a page.
+</P>
+
+<Section title="Two themes" intro="The easiest way to do real damage here is to mix them up (CLAUDE.md, TWO THEMES).">
+    <Grid cols={2}>
+        <NavCard eyebrow="Target state" title="birdieTheme, the design system" to="design-system-styles-colors--overview" cta="See the styles">
+            <Code>src/theme/birdie-theme.ts</Code>. Everything under Design System, the sign-in proposals (Log in, Sign up, Verification,
+            Forgot password) and the concept screens in Reviews. Sentence case, 10–14px corners, 48dp enforced.
+        </NavCard>
+        <NavCard eyebrow="Current state" title="appReplicaTheme, the shipping app" to="prototypes-tablet-checkout--credit" cta="See a replica screen">
+            <Code>src/theme/app-replica-theme.ts</Code>. The tablet and handheld prototypes and PIN sign-in, transcribed from screenshots.
+            ALL CAPS buttons, 4px corners, no touch floor. Never “improve” these toward the design system.
+        </NavCard>
+    </Grid>
+</Section>
+
+<Section title="Principles" intro="From CLAUDE.md’s constraint and its two-theme rule. Each links to the page that explains it.">
+    <Grid cols={3}>
+        <NavCard eyebrow="1 · Touch" title="48dp floor, sized by the cost of a mis-tap" to="design-system-styles-touch-targets--overview" cta="Touch Targets">
+            48 for icons, rows and tabs, 56 by default, 64 for tender keys and tiles, 80 for Charge, Void and Refund. The floor is in the
+            theme, so a plain Button is already right.
+        </NavCard>
+        <NavCard eyebrow="2 · Height" title="800px tall, 136 of it chrome" to="design-system-styles-spacing--overview" cta="Spacing">
+            A 64px app bar and a 72px action bar leave 664px for the work. The page never scrolls; regions scroll inside. No new vertical
+            chrome without removing some.
+        </NavCard>
+        <NavCard eyebrow="3 · Type" title="Body text starts at 16px" to="design-system-styles-typography--overview" cta="Typography">
+            Never 14. Read at arm’s length, standing, in glare. Totals get the 44px display size, because the operator and the guest both
+            look at that number.
+        </NavCard>
+        <NavCard eyebrow="4 · Words" title="Sentence case, never ALL CAPS" to="design-system-components-actions-button--overview" cta="Button">
+            Buttons are read in a hurry. Issue raincheck, not ISSUE RAINCHECK. The overline is the one uppercase style, for small section
+            labels.
+        </NavCard>
+        <NavCard eyebrow="5 · No hover" title="Hover is never load-bearing" to="design-system-components-feedback-status-tooltip--overview" cta="Tooltip">
+            A finger has no hover. Tooltips and hover-reveal actions are extras; no flow depends on one to be found.
+        </NavCard>
+        <NavCard eyebrow="6 · Gaps" title="8px between targets" to="design-system-styles-touch-targets--overview" cta="Touch Targets">
+            Without the gap, two 48dp targets act like one, and the mis-tap lands on the neighbour. And colour never carries meaning alone:
+            every state has a word.
+        </NavCard>
+    </Grid>
+</Section>
+
+<Section title="Styles" intro="The values every component reads. Each page has a reference sheet and the write-up around it.">
+    <GroupCards section="Styles" />
+</Section>
+
+<Section title="Components" intro="Themed MUI, grouped as the sidebar groups them. Counts are read from Storybook’s index.">
+    <GroupCards section="Components" />
+</Section>
+
+<Section title="From token to screen" intro="Values flow one way: decided once in tokens.ts, mapped by the theme, read by components. Screens don’t hold values of their own.">
+    <Pipeline />
+    <Callout title="The rule.">
+        Fix the theme before adding <Code>sx</Code> to a screen: when Birdie moves to Expo, the theme ports first (CLAUDE.md, Theme is the
+        deliverable). A value that recurs and isn’t in <Code>src/theme/tokens.ts</Code> goes there.
+    </Callout>
+</Section>
+
+<Section title="How it’s used in the prototypes" intro="Where to see the system working, and where you’re looking at the replica instead.">
+    <Grid cols={3}>
+        <NavCard eyebrow="Design system" title="The sign-in proposals" to="prototypes-tablet-sign-in-log-in--default" cta="Open Log in">
+            Log in, Sign up, Verification and Forgot password are drawn on birdieTheme: the clearest picture of the target state today.
+        </NavCard>
+        <NavCard eyebrow="Replica" title="The tablet prototype" href={tabletPrototype()} cta="Open the tablet prototype">
+            The shipping app as-is: pro shop, tee sheet, restaurant, checkout. It opens on the PIN pad; any 4 digits (1234) sign in and
+            land on the pro shop (#/proshop).
+        </NavCard>
+        <NavCard eyebrow="Replica" title="The handheld prototype" href={mobilePrototype()} cta="Open the handheld prototype">
+            The same app on the handheld, also as-is. It opens on the PIN pad too; any 4 digits sign in.
+        </NavCard>
+    </Grid>
+    <P>
+        The concept screens in Reviews (the raincheck tender, the credit rows) render on birdieTheme but borrow some of the replica’s
+        colours (<Code>appColors</Code>), because they are drawn into the shipping app’s screens.
+    </P>
+</Section>
+
+<Section title="Every page" intro="Read from Storybook’s index, so a page appears here by being filed under Design System. Usage counts the files that import the page’s MUI components: tablet is src/components except mobile and concepts; handheld is src/components/mobile; concepts is src/components/concepts.">
+    <DsInventory />
+</Section>
+
+<Section title="How to read a page" intro="Every Design System page renders from one template, in the same order: what and why at the top, how to build it at the bottom.">
+    <NumberedCards
+        items={[
+            { title: "Banner and At a glance", body: "What it is, its status, where it is used (computed), what to use it for and not, and the Birdie components built on it." },
+            { title: "In Birdie", body: "Screenshots of the real screens, each opening the story or the prototype at that screen. Replica screens are labelled as shipped." },
+            { title: "Live or Reference", body: "The primary story on birdieTheme; component pages add controls." },
+            { title: "Anatomy, variants, states, size", body: "The parts, the choices, and each size against the touch tiers." },
+            { title: "Rules and decisions", body: "Behavior, content, do and don’t, accessibility with computed contrast, and the decisions behind it with their source." },
+            { title: "For engineers", body: "The import, the theme override, tokens, a snippet, and every file that uses it." },
+        ]}
+    />
+    <div style={{ marginTop: 20 }}>
+        <StatusLegend />
+    </div>
+</Section>
+
+<Section title="Open decisions" intro="What the pages found that needs a decision. Contrast is computed, not typed. Each row links to the page that explains it.">
+    <OpenDecisions />
+</Section>
+
+<Section title="Add or update a page" intro="A page is a story file plus a content file. The template does the rest.">
+    <NumberedCards
+        items={[
+            {
+                title: "The story file",
+                body: (
+                    <>
+                        A meta whose <Code>title</Code> starts with <Code>Design System/</Code> and has <Code>tags: ["autodocs"]</Code>. Never
+                        change an existing title or export name without pinning the old <Code>id</Code>; links depend on them.
+                    </>
+                ),
+            },
+            {
+                title: "The content file",
+                body: (
+                    <>
+                        In <Code>design-system/ds-docs/content/</Code>, a file named after the meta id, default-exporting a <Code>DsDoc</Code>{" "}
+                        (<Code>ds-docs/types.ts</Code>). Set <Code>mui</Code> to the MUI names the page documents. Match the Button page.
+                    </>
+                ),
+            },
+            {
+                title: "Usage, regenerated",
+                body: (
+                    <>
+                        If screens changed, run <Code>node scripts/gen-ds-usage.mjs</Code> to rewrite <Code>ds-usage-data.ts</Code>;{" "}
+                        <Code>--check</Code> says whether it is current. Never edit it by hand.
+                    </>
+                ),
+            },
+            {
+                title: "Contrast, computed",
+                body: (
+                    <>
+                        Write <Code>&lt;Contrast fg bg /&gt;</Code> for every contrast claim. A failure is named on the page and added to the open
+                        decisions.
+                    </>
+                ),
+            },
+            {
+                title: "Screens, real",
+                body: "In Birdie cards use screenshots from .storybook/static/docs/screens. Invented data only: no real customers, no brand names.",
+            },
+            {
+                title: "Checks",
+                body: (
+                    <>
+                        <Code>npx tsc --noEmit</Code>, <Code>npx eslint</Code> and <Code>npx prettier --check</Code> on the files you touched.
+                    </>
+                ),
+            },
+        ]}
+    />
+    <Callout tone="amber" title="Describe Birdie, not MUI.">
+        A page that restates MUI’s API is no use here. Say whether Birdie uses the component, which screen, what the theme changed, and
+        what was decided. Every claim should be checkable in <Code>src/components</Code> or <Code>src/theme</Code>.
+    </Callout>
+</Section>
+
+</DocPage>
