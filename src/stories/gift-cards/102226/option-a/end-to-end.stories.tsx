@@ -29,7 +29,7 @@ import { OptionA, saveLabelA, titleA } from "@/components/concepts/gift-cards/10
  * through the same tender — the balance moves because money moved.
  */
 const meta = {
-    title: "Flows/Gift Cards/102226/Option A — Mode switch/End to end",
+    title: "Reviews/Oct 22 – Gift cards, cleanup and reload/Option A — Mode switch/End to end",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

@@ -20,7 +20,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * bar, visible.
  */
 const meta = {
-    title: "Components/Actions/Speed Dial",
+    title: "Design System/Components/Actions/Speed Dial",
     component: SpeedDial,
     parameters: { layout: "padded" },
     // Stories render their own instance; this satisfies SpeedDial's required

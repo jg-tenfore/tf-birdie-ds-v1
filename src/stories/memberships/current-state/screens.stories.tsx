@@ -16,11 +16,11 @@ import { ProShopActions } from "@/components/screens/pro-shop/pro-shop-order-par
  * Two screens: a grid of everything the course has ever configured, and a form
  * that sells one of them.
  *
- * **[End to end](?path=/story/flows-memberships-current-state-end-to-end--sell-a-membership)**
+ * **[End to end](?path=/story/prototypes-flows-memberships-end-to-end--sell-a-membership)**
  * runs the whole path.
  */
 const meta = {
-    title: "Flows/Memberships/Current state/Screens",
+    title: "Prototypes/Flows/Memberships/Screens",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

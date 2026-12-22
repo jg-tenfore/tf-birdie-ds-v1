@@ -15,7 +15,7 @@ import { ReservationHistoryDialog } from "@/components/screens/tee-sheet/tee-she
  * The entry here reads `Reservation Edited : $26.33 -> $26.33` — the log records
  * the edit even when the amount did not move.
  */
-const meta = { title: "App Screens/2-teesheet/Dialog — reservation history", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/Dialog — reservation history", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

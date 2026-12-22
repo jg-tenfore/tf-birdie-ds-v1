@@ -9,7 +9,7 @@ import { CounterFlowB } from "@/components/concepts/rainchecks/aug-31/counter-fl
  * customer, same ticket, same raincheck — walked through Option B.
  *
  * **For the contrast, open
- * [Aug 24 → 4 — Start to finish → Today](?path=/story/flows-rainchecks-aug-24-4-start-to-finish--today)
+ * [Aug 24 → 4 — Start to finish → Today](?path=/story/reviews-aug-24-the-raincheck-nobody-can-find-4-start-to-finish--today)
  * beside this.** That story is the shipping behaviour: it ends with a manager, a
  * queue and a second system. It is deliberately not duplicated here, because
  * everything in this folder is the chosen design and nothing else.
@@ -19,7 +19,7 @@ import { CounterFlowB } from "@/components/concepts/rainchecks/aug-31/counter-fl
  * that costs the money, and it belongs beside the pane that produces it.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 31/4 — Start to finish",
+    title: "Reviews/Aug 31 – Rainchecks, the chosen solution/4 — Start to finish",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

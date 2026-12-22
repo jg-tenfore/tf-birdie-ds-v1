@@ -14,7 +14,7 @@ import { TeeSheetBackNineView } from "@/components/screens/tee-sheet/tee-sheet-v
  * 9-hole round on a named rate — alongside $25.93. A weather line sits above the
  * Front/Back headers and holds its row even when there is nothing to say.
  */
-const meta = { title: "App Screens/2-teesheet/Back 9 view — front and back", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/Back 9 view — front and back", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

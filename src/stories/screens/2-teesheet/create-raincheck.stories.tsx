@@ -26,7 +26,7 @@ import { RaincheckForm } from "@/components/screens/tee-sheet/raincheck-form";
  * spends. **Flows → Rainchecks** walks the whole loop, from the booking that
  * earns one to the receipt that spends it.
  */
-const meta = { title: "App Screens/2-teesheet/Create raincheck", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/Create raincheck", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

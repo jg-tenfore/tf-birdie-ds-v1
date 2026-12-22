@@ -29,7 +29,7 @@ import { touchTarget } from "@/theme/tokens";
  * considered, two-handed interaction.
  */
 const meta = {
-    title: "Components/Forms/Transfer List",
+    title: "Design System/Components/Forms/Transfer List",
     parameters: { layout: "padded" },
 } satisfies Meta;
 

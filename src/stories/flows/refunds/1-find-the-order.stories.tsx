@@ -25,7 +25,7 @@ import { OrderLookupForm } from "@/components/screens/operations/order-lookup-fo
  * as every other figure on the screen.
  */
 const meta = {
-    title: "Flows/Refunds/1 — Find the order",
+    title: "Prototypes/Flows/Refunds/1 — Find the order",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

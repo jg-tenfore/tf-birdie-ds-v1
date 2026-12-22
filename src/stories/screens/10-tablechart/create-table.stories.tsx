@@ -14,7 +14,7 @@ import { AntlerEmptyState, ScrimOverlay } from "@/components/screens/restaurant/
  * commits the layout.
  */
 const meta = {
-    title: "App Screens/10-tablechart/Create table",
+    title: "Prototypes/Tablet/Table Chart/Create table",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

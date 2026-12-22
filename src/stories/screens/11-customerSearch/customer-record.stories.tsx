@@ -17,7 +17,7 @@ import {
  * their label in place of a value — Customer Birthday and Zip Code here.
  */
 const meta = {
-    title: "App Screens/11-customerSearch/Customer record",
+    title: "Prototypes/Tablet/Customer Search/Customer record",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

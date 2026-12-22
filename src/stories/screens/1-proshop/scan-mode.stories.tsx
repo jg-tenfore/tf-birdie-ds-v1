@@ -10,7 +10,7 @@ import { ProShopActions } from "@/components/screens/pro-shop/pro-shop-order-par
  * stays visible but is no longer the way items get added.
  */
 const meta = {
-    title: "App Screens/1-proshop/Scan Mode on",
+    title: "Prototypes/Tablet/Pro Shop/Scan Mode on",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

@@ -27,7 +27,7 @@ import { CreateGiftCard, UpcDialog } from "@/components/screens/gift-cards/gift-
  * runs the whole path.
  */
 const meta = {
-    title: "Flows/Gift Cards/Current state/Screens",
+    title: "Prototypes/Flows/Gift Cards/Screens",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

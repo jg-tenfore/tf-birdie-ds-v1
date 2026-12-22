@@ -11,7 +11,7 @@ import { TeeTimeNotesDialog } from "@/components/screens/tee-sheet/tee-sheet-dia
  * reached from the bottom bar and why it has no Cancel — a single full-width
  * SAVE. It is a one-line field, not the multi-line box the notes dialogs use.
  */
-const meta = { title: "App Screens/2-teesheet/Dialog — tee time notes", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/Dialog — tee time notes", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

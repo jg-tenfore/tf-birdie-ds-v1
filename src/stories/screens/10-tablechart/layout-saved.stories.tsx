@@ -11,7 +11,7 @@ import { ChartActionBar, newTableAction } from "@/components/screens/restaurant/
  * navigation. Table 10 sits where it was dropped, and SAVE is live again.
  */
 const meta = {
-    title: "App Screens/10-tablechart/Layout saved",
+    title: "Prototypes/Tablet/Table Chart/Layout saved",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

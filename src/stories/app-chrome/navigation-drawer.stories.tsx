@@ -22,7 +22,7 @@ import { appColors } from "@/theme/app-replica-tokens";
  *     grouping this Storybook's sidebar mirrors.
  */
 const meta = {
-    title: "App Chrome/Navigation Drawer",
+    title: "Prototypes/Tablet/Global Nav/Navigation drawer",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

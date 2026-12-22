@@ -30,7 +30,7 @@ import { touchTarget } from "@/theme/tokens";
  * Birdie uses the permanent nav rail instead. See Navigation → Drawer.
  */
 const meta = {
-    title: "Components/Navigation/Bottom Navigation",
+    title: "Design System/Components/Navigation/Bottom Navigation",
     component: BottomNavigation,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof BottomNavigation>;

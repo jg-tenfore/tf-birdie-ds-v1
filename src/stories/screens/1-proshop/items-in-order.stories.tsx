@@ -9,7 +9,7 @@ import { OrderTotals, ProShopActions, orderLines } from "@/components/screens/pr
 
 /** Lines on the order: the panel fills, and PAY turns green with the total. */
 const meta = {
-    title: "App Screens/1-proshop/Items in order",
+    title: "Prototypes/Tablet/Pro Shop/Items in order",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

@@ -13,7 +13,7 @@ import { DocPage, DocSection, Grid, Token } from "../shared/doc-shell";
  * POS is a flat, panel-based layout where heavy shadows just add noise.
  */
 const meta = {
-    title: "Foundations/Radius & Elevation",
+    title: "Design System/Styles/Radius",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

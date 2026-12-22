@@ -14,7 +14,7 @@ import { TeeSheetMultiView } from "@/components/screens/tee-sheet/tee-sheet-view
  * course is already on screen. North's 5:36 AM card shows four BLOCKED bars; its
  * 6:04 AM has a pair booked online — the globe glyph — at $120.00 each.
  */
-const meta = { title: "App Screens/2-teesheet/Multi view — three courses", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/Multi view — three courses", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

@@ -16,7 +16,7 @@ import { touchTarget } from "@/theme/tokens";
  * time: every option is visible and one tap away, with no menu to open first.
  */
 const meta = {
-    title: "Components/Navigation/Tabs",
+    title: "Design System/Components/Navigation/Tabs",
     component: Tabs,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Tabs>;

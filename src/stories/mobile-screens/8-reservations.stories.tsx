@@ -12,7 +12,7 @@ import { MobileCreateReservation, MobileReservationsDay, reservationsDay } from 
  * survives both, because *which day* is the one thing this screen is about.
  */
 const meta = {
-    title: "Mobile Screens/8-reservations",
+    title: "Prototypes/Mobile/Reservations",
     parameters: { layout: "fullscreen", replica: true },
     globals: { viewport: { value: "mobile", isRotated: false } },
 } satisfies Meta;

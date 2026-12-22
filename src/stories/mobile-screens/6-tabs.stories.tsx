@@ -10,7 +10,7 @@ import { MobileTabDetail, MobileTabListing, MobileTabOpenFood } from "@/componen
  * group a list.
  */
 const meta = {
-    title: "Mobile Screens/6-tabs",
+    title: "Prototypes/Mobile/Tabs",
     parameters: { layout: "fullscreen", replica: true },
     /**
      * Portrait, only here.

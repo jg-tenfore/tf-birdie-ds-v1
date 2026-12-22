@@ -31,7 +31,7 @@ import { layout } from "@/theme/tokens";
  * panel, the expanded nav labels — never as the only route to a destination.
  */
 const meta = {
-    title: "Components/Navigation/Drawer",
+    title: "Design System/Components/Navigation/Drawer",
     component: Drawer,
     parameters: { layout: "padded" },
     args: { open: false },

@@ -16,7 +16,7 @@ import { customers } from "@/data/crm";
  * screen that can actually be read.
  */
 const meta = {
-    title: "Mobile Screens/11-customerSearch",
+    title: "Prototypes/Mobile/Customer Search",
     parameters: { layout: "fullscreen", replica: true },
     /**
      * Portrait, only here.

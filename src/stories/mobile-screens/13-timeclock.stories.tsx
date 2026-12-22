@@ -19,7 +19,7 @@ import { MobileTimeClock } from "@/components/mobile/screens/mobile-time-clock";
  * carrying the punch actions.
  */
 const meta = {
-    title: "Mobile Screens/13-timeclock",
+    title: "Prototypes/Mobile/Time Clock",
     parameters: { layout: "fullscreen", replica: true },
     globals: { viewport: { value: "mobile", isRotated: false } },
 } satisfies Meta;

@@ -15,7 +15,7 @@ import type { Registration } from "@/components/concepts/clinics/102226/registra
  * Steps 1 and 2 are identical to A and B. **Step 4 is the whole difference.**
  */
 const meta = {
-    title: "Flows/Clinics/102226/Option C — Confirm first/Screens",
+    title: "Reviews/Oct 22 – Clinics, one registration/Option C — Confirm first/Screens",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

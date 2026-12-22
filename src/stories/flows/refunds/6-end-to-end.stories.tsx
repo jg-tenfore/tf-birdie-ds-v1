@@ -37,7 +37,7 @@ import { TransactionDetails } from "@/components/concepts/refunds/transaction-de
  * they are ever shown against a tender appears after the refund is done.
  */
 const meta = {
-    title: "Flows/Refunds/6 — End to end",
+    title: "Prototypes/Flows/Refunds/6 — End to end",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

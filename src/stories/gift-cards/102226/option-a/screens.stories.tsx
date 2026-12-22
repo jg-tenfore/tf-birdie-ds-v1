@@ -10,7 +10,7 @@ import { OptionA, saveLabelA, titleA } from "@/components/concepts/gift-cards/10
  * Both stories are live — switch modes, tap the amount, search a customer.
  */
 const meta = {
-    title: "Flows/Gift Cards/102226/Option A — Mode switch/Screens",
+    title: "Reviews/Oct 22 – Gift cards, cleanup and reload/Option A — Mode switch/Screens",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 
@@ -24,7 +24,7 @@ const Screen = ({ mode }: { mode: "new" | "reload" }) => (
 /**
  * **The cleaned create screen.**
  *
- * Against the [shipping version](?path=/story/flows-gift-cards-current-state-screens--empty),
+ * Against the [shipping version](?path=/story/prototypes-flows-gift-cards-screens--empty),
  * five changes — all of them labelling or subtraction:
  *
  * 1. **The amount has a caption.** On the device the biggest control on screen

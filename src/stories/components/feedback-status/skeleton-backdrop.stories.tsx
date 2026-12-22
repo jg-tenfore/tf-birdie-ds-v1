@@ -21,7 +21,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * interrupted. Rare, and always paired with an explanation.
  */
 const meta = {
-    title: "Components/Feedback & Status/Skeleton & Backdrop",
+    title: "Design System/Components/Feedback & Status/Skeleton & Backdrop",
     component: Skeleton,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Skeleton>;

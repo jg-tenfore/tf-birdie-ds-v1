@@ -15,7 +15,7 @@ import { TeeSheetGridView } from "@/components/screens/tee-sheet/tee-sheet-views
  * is paid, grey is blocked. The 3:10 and 3:24 PM cards are a recurring
  * "Pre-Sunset Block" that holds the last daylight times off the market.
  */
-const meta = { title: "App Screens/2-teesheet/Grid view", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/Grid view", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

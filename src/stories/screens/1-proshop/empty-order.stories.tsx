@@ -7,7 +7,7 @@ import { ProShopActions } from "@/components/screens/pro-shop/pro-shop-order-par
 
 /** Opening state: nothing rung up, Scan Mode off, the full category grid. */
 const meta = {
-    title: "App Screens/1-proshop/Empty order",
+    title: "Prototypes/Tablet/Pro Shop/Empty order",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

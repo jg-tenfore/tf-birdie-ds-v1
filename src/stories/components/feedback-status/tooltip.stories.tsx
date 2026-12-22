@@ -19,7 +19,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * detail to something already labeled — never for supplying the only label.
  */
 const meta = {
-    title: "Components/Feedback & Status/Tooltip",
+    title: "Design System/Components/Feedback & Status/Tooltip",
     component: Tooltip,
     parameters: { layout: "padded" },
     args: { title: "Tooltip", children: <span /> },

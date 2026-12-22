@@ -20,7 +20,7 @@ import { rainedOutFoursome, rainedOutHeading } from "@/components/concepts/rainc
  * `concepts/rainchecks/reservation-raincheck.tsx`.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 20/End to end",
+    title: "Reviews/Aug 20 – Rainchecks for the whole group/End to end",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

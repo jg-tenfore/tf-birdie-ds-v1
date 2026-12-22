@@ -19,7 +19,7 @@ import { openTabs } from "@/components/screens/restaurant/tabs-story-parts";
  * POP is the only red control in the app's restaurant flows; it pops the drawer.
  */
 const meta = {
-    title: "App Screens/6-tabs/Tab listing",
+    title: "Prototypes/Tablet/Tabs/Tab listing",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

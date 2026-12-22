@@ -12,7 +12,7 @@ import { ChartActionBar, detachedTokens, newTableAction } from "@/components/scr
  * token's edges, which is why chart tables are normally numbered.
  */
 const meta = {
-    title: "App Screens/10-tablechart/Detached tables",
+    title: "Prototypes/Tablet/Table Chart/Detached tables",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

@@ -19,7 +19,7 @@ import { fontFamily, radius, touchTarget } from "@/theme/tokens";
  * *what has already been entered* matters more than entry speed.
  */
 const meta = {
-    title: "Sign in ∕ Sign up/Verification",
+    title: "Prototypes/Tablet/Sign-in/Verification",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

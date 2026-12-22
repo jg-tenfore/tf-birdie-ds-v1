@@ -22,7 +22,7 @@ import { OrderComplete, raincheckSale } from "@/components/screens/checkout/orde
  * which one went.
  */
 const meta = {
-    title: "Flows/Rainchecks/5 — Order complete",
+    title: "Prototypes/Flows/Rainchecks/5 — Order complete",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

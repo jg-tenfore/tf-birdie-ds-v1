@@ -14,7 +14,7 @@ import { AntlerEmptyState } from "@/components/screens/restaurant/tables-shared-
  * ones configured on the reference device.
  */
 const meta = {
-    title: "App Screens/10-tablechart/Room picker",
+    title: "Prototypes/Tablet/Table Chart/Room picker",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

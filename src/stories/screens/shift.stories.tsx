@@ -20,7 +20,7 @@ import { ShiftCloseOutForm, ShiftHistoryTable, shiftHistoryRows } from "@/compon
  * is a red destructive action that is live even with the cash total left blank.
  */
 const meta = {
-    title: "App Screens/17-shift",
+    title: "Prototypes/Tablet/Shift",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

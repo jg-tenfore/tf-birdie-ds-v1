@@ -12,7 +12,7 @@ import { Card, DocPage, DocSection, Token } from "../shared/doc-shell";
  * genuinely hard to read at counter distance under pro-shop lighting.
  */
 const meta = {
-    title: "Foundations/Typography",
+    title: "Design System/Styles/Typography",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

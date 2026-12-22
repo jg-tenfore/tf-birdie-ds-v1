@@ -30,7 +30,7 @@ import {
  * bar. This story stays as the as-is reference.
  */
 const meta = {
-    title: "App Screens/11-customerSearch/Customer record — sections expanded",
+    title: "Prototypes/Tablet/Customer Search/Customer record — sections expanded",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

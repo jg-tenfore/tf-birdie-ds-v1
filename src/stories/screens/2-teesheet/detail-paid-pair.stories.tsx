@@ -15,7 +15,7 @@ import { detailPaidPair } from "@/components/screens/tee-sheet/tee-sheet-data";
  * instead. G-Oda's row is still cancellable and still has Add to Cart, so the
  * two halves of one booking can be in different states at the same time.
  */
-const meta = { title: "App Screens/2-teesheet/Tee time detail — paid pair", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/Tee time detail — paid pair", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

@@ -26,7 +26,7 @@ import { fontFamily, touchTarget } from "@/theme/tokens";
  * rests — the opposite of the web convention, and deliberate.
  */
 const meta = {
-    title: "Components/Feedback & Status/Dialog",
+    title: "Design System/Components/Feedback & Status/Dialog",
     component: Dialog,
     parameters: { layout: "padded" },
     args: { open: true },

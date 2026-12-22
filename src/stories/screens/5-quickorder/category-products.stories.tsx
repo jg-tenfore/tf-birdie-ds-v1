@@ -14,7 +14,7 @@ import { pearlBeerImage } from "@/components/screens/restaurant/quick-order-stor
  * button, which has now turned from grey to active.
  */
 const meta = {
-    title: "App Screens/5-quickorder/Category products",
+    title: "Prototypes/Tablet/Quick Order/Category products",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

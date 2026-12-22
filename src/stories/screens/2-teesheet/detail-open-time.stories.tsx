@@ -11,7 +11,7 @@ import { detailEmpty } from "@/components/screens/tee-sheet/tee-sheet-data";
  * starts from the search field at the top, which fills the summary band and
  * enables RESERVE.
  */
-const meta = { title: "App Screens/2-teesheet/Tee time detail — open time", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/Tee time detail — open time", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

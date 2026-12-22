@@ -28,7 +28,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * this overflow Menu for secondary actions instead.
  */
 const meta = {
-    title: "Components/Navigation/Menu",
+    title: "Design System/Components/Navigation/Menu",
     component: Menu,
     parameters: { layout: "padded" },
     args: { open: false },

@@ -11,7 +11,7 @@ import { CustomerResultsList, CustomerSearchField, westonResults } from "@/compo
  * first row carries a bold italic code above it.
  */
 const meta = {
-    title: "App Screens/11-customerSearch/Search results",
+    title: "Prototypes/Tablet/Customer Search/Search results",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

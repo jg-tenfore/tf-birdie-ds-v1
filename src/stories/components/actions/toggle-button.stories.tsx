@@ -18,7 +18,7 @@ import { radius, touchTarget } from "@/theme/tokens";
  * a Select only past ~6 options, or when the labels are unpredictable in length.
  */
 const meta = {
-    title: "Components/Actions/Toggle Button",
+    title: "Design System/Components/Actions/Toggle Button",
     component: ToggleButtonGroup,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof ToggleButtonGroup>;

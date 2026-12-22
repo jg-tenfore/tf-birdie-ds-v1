@@ -16,7 +16,7 @@ import { CartSignOutScreen } from "@/components/screens/tee-sheet/tee-time-edit"
  * Only two actions: BACK and SAVE. There is no way to skip the signature from
  * this screen.
  */
-const meta = { title: "App Screens/2-teesheet/Cart sign out", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/Cart sign out", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

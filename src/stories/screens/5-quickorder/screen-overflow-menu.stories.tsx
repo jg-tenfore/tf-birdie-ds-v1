@@ -15,7 +15,7 @@ import { pearlBeerImage, potatoSkinsImage } from "@/components/screens/restauran
  * "Cancel Quick Order" from a harmless one.
  */
 const meta = {
-    title: "App Screens/5-quickorder/Screen overflow menu",
+    title: "Prototypes/Tablet/Quick Order/Screen overflow menu",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

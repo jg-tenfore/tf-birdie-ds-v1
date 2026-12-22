@@ -12,7 +12,7 @@ import { PotatoSkinsDetail, twoLineOrder } from "@/components/screens/restaurant
  * genuine either/or.
  */
 const meta = {
-    title: "App Screens/5-quickorder/Item modifiers — toppings",
+    title: "Prototypes/Tablet/Quick Order/Item modifiers — toppings",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

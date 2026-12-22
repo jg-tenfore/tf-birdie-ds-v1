@@ -18,7 +18,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * the only action is "add a new one".
  */
 const meta = {
-    title: "Components/Actions/Floating Action Button",
+    title: "Design System/Components/Actions/Floating Action Button",
     component: Fab,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Fab>;

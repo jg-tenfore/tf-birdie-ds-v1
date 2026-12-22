@@ -89,7 +89,7 @@ import { DialogFrame, FooterButton } from "@/components/concepts/bay-sheet/10302
  * and `UnsavedPrompt`, the guard every way out runs through.
  */
 const meta = {
-    title: "Bay Sheet Oct 30/Components",
+    title: "Reviews/Oct 30 – Bay sheet/Components",
     parameters: { layout: "padded", replica: true },
 } satisfies Meta;
 

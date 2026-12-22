@@ -11,7 +11,7 @@ import { InventoryCountDetail, accessoriesCountLines } from "@/components/screen
  * device shows when the catalogue has no on-hand figure to compare against.
  */
 const meta = {
-    title: "App Screens/16-inventory/Count detail",
+    title: "Prototypes/Tablet/Inventory/Count detail",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

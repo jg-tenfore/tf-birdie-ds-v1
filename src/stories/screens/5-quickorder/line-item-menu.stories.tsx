@@ -14,7 +14,7 @@ import { Menu, pearlBeerImage } from "@/components/screens/restaurant/quick-orde
  * is open there is nothing on screen tying "Delete" to Pearl Beer specifically.
  */
 const meta = {
-    title: "App Screens/5-quickorder/Line item menu",
+    title: "Prototypes/Tablet/Quick Order/Line item menu",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

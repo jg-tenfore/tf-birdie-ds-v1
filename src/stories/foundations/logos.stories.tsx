@@ -13,7 +13,7 @@ import { DocPage, DocSection, Grid, Token } from "../shared/doc-shell";
  * what fits in an 88px nav rail and on a launcher icon.
  */
 const meta = {
-    title: "Foundations/Logos",
+    title: "Design System/Styles/Logos",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

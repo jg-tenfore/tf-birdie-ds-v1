@@ -9,7 +9,7 @@ import { InventoryCountList, inventoryCountRows } from "@/components/screens/ope
  * product-category scope for the list, rendered as a full-width slate bar.
  */
 const meta = {
-    title: "App Screens/16-inventory/Count list",
+    title: "Prototypes/Tablet/Inventory/Count list",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

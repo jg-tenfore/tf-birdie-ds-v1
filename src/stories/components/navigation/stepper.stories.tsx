@@ -17,7 +17,7 @@ import { touchTarget } from "@/theme/tokens";
  * the several hundred a vertical stepper eats, and height is the scarce axis.
  */
 const meta = {
-    title: "Components/Navigation/Stepper",
+    title: "Design System/Components/Navigation/Stepper",
     component: Stepper,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Stepper>;

@@ -19,7 +19,7 @@ import { appColors } from "@/theme/app-replica-tokens";
  * types.
  */
 const meta = {
-    title: "App Screens/6-tabs/Tab detail — open food",
+    title: "Prototypes/Tablet/Tabs/Tab detail — open food",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

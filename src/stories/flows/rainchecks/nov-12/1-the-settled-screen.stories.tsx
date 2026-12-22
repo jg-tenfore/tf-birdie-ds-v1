@@ -53,7 +53,7 @@ import { mixedHoleFoursome, rainedOutFoursome, rainedOutHeading } from "@/compon
  * **Start with "The screen, as settled."**
  */
 const meta = {
-    title: "Flows/Rainchecks/Nov 12/1 — The screen as settled",
+    title: "Reviews/Nov 12 – Rainchecks, the settled screen/1 — The screen as settled",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

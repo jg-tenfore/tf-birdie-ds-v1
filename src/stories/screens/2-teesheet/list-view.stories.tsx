@@ -17,7 +17,7 @@ import { TeeSheetListView } from "@/components/screens/tee-sheet/tee-sheet-views
  * The sheet does nothing to disambiguate repeated names — the amount and the
  * position are the only distinguishing marks.
  */
-const meta = { title: "App Screens/2-teesheet/List view", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/List view", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

@@ -16,7 +16,7 @@ import { RefundBackdrop, RefundResultsScreen } from "./backdrop";
  * the second one against the same order, which the register cannot do today.
  */
 const meta = {
-    title: "Flows/Refunds/100826/Flow storyboards",
+    title: "Reviews/Oct 8 – The chosen refund/Flow storyboards",
     parameters: { layout: "fullscreen", replica: true, viewport: { defaultViewport: "reset" } },
 } satisfies Meta;
 

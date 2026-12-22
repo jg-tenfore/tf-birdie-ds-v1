@@ -15,7 +15,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * thumb is a desktop dimension and disappears under a fingertip.
  */
 const meta = {
-    title: "Components/Forms/Slider",
+    title: "Design System/Components/Forms/Slider",
     component: Slider,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Slider>;

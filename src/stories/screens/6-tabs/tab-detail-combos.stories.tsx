@@ -15,7 +15,7 @@ import { appColors } from "@/theme/app-replica-tokens";
  * menu rather than sellable items.
  */
 const meta = {
-    title: "App Screens/6-tabs/Tab detail — combos",
+    title: "Prototypes/Tablet/Tabs/Tab detail — combos",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

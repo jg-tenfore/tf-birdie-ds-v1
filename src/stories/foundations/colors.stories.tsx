@@ -14,7 +14,7 @@ import { Card, DocPage, DocSection, Grid, Token } from "../shared/doc-shell";
  * counterpart — the POS runs dark in low-light pro shops and bar stations.
  */
 const meta = {
-    title: "Foundations/Colors",
+    title: "Design System/Styles/Colors",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

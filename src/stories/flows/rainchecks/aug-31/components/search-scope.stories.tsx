@@ -49,7 +49,7 @@ import { PaneFrame } from "./pane-frame";
  * mobile browsers zooming on focus, and the counter is a touch device.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 31/Components/Search & scope",
+    title: "Reviews/Aug 31 – Rainchecks, the chosen solution/Components/Search & scope",
     parameters: { layout: "centered" },
 } satisfies Meta;
 

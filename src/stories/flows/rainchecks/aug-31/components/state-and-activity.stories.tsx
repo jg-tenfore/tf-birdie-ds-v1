@@ -55,7 +55,7 @@ import { PaneFrame } from "./pane-frame";
  * Falls Road on the 2nd"*.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 31/Components/State, origin & activity",
+    title: "Reviews/Aug 31 – Rainchecks, the chosen solution/Components/State, origin & activity",
     parameters: { layout: "centered" },
 } satisfies Meta;
 

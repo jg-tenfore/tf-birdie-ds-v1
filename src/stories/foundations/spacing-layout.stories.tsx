@@ -13,7 +13,7 @@ import { Card, DocPage, DocSection, Token } from "../shared/doc-shell";
  * here exists to keep chrome cheap and give the working canvas the rest.
  */
 const meta = {
-    title: "Foundations/Spacing & Layout",
+    title: "Design System/Styles/Spacing",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

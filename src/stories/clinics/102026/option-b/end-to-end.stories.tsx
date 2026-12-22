@@ -19,7 +19,7 @@ import { ClinicListB, ClinicSessionsB } from "@/components/concepts/clinics/1020
  * column rather than read chip by chip.
  */
 const meta = {
-    title: "Flows/Clinics/102026/Option B — Roster first/End to end",
+    title: "Reviews/Oct 20 – Fixing the clinic screens/Option B — Roster first/End to end",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

@@ -20,7 +20,7 @@ import { EventCategoryGrid, EventOrderLineRow, eventOrderLines } from "@/compone
  * only app-bar affordance is the overflow menu.
  */
 const meta = {
-    title: "App Screens/15-events",
+    title: "Prototypes/Tablet/Events",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

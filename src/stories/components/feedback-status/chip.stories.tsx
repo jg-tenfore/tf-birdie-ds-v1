@@ -16,7 +16,7 @@ import { touchTarget } from "@/theme/tokens";
  * mis-tap something that isn't tappable. Controls get the full 48dp floor.
  */
 const meta = {
-    title: "Components/Feedback & Status/Chip",
+    title: "Design System/Components/Feedback & Status/Chip",
     component: Chip,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Chip>;

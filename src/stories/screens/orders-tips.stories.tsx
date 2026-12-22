@@ -19,7 +19,7 @@ import { AntlerEmptyState, ColumnHeaderBand, EdgeLabel } from "@/components/scre
  * Replicated as-is from `references/072926/9-ordersTips/`.
  */
 const meta = {
-    title: "App Screens/9-ordersTips",
+    title: "Prototypes/Tablet/Orders & Tips",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

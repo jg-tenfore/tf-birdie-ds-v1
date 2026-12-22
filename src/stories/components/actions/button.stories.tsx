@@ -16,7 +16,7 @@ import { touchTarget } from "@/theme/tokens";
  * is 56dp rather than 36px.
  */
 const meta = {
-    title: "Components/Actions/Button",
+    title: "Design System/Components/Actions/Button",
     component: Button,
     parameters: { layout: "centered" },
     argTypes: {

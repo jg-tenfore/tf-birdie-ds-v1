@@ -17,7 +17,7 @@ import { MobileTableOrder, MobileTables } from "@/components/mobile/screens/mobi
  * discovering later.
  */
 const meta = {
-    title: "Mobile Screens/7-tables",
+    title: "Prototypes/Mobile/Tables",
     parameters: { layout: "fullscreen", replica: true },
     /**
      * Portrait, only here.

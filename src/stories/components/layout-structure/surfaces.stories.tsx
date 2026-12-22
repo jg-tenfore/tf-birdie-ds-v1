@@ -26,7 +26,7 @@ import { layout, touchTarget } from "@/theme/tokens";
  * genuinely float — menus, dialogs, snackbars.
  */
 const meta = {
-    title: "Components/Layout & Structure/Surfaces",
+    title: "Design System/Components/Layout & Structure/Surfaces",
     component: Paper,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Paper>;

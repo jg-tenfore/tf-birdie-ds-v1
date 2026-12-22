@@ -29,7 +29,7 @@ import { detailFoursome } from "@/components/screens/tee-sheet/tee-sheet-data";
  * reservation ID and the loyalty delta. Ivar's ends "9 roudns" — the app's own
  * typo, kept verbatim.
  */
-const meta = { title: "App Screens/2-teesheet/Tee time detail — foursome", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/Tee time detail — foursome", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

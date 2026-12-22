@@ -12,7 +12,7 @@ import { ProShopOverflowMenu } from "@/components/screens/pro-shop/pro-shop-over
  * money leaving the drawer, and Quick Tab opens a tab without a customer.
  */
 const meta = {
-    title: "App Screens/1-proshop/Overflow menu",
+    title: "Prototypes/Tablet/Pro Shop/Overflow menu",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

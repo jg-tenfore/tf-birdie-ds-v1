@@ -16,7 +16,7 @@ import { fontFamily } from "@/theme/tokens";
  * spinner, because the operator plans around it.
  */
 const meta = {
-    title: "Components/Feedback & Status/Progress",
+    title: "Design System/Components/Feedback & Status/Progress",
     component: LinearProgress,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof LinearProgress>;

@@ -16,7 +16,7 @@ import { PotatoSkinsDetail, twoLineOrder } from "@/components/screens/restaurant
  * stays up rather than auto-dismissing.
  */
 const meta = {
-    title: "App Screens/5-quickorder/Item modifiers — cheeses",
+    title: "Prototypes/Tablet/Quick Order/Item modifiers — cheeses",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

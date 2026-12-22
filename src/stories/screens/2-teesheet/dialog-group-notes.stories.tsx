@@ -11,7 +11,7 @@ import { NotesDialog } from "@/components/screens/tee-sheet/tee-sheet-dialogs";
  * Note the placeholder is identical — "Enter notes for this customer" — in both,
  * which is a real inconsistency in the shipping app.
  */
-const meta = { title: "App Screens/2-teesheet/Dialog — group notes", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/Dialog — group notes", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

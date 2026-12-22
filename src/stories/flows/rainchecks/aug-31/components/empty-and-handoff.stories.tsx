@@ -63,7 +63,7 @@ import { PaneFrame } from "./pane-frame";
  * is a question for a pro shop rather than for a desk.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 31/Components/Empty state & hand-off",
+    title: "Reviews/Aug 31 – Rainchecks, the chosen solution/Components/Empty state & hand-off",
     parameters: { layout: "centered" },
 } satisfies Meta;
 
@@ -77,7 +77,7 @@ const ALL = creditsForCustomer(WESTON);
  * **The pair, as the Available tab renders them.**
  *
  * Compare against the shipping screen, which renders nothing at all here — see
- * [Aug 24 → 4 — Start to finish → Today](?path=/story/flows-rainchecks-aug-24-4-start-to-finish--today).
+ * [Aug 24 → 4 — Start to finish → Today](?path=/story/reviews-aug-24-the-raincheck-nobody-can-find-4-start-to-finish--today).
  */
 export const Together: Story = {
     name: "Together — what fills an empty Available tab",

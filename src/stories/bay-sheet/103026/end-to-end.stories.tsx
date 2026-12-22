@@ -50,7 +50,7 @@ import { BayWorkspace } from "@/components/concepts/bay-sheet/103026/bay-workspa
  * to get wrong in a build.
  */
 const meta = {
-    title: "Bay Sheet Oct 30/End to end",
+    title: "Reviews/Oct 30 – Bay sheet/End to end",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

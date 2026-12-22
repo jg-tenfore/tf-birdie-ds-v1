@@ -13,7 +13,7 @@ import { TeeSheetListView } from "@/components/screens/tee-sheet/tee-sheet-views
  * this facility: North, East, West. Picking one reloads the whole sheet; the
  * date and the layout toggle are unaffected.
  */
-const meta = { title: "App Screens/2-teesheet/List view — course picker", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/List view — course picker", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

@@ -25,7 +25,7 @@ import { fontFamily, radius, touchTarget } from "@/theme/tokens";
  * The quantity stepper below is the pattern the order panel uses.
  */
 const meta = {
-    title: "Components/Forms/Number Field",
+    title: "Design System/Components/Forms/Number Field",
     parameters: { layout: "padded" },
 } satisfies Meta;
 

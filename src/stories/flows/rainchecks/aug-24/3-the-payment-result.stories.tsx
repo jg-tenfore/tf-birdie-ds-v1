@@ -20,7 +20,7 @@ import { raincheckById } from "@/data/rainchecks";
  * from nothing, which is the same failure as the search, one step later.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 24/3 — The payment result",
+    title: "Reviews/Aug 24 – The raincheck nobody can find/3 — The payment result",
     parameters: { layout: "centered" },
 } satisfies Meta;
 

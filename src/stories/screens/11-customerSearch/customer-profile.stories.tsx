@@ -43,7 +43,7 @@ import { bookingsForCustomer, may12Sheet, todaySheet } from "@/data/tee-sheet";
  * sheet today** story for someone who is actually playing.
  */
 const meta = {
-    title: "App Screens/11-customerSearch/Customer profile",
+    title: "Prototypes/Tablet/Customer Search/Customer profile",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

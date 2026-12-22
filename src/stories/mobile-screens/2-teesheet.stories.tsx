@@ -35,7 +35,7 @@ import {
  * times are the transcribed ones, so the detail screens still match.
  */
 const meta = {
-    title: "Mobile Screens/2-teesheet",
+    title: "Prototypes/Mobile/Tee Sheet",
     parameters: { layout: "fullscreen", replica: true },
     globals: { viewport: { value: "mobile", isRotated: false } },
 } satisfies Meta;
@@ -212,7 +212,7 @@ export const CartSignOutComplete: Story = { name: "Cart sign out — ready", ren
  *
  * So the holes become a stepper — the same control the raincheck work settled
  * on for the same value in
- * [Aug 31 → 5](?path=/story/flows-rainchecks-aug-31-5-issue-the-group--the-screen)
+ * [Aug 31 → 5](?path=/story/reviews-aug-31-rainchecks-the-chosen-solution-5-issue-the-group--the-screen)
  * — with the credit and the percentage directly above it, so the money is
  * always visible beside the number producing it.
  *

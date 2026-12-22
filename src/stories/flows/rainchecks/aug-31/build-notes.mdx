@@ -1,6 +1,6 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 
-<Meta title="Flows/Rainchecks/Aug 31/Build notes" />
+<Meta title="Reviews/Aug 31 – Rainchecks, the chosen solution/Build notes" />
 
 # Build notes — the RAIN tender, Option B
 
@@ -208,19 +208,19 @@ Each links the story that specifies it.
 
 **Available**
 
-- [Two credits, the ordinary day](?path=/story/flows-rainchecks-aug-31-1-the-rain-tender--available-common) — the path a course runs all day
-- [Empty — the incident](?path=/story/flows-rainchecks-aug-31-1-the-rain-tender--available-empty) — **the branch that decides whether this worked**
-- [A search that finds nothing](?path=/story/flows-rainchecks-aug-31-1-the-rain-tender--available-search-empty) — hands off, carrying the query
-- One credit that does not cover the ticket — see [Credit row → Covers it, and doesn't](?path=/story/flows-rainchecks-aug-31-components-credit-row--coverage)
+- [Two credits, the ordinary day](?path=/story/reviews-aug-31-rainchecks-the-chosen-solution-1-the-rain-tender--available-common) — the path a course runs all day
+- [Empty — the incident](?path=/story/reviews-aug-31-rainchecks-the-chosen-solution-1-the-rain-tender--available-empty) — **the branch that decides whether this worked**
+- [A search that finds nothing](?path=/story/reviews-aug-31-rainchecks-the-chosen-solution-1-the-rain-tender--available-search-empty) — hands off, carrying the query
+- One credit that does not cover the ticket — see [Credit row → Covers it, and doesn't](?path=/story/reviews-aug-31-rainchecks-the-chosen-solution-components-credit-row--coverage)
 
 **History**
 
-- [Used, expired, cancelled](?path=/story/flows-rainchecks-aug-31-1-the-rain-tender--history) — the cart customer's, ranked
-- [Searched across every customer](?path=/story/flows-rainchecks-aug-31-1-the-rain-tender--history-searched) — spendable rows selectable
+- [Used, expired, cancelled](?path=/story/reviews-aug-31-rainchecks-the-chosen-solution-1-the-rain-tender--history) — the cart customer's, ranked
+- [Searched across every customer](?path=/story/reviews-aug-31-rainchecks-the-chosen-solution-1-the-rain-tender--history-searched) — spendable rows selectable
 - Nothing has ever been issued to this customer — the only true "nothing"
 
 **Empty-state sentences** — every variant `noCreditsSummary()` has to produce is
-in [Empty state & hand-off](?path=/story/flows-rainchecks-aug-31-components-empty-state-hand-off--summary-variants).
+in [Empty state & hand-off](?path=/story/reviews-aug-31-rainchecks-the-chosen-solution-components-empty-state-hand-off--summary-variants).
 
 ---
 
@@ -258,7 +258,7 @@ in [Empty state & hand-off](?path=/story/flows-rainchecks-aug-31-components-empt
 ## 8b. The issue screen (Option B — chosen)
 
 Where credits come from. Step 2 of the journey; screen **5** in this folder
-because it arrived last. See [5 — Issue the group](<?path=/story/flows-rainchecks-aug-31-5-issue-the-group--the-whole-trip>).
+because it arrived last. See [5 — Issue the group](<?path=/story/reviews-aug-31-rainchecks-the-chosen-solution-5-issue-the-group--the-whole-trip>).
 
 ### The batch model
 
@@ -365,7 +365,7 @@ to a single-issue screen — a build question, on WJ-71.
    *unspent* credit from another course is also invisible, that is a worse bug
    than the used one — a live credit failing at the wrong terminal — and it should
    lead this work rather than follow it. **Nobody has checked the device.** See
-   [4 → The near miss](?path=/story/flows-rainchecks-aug-31-4-start-to-finish--found-elsewhere).
+   [4 → The near miss](?path=/story/reviews-aug-31-rainchecks-the-chosen-solution-4-start-to-finish--found-elsewhere).
 2. **Should Available auto-switch to History when empty?** One tap versus zero,
    against losing the fact that Available *was* empty.
 3. **Can an expired credit be honoured with an override?** Decides whether

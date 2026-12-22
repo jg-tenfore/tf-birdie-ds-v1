@@ -42,7 +42,7 @@ import {
  * four.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 31/5 — Issue the group",
+    title: "Reviews/Aug 31 – Rainchecks, the chosen solution/5 — Issue the group",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

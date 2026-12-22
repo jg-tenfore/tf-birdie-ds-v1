@@ -24,7 +24,7 @@ import { DocPage, DocSection, Grid, Token } from "../shared/doc-shell";
  * device instead of looking like a web app someone put on a tablet.
  */
 const meta = {
-    title: "Foundations/Icons",
+    title: "Design System/Styles/Icons",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

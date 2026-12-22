@@ -11,7 +11,7 @@ import { MobileOrdersTips, tradedDayPayments, tradedDayTotals } from "@/componen
  * once.
  */
 const meta = {
-    title: "Mobile Screens/9-ordersTips",
+    title: "Prototypes/Mobile/Orders & Tips",
     parameters: { layout: "fullscreen", replica: true },
     globals: { viewport: { value: "mobile", isRotated: false } },
 } satisfies Meta;

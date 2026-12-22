@@ -13,7 +13,7 @@ import { appColors, appRadius } from "@/theme/app-replica-tokens";
  * already is. SAVE stays disabled until the layout changes.
  */
 const meta = {
-    title: "App Screens/10-tablechart/Empty room",
+    title: "Prototypes/Tablet/Table Chart/Empty room",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

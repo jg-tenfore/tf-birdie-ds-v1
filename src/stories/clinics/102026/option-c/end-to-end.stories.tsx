@@ -20,7 +20,7 @@ import { ClinicBookingC } from "@/components/concepts/clinics/102026/option-c-gu
  * the list; swap it if the list should differ too.
  */
 const meta = {
-    title: "Flows/Clinics/102026/Option C — Guest first/End to end",
+    title: "Reviews/Oct 20 – Fixing the clinic screens/Option C — Guest first/End to end",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

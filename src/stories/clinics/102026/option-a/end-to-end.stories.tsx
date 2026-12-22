@@ -16,7 +16,7 @@ import { ClinicListA, ClinicSessionsA } from "@/components/concepts/clinics/1020
  * roster is answered on screen two instead of never.
  */
 const meta = {
-    title: "Flows/Clinics/102026/Option A — Counts in place/End to end",
+    title: "Reviews/Oct 20 – Fixing the clinic screens/Option A — Counts in place/End to end",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

@@ -19,7 +19,7 @@ import { fontFamily } from "@/theme/tokens";
  * use.
  */
 const meta = {
-    title: "Components/Forms/Autocomplete",
+    title: "Design System/Components/Forms/Autocomplete",
     component: Autocomplete,
     parameters: { layout: "padded" },
     // Stories render their own instance; this satisfies Autocomplete's required

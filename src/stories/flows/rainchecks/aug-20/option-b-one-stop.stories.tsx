@@ -44,7 +44,7 @@ import { appColors } from "@/theme/app-replica-tokens";
  * behaves, not about layout, and it should be answered by asking a pro shop.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 20/Option B — One stop for the group",
+    title: "Reviews/Aug 20 – Rainchecks for the whole group/Option B — One stop for the group",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

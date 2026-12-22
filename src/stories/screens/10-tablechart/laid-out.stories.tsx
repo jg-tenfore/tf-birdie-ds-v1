@@ -18,7 +18,7 @@ import { TableChartRoom } from "@/components/screens/restaurant/table-chart-room
  * same `bigroom` seed, so the two screens show one room.
  */
 const meta = {
-    title: "App Screens/10-tablechart/Laid out",
+    title: "Prototypes/Tablet/Table Chart/Laid out",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

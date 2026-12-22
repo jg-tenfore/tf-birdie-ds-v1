@@ -17,7 +17,7 @@ import { Card, DocPage, DocSection, Token } from "../shared/doc-shell";
  * is enforced in the theme, not in review comments.
  */
 const meta = {
-    title: "Foundations/Touch Targets",
+    title: "Design System/Styles/Touch Targets",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

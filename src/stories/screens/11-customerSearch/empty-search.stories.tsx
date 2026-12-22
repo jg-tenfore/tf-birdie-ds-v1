@@ -9,7 +9,7 @@ import { CustomerSearchField } from "@/components/screens/operations/customer-se
  * canvas stays empty rather than showing recent or nearby customers.
  */
 const meta = {
-    title: "App Screens/11-customerSearch/Empty search",
+    title: "Prototypes/Tablet/Customer Search/Empty search",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

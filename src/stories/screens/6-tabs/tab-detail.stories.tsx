@@ -14,7 +14,7 @@ import { SeatPanel, dinnerTiles, editorTitle } from "@/components/screens/restau
  * weighted, though only one of them ends the transaction.
  */
 const meta = {
-    title: "App Screens/6-tabs/Tab detail",
+    title: "Prototypes/Tablet/Tabs/Tab detail",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

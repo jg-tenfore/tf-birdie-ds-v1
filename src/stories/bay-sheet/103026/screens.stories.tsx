@@ -15,7 +15,7 @@ import ReplayIcon from "@mui/icons-material/Replay";
  * numbers, so a developer can find the sentence that asked for each thing.
  */
 const meta = {
-    title: "Bay Sheet Oct 30/Screens",
+    title: "Reviews/Oct 30 – Bay sheet/Screens",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

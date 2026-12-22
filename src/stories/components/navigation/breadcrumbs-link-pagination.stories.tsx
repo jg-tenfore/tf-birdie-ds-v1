@@ -20,7 +20,7 @@ import { touchTarget } from "@/theme/tokens";
  * something important.
  */
 const meta = {
-    title: "Components/Navigation/Breadcrumbs, Link & Pagination",
+    title: "Design System/Components/Navigation/Breadcrumbs, Link & Pagination",
     parameters: { layout: "padded" },
 } satisfies Meta;
 

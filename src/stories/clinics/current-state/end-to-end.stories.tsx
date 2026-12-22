@@ -34,7 +34,7 @@ import { ClinicList, ClinicSessionPicker } from "@/components/screens/clinics/cl
  * *Come learn the game!*; the receipt prints *Girls Summer Camp*.
  */
 const meta = {
-    title: "Flows/Clinics/Current state/End to end",
+    title: "Prototypes/Flows/Clinics/End to end",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

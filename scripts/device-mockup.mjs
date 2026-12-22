@@ -23,7 +23,7 @@
  * Usage:
  *
  *   node scripts/device-mockup.mjs \
- *     --story mobile-screens-4-baysheet--bay-sheet \
+ *     --story prototypes-mobile-bay-sheet--bay-sheet \
  *     --out references/111826/export/baysheet \
  *     references/111826/QuestHandheld.webp references/111826/QuestHandheld_Hand.webp
  *

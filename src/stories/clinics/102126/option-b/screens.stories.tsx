@@ -18,7 +18,7 @@ import { ClinicBookingB, openLabelsB } from "@/components/concepts/clinics/10212
  * first step and watch the table change under it.
  */
 const meta = {
-    title: "Flows/Clinics/102126/Option B — Party up front/Screens",
+    title: "Reviews/Oct 21 – Clinics, the party question/Option B — Party up front/Screens",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

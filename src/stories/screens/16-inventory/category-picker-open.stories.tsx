@@ -11,7 +11,7 @@ import { InventoryCategoryMenu, InventoryCountList, inventoryCountRows } from "@
  * visible beneath it.
  */
 const meta = {
-    title: "App Screens/16-inventory/Category picker open",
+    title: "Prototypes/Tablet/Inventory/Category picker open",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

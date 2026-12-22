@@ -19,7 +19,7 @@ import { ClinicBookingC } from "@/components/concepts/clinics/102026/option-c-gu
  * Every story is live: tap the dates.
  */
 const meta = {
-    title: "Flows/Clinics/102026/Option C — Guest first/Screens",
+    title: "Reviews/Oct 20 – Fixing the clinic screens/Option C — Guest first/Screens",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

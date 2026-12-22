@@ -31,7 +31,7 @@ import { RaincheckForm } from "@/components/screens/tee-sheet/raincheck-form";
  * left column change with it. There is no confirmation and no undo.
  */
 const meta = {
-    title: "Flows/Rainchecks/2 — Create raincheck",
+    title: "Prototypes/Flows/Rainchecks/2 — Create raincheck",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

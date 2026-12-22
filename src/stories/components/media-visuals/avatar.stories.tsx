@@ -13,7 +13,7 @@ import { brand } from "@/theme/tokens";
  * differently on purpose — see below.
  */
 const meta = {
-    title: "Components/Media & Visuals/Avatar",
+    title: "Design System/Components/Media & Visuals/Avatar",
     component: Avatar,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Avatar>;

@@ -22,7 +22,7 @@ import { MobileCourtSheet } from "@/components/mobile/screens/mobile-court-sheet
  * one. The pager goes with it, because one facility at a time has no pages.
  */
 const meta = {
-    title: "Mobile Screens/3-coursheet",
+    title: "Prototypes/Mobile/Court Sheet",
     parameters: { layout: "fullscreen", replica: true },
     /**
      * Portrait, only here.

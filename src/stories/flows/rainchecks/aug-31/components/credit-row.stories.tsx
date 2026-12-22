@@ -43,7 +43,7 @@ import { PaneFrame } from "./pane-frame";
  * not.** A spendable credit's history is not what the operator is deciding on.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 31/Components/Credit row",
+    title: "Reviews/Aug 31 – Rainchecks, the chosen solution/Components/Credit row",
     parameters: { layout: "centered" },
 } satisfies Meta;
 

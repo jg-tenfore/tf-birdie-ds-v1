@@ -10,7 +10,7 @@ import { NotesDialog } from "@/components/screens/tee-sheet/tee-sheet-dialogs";
  * A free-text note against the customer, carried between visits. Both buttons
  * are slate — the app does not weight Save above Cancel here.
  */
-const meta = { title: "App Screens/2-teesheet/Dialog — customer notes", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/Dialog — customer notes", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

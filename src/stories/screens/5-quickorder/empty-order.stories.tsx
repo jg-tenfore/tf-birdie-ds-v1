@@ -14,7 +14,7 @@ import { Menu } from "@/components/screens/restaurant/quick-order-story-parts";
  * COMBOS at the same time, which is why the bar carries five buttons.
  */
 const meta = {
-    title: "App Screens/5-quickorder/Empty order",
+    title: "Prototypes/Tablet/Quick Order/Empty order",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

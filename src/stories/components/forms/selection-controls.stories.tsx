@@ -23,7 +23,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * something right away, it should not be a switch.
  */
 const meta = {
-    title: "Components/Forms/Selection Controls",
+    title: "Design System/Components/Forms/Selection Controls",
     component: Checkbox,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Checkbox>;

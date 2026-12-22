@@ -19,7 +19,7 @@ import { appColors } from "@/theme/app-replica-tokens";
  * inside item edit and the field that opens it sits under the item's name.
  */
 const meta = {
-    title: "App Screens/5-quickorder/Order notes dialog",
+    title: "Prototypes/Tablet/Quick Order/Order notes dialog",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

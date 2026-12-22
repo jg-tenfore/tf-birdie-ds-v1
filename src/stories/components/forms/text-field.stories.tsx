@@ -20,7 +20,7 @@ import { fontFamily, touchTarget } from "@/theme/tokens";
  * zoom mid-transaction is a lost sale.
  */
 const meta = {
-    title: "Components/Forms/Text Field",
+    title: "Design System/Components/Forms/Text Field",
     component: TextField,
     parameters: { layout: "centered" },
     args: { label: "Guest name", placeholder: "Search members", helperText: "", error: false, disabled: false },

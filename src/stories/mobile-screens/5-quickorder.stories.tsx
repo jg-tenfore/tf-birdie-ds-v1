@@ -12,7 +12,7 @@ import { MobileItemDetail, MobileOpenFood, MobileQuickOrder } from "@/components
  * the anchored menus become bottom sheets.
  */
 const meta = {
-    title: "Mobile Screens/5-quickorder",
+    title: "Prototypes/Mobile/Quick Order",
     parameters: { layout: "fullscreen", replica: true },
     /**
      * Portrait, only here.

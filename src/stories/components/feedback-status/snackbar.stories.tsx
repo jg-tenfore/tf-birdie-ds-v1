@@ -21,7 +21,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * action bar — visible without covering the Charge button.
  */
 const meta = {
-    title: "Components/Feedback & Status/Snackbar",
+    title: "Design System/Components/Feedback & Status/Snackbar",
     component: Snackbar,
     parameters: { layout: "padded" },
     args: { open: true },

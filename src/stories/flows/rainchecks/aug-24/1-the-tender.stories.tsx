@@ -34,7 +34,7 @@ import { creditsForCustomer, rainchecks } from "@/data/rainchecks";
  * bar. Open the two side by side.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 24/1 — The counter moment",
+    title: "Reviews/Aug 24 – The raincheck nobody can find/1 — The counter moment",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

@@ -14,7 +14,7 @@ import { SeatPanel, dinnerTiles, editorTitle } from "@/components/screens/restau
  * category tile, and has no scrim.
  */
 const meta = {
-    title: "App Screens/6-tabs/Tab detail — line menu",
+    title: "Prototypes/Tablet/Tabs/Tab detail — line menu",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

@@ -24,7 +24,7 @@ import { raincheckById } from "@/data/rainchecks";
  * unchanged; choosing Option B does not change what a receipt should say.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 31/3 — The payment result",
+    title: "Reviews/Aug 31 – Rainchecks, the chosen solution/3 — The payment result",
     parameters: { layout: "centered" },
 } satisfies Meta;
 

@@ -18,7 +18,7 @@ import { fontFamily, touchTarget } from "@/theme/tokens";
  * of them, drop shadows stop separating anything and just add grain.
  */
 const meta = {
-    title: "Components/Layout & Structure/Card",
+    title: "Design System/Components/Layout & Structure/Card",
     component: Card,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Card>;

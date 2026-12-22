@@ -16,7 +16,7 @@ import { TeeSheetListView } from "@/components/screens/tee-sheet/tee-sheet-views
  * The 5:58 PM row also shows a key glyph on the first position here: that
  * reservation's cart has been signed out since the previous capture.
  */
-const meta = { title: "App Screens/2-teesheet/List view — tee time menu", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/List view — tee time menu", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

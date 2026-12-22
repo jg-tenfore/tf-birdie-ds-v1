@@ -23,7 +23,7 @@ import { RaincheckListingScreen } from "@/components/concepts/rainchecks/rainche
  * drawer before showing the screen itself.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 24/2 — The searchable listing",
+    title: "Reviews/Aug 24 – The raincheck nobody can find/2 — The searchable listing",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

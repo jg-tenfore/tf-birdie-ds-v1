@@ -25,7 +25,7 @@ import { EditReservationScreen } from "@/components/screens/tee-sheet/tee-time-e
  * **SAVE FEES TO ALL** applies this selection to every player in the tee time,
  * which is why it sits beside SAVE rather than being folded into it.
  */
-const meta = { title: "App Screens/2-teesheet/Edit reservation — fees", parameters: { layout: "fullscreen" } } satisfies Meta;
+const meta = { title: "Prototypes/Tablet/Tee Sheet/Edit reservation — fees", parameters: { layout: "fullscreen" } } satisfies Meta;
 export default meta;
 type Story = StoryObj<typeof meta>;
 

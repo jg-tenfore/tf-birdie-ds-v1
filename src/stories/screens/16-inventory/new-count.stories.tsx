@@ -9,7 +9,7 @@ import { InventoryNewCountForm } from "@/components/screens/operations/inventory
  * title has been entered.
  */
 const meta = {
-    title: "App Screens/16-inventory/New count",
+    title: "Prototypes/Tablet/Inventory/New count",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
