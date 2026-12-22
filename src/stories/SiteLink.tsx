@@ -117,7 +117,7 @@ export const PAGES_ORIGIN = "https://jg-tenfore.github.io/tf-birdie-ds-v1/";
 /** `true` in `storybook dev`, `false` in `storybook build` (Vite's own flag). */
 const IS_DEV = Boolean(import.meta.env?.DEV);
 
-/** The prototype dev server (`npm run dev:app`). One server, four entries. */
+/** The prototype dev server (`npm run dev:app`). One server: the four apps, and the two tables prototypes. */
 export const DEV_PROTOTYPE_ORIGIN = ((import.meta.env?.VITE_PROTOTYPE_ORIGIN as string | undefined) ?? "http://localhost:5181").replace(
     /\/$/,
     "",
@@ -143,6 +143,35 @@ export function surfaceUrl(id: SurfaceId, path = ""): string {
     if (sid === "site") return IS_DEV ? `${PAGES_ORIGIN}${path}` : `${SITE_ROOT}${path}`;
     if (IS_DEV) return `${DEV_PROTOTYPE_ORIGIN}/${surface.file}${path}`;
     return `${SITE_ROOT}${surface.dir}/${surface.file}${path}`;
+}
+
+/**
+ * The tables prototypes (Dec 22): `tables.html` for the counter terminal and `tables-mobile.html`
+ * for the handheld, two more entries in the same build. They are not among the `SURFACES` because
+ * they are not full apps: no PIN, no store, no routes. They show the new tables experience alone,
+ * and take the screen, the scope and the device in the address.
+ */
+export const TABLES_PROTOTYPE_FILES = { tablet: "tables.html", handheld: "tables-mobile.html" } as const;
+
+export type TablesPrototypeDevice = "clover-mini" | "large-display" | "quest-handheld" | "clover-flex" | "phone-canvas";
+
+export function tablesPrototypeUrl({
+    app = "tablet",
+    view = "floor",
+    scope = "v1",
+    device,
+}: {
+    app?: keyof typeof TABLES_PROTOTYPE_FILES;
+    /** The tablet's screen. The handheld has one. */
+    view?: "floor" | "builder";
+    scope?: "v1" | "v2";
+    /** Omit for the app's own default: the Clover Mini, or the Quest handheld. */
+    device?: TablesPrototypeDevice;
+} = {}): string {
+    const query = `?${app === "tablet" ? `view=${view}&` : ""}scope=${scope}${device ? `&device=${device}` : ""}`;
+    const file = TABLES_PROTOTYPE_FILES[app];
+    if (IS_DEV) return `${DEV_PROTOTYPE_ORIGIN}/${file}${query}`;
+    return `${SITE_ROOT}prototype/${file}${query}`;
 }
 
 /* -------------------------------------------------------------------- routes */

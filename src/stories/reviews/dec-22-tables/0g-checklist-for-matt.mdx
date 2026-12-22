@@ -1,0 +1,71 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { Banner, Callout, DocButton, DocLink, DocPage, Pill, Section } from "../../docs-kit/docs-kit";
+import { CheckTable, ISSUE, NEEDS_A_YES, NOT_IN_THIS_ISSUE, issueCount, startOf } from "./checklist";
+import { NeedPill } from "./proposals";
+
+<Meta title="Reviews/Dec 22 – Tables for Birdie V1/Checklist for Matt" />
+
+export const G = "reviews-dec-22-tables-for-birdie-v1";
+
+<DocPage>
+
+<Banner
+    eyebrow="Review · Dec 22, 2026"
+    title="Checklist for Matt"
+    pills={
+        <>
+            <Pill tone="brand">{issueCount} checks</Pill>
+            <Pill>{ISSUE.length} groups</Pill>
+            <Pill tone="amber">{NEEDS_A_YES.length} need a yes first</Pill>
+            <Pill>{NOT_IN_THIS_ISSUE.length} not in this issue</Pill>
+            <Pill>Draft · not in Linear</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to={`${G}-3-side-panel-on-tap--tap-look-then-open`}>Play the flow</DocButton>
+            <DocLink to={`${G}-before-and-after--overview`}>Before and after</DocLink>
+            <DocLink to={`${G}-v2-and-v1-scope--overview`}>V2 and V1 scope</DocLink>
+        </>
+    }
+>
+    One issue’s worth, for the build that has to be showable by Friday, Jan 22. Each line can be checked against a build with a yes or a no, and each opens the screen it describes. The first five tables use only what an open order or a saved room already carries. The last two are everything else, kept apart so the issue stays small.
+</Banner>
+
+<Section title="How to use it">
+    <div style={{ display: "grid", gap: 10 }}>
+        <div>
+            <NeedPill need="have" /> The data is there today, by what Matt said on the Dec 22 call. If a line marked this way is wrong about
+            that, it is the most useful correction to make.
+        </div>
+        <div>
+            <NeedPill need="confirm" /> Needs one flag, one field or one decision. Not in the issue until it gets a yes.
+        </div>
+        <div>
+            <NeedPill need="new" /> Needs reservation or seating data. Not in the issue.
+        </div>
+    </div>
+</Section>
+
+{ISSUE.map((g) => (
+    <Section key={g.id} id={g.id} title={g.title} intro={g.intro}>
+        <CheckTable checks={g.checks} start={startOf(g.id)} />
+    </Section>
+))}
+
+<Section title="Needs a yes first" intro="Drawn and small, but each rests on something the call did not cover. A yes moves the line into the issue.">
+    <CheckTable checks={NEEDS_A_YES} start={issueCount + 1} />
+</Section>
+
+<Section title="Not in this issue" intro="Drawn only to show where the path ends.">
+    <CheckTable checks={NOT_IN_THIS_ISSUE} start={issueCount + NEEDS_A_YES.length + 1} />
+</Section>
+
+<Callout tone="amber" title="This page is the draft.">
+    Nothing has been posted to Linear. The lines are written to be pasted into one issue once Justin has read them. The sizes behind the order
+    of work are design estimates, on <DocLink to={`${G}-effort-vs-impact--overview`}>Effort vs impact</DocLink>, and they are Matt’s to
+    correct.
+</Callout>
+
+</DocPage>

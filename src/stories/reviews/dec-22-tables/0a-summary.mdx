@@ -1,0 +1,408 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import {
+    Banner,
+    Bullets,
+    Callout,
+    DocButton,
+    DocLink,
+    DocPage,
+    DocTable,
+    Pill,
+    Quote,
+    Section,
+    StatusPill,
+    Steps,
+    Timeline,
+    mobilePrototype,
+} from "../../docs-kit/docs-kit";
+import { tablesPrototypeUrl } from "../../SiteLink";
+import { ShotGrid } from "../review-parts";
+import { PROPOSALS, ProposalSummary, countWhen } from "./proposals";
+
+<Meta title="Reviews/Dec 22 – Tables for Birdie V1/Summary" />
+
+export const G = "reviews-dec-22-tables-for-birdie-v1";
+
+<DocPage>
+
+<Banner
+    eyebrow="Review · Dec 22, 2026"
+    title="Tables for Birdie V1"
+    pills={
+        <>
+            <Pill tone="brand">{PROPOSALS.length} proposals</Pill>
+            <Pill>{countWhen("jan22")} suggested for Jan 22</Pill>
+            <Pill>Deadline Fri, Jan 22</Pill>
+            <Pill tone="amber">1 decision open</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton href={tablesPrototypeUrl()}>Open the tables prototype</DocButton>
+            <DocButton href={tablesPrototypeUrl({ app: "handheld" })}>Open it on the handheld</DocButton>
+            <DocButton variant="secondary" to={`${G}-before-and-after--overview`}>
+                Before and after
+            </DocButton>
+            <DocLink to={`${G}-checklist-for-matt--overview`}>Checklist for Matt</DocLink>
+            <DocLink to={`${G}-effort-vs-impact--overview`}>Effort vs impact</DocLink>
+            <DocLink to={`${G}-instructions-from-development--overview`}>Instructions from development</DocLink>
+            <DocLink to={`${G}-v2-and-v1-scope--overview`}>V2 and V1 scope</DocLink>
+        </>
+    }
+>
+    <b>Better tables inside Birdie V1, in steps.</b> The Tables screen draws the room Table Chart already saves. Each table says what its open order already knows. A tap opens a panel on the right before the order screen that exists today. Nothing here turns V1 into V2 in one move, and nothing in the Jan 22 set needs data V1 does not hold. Whatever leans on reservations or seating is drawn, marked, and kept out.
+</Banner>
+
+<Callout tone="mint" title="Try it">
+    The tables prototypes are this review on its own, working, with nothing else from the POS around it. There are two, the way the full
+    prototype is a terminal and a phone: <DocLink href={tablesPrototypeUrl()}>the counter terminal</DocLink>, with the floor, the side
+    panel and the room builder, and <DocLink href={tablesPrototypeUrl({ app: "handheld" })}>the handheld</DocLink>, with the list of
+    tables, its sheet and the order screen. Each bar ends in two dropdowns. <b>Device</b> lays the screen out on the hardware Birdie runs
+    on, the same list Birdie V2 uses. <b>Scope</b>, at the far right, switches between <b>V1 scope</b>, what an open order already carries,
+    and <b>V2 scope</b>, everything Birdie V2’s tables do, drawn in V1.
+    <br />
+    <br />
+    Straight to: <DocLink href={tablesPrototypeUrl({ view: "floor", scope: "v2" })}>the floor in V2 scope</DocLink>,{" "}
+    <DocLink href={tablesPrototypeUrl({ view: "builder" })}>the room builder</DocLink>,{" "}
+    <DocLink href={tablesPrototypeUrl({ app: "handheld", device: "clover-flex" })}>the handheld on the shortest screen</DocLink>,{" "}
+    <DocLink href={tablesPrototypeUrl({ app: "handheld", scope: "v2" })}>the handheld in V2 scope</DocLink>. For comparison, today’s
+    phone build is <DocLink href={mobilePrototype("/tables")}>the V1 handheld prototype</DocLink> (any four digits as the PIN, then
+    Tables in the menu).
+</Callout>
+
+<Section title="What we heard" intro="From the Dec 22 call, by person. Paraphrased; the exact words are at the foot of the page and on Instructions from development.">
+    <DocTable
+        columns={["Who", "What was said", "Signal"]}
+        widths={["16%", "64%", "20%"]}
+        rows={[
+            [
+                "John",
+                <>
+                    Asked what could be shown at the PGA Show, Jan 26 to 29, 2027, and at the Golf Business Conference in the three days before it.
+                </>,
+                <StatusPill tone="now">The reason for the date</StatusPill>,
+            ],
+            [
+                "Weston and Matt, Dec 21",
+                <>
+                    Judged that the tee sheet and the POS before the end of January is not realistic. Tables is the deliverable, and the deadline is
+                    Friday, Jan 22.
+                </>,
+                <StatusPill tone="done">Settled</StatusPill>,
+            ],
+            [
+                "Jonathan, as reported",
+                <>
+                    He was not on the call. He wants this badly and feels deals have been lost over the food and beverage layout. The complaint as it
+                    was relayed: plain boxes, with no metadata, no capacity and no status.
+                </>,
+                <StatusPill tone="now">The problem</StatusPill>,
+            ],
+            [
+                "Weston",
+                <>
+                    Leans toward building the V2 designs in phases: tables, then the POS look, then tables to POS, then the tee sheet, then the rest.
+                    His scope for now: a room builder with the new shapes (round, square, oval, long, diamond) plus barriers, regions and labels; a
+                    floor that shows the table, its server and its time; a tap that opens the existing seat-by-seat order, with no new popover for
+                    now; and the bottom row of buttons left as it is.
+                </>,
+                <StatusPill tone="open">To confirm</StatusPill>,
+            ],
+            [
+                "Justin",
+                <>
+                    Mixing V2 screens into V1 will look inconsistent. Proposed refining tables inside V1’s own design system instead. The
+                    documentation will be a short checklist, with every edge case and component drawn so Matt can answer each with a yes or a no.
+                </>,
+                <StatusPill tone="open">To confirm</StatusPill>,
+            ],
+            [
+                "Matt",
+                <>
+                    V1 has no reservation data and no seating data. Some order information can go on the floor. He prefers to go step by step: the
+                    table designer and the tables view. Seats can show capacity and how many are taken. Shapes are generated, not drawn. A right
+                    panel is probably better than a floating overlay. <DocLink to={`${G}-instructions-from-development--overview`}>Instructions from development</DocLink>
+                </>,
+                <StatusPill tone="done">The constraints</StatusPill>,
+            ],
+        ]}
+    />
+</Section>
+
+<Section title="The decision still open" intro="Weston is to confirm it with Matt and Jonathan.">
+    <DocTable
+        columns={["", "A V1 facelift", "V2 in phases"]}
+        widths={["18%", "41%", "41%"]}
+        rows={[
+            ["Whose lean", "Justin", "Weston"],
+            [
+                "What it means",
+                "Tables get better inside V1’s own look: the dark header, the bottom row of big buttons, the replica theme.",
+                "V2’s designs are built one area at a time, tables first, and each area ships in V2’s look as it lands.",
+            ],
+            [
+                "The risk",
+                "V1 stays V1 for longer.",
+                "A V2 screen beside V1 screens looks like two products until the rest catches up.",
+            ],
+            [
+                "On the colours",
+                "Two screens are already built in the new colours, so the mix has begun either way.",
+                "Weston’s view was to keep going through the in-between phase. Matt’s aim is to look more like the new design language.",
+            ],
+        ]}
+    />
+    <Callout title="What this review assumes.">
+        The first column, with the new colours. Every mockup is on V1’s header and bottom row. If the answer is the second column, tables are
+        still the first phase and the steps below are the same steps. What changes is the chrome around them.
+    </Callout>
+</Section>
+
+<Section
+    title="Scope, in short"
+    intro={
+        <>
+            The full reading, feature by feature against V2, is on <DocLink to={`${G}-v2-and-v1-scope--overview`}>V2 and V1 scope</DocLink>.
+        </>
+    }
+>
+    <Bullets
+        items={[
+            [
+                "In, for Jan 22.",
+                "The room drawn on the Tables screen. Chairs as capacity, filled as they are taken. The server, the time and the total on the table. The side panel before the order. The builder with five shapes. The phone’s list.",
+            ],
+            [
+                "Drawn, and waiting for a yes.",
+                "Anything that needs one flag or one field nobody discussed: check requested, out of service, my tables, the long-table marks, the legend and room tabs, barriers and labels.",
+            ],
+            [
+                "Out, until the data exists.",
+                "Reserved tables, seating a booking, paid but still sitting, bussing, server sections. Matt said V1 has no reservation or seating data, so none of these is in the Jan 22 set.",
+            ],
+        ]}
+    />
+</Section>
+
+<Section title="Matt’s limits" intro="Each one is drawn as a screen, so it can be checked.">
+    <DocTable
+        columns={["Limit", "Where it is drawn"]}
+        widths={["64%", "36%"]}
+        rows={[
+            [
+                "A minimum supported size for the editor and for the display.",
+                <DocLink to={`${G}-2-the-table-token--minimum-size`}>Minimum size</DocLink>,
+            ],
+            [
+                "No table editor on a phone. On a phone, a small zoomed view or a list.",
+                <DocLink to={`${G}-on-the-phone--overview`}>On the phone</DocLink>,
+            ],
+            [
+                "Nothing much smaller than a 14-inch tablet for the editor.",
+                <DocLink to={`${G}-4-room-builder--too-small`}>A screen too small for the builder</DocLink>,
+            ],
+            [
+                "Nothing relies on right-click. A right-click is a long press.",
+                <DocLink to={`${G}-4-room-builder--long-press`}>Long press is right-click</DocLink>,
+            ],
+            [
+                "Everything works with a thumb and with a mouse pointer.",
+                <DocLink to={`${G}-2-the-table-token--touch-targets`}>Touch targets</DocLink>,
+            ],
+            [
+                "No picture assets. Tables are generated from a few shapes and sizes.",
+                <DocLink to={`${G}-2-the-table-token--shapes-and-sizes`}>Shapes and sizes</DocLink>,
+            ],
+            [
+                "He wants the link, not a long spec.",
+                <DocLink to={`${G}-checklist-for-matt--overview`}>Checklist for Matt</DocLink>,
+            ],
+        ]}
+    />
+</Section>
+
+<Section title="The dates">
+    <Timeline
+        items={[
+            {
+                date: "Dec 21, 2026",
+                status: "done",
+                title: "Tables chosen as the deliverable",
+                body: "Weston and Matt judged the tee sheet and the POS before the end of January unrealistic.",
+            },
+            {
+                date: "Dec 22, 2026",
+                status: "now",
+                title: "The call, and this review",
+                body: "Scope, limits and the open decision. Every proposal drawn on V1’s chrome.",
+            },
+            {
+                date: "Fri, Jan 22, 2027",
+                status: "next",
+                title: "Deadline",
+                body: "What is built by this day is what can be shown.",
+            },
+            {
+                date: "Jan 26 to 29, 2027",
+                status: "next",
+                title: "PGA Show",
+                body: "The Golf Business Conference is the three days before it.",
+            },
+        ]}
+    />
+</Section>
+
+<Section
+    title="The proposals"
+    intro={
+        <>
+            One row each. Who gains, the 2×2 and the path from V1 to V2 are on{" "}
+            <DocLink to={`${G}-effort-vs-impact--overview`}>Effort vs impact</DocLink>.
+        </>
+    }
+>
+    <Callout tone="amber" title="The sizes are design estimates.">
+        S, M and L are a designer’s guess at how big each piece is, so the list can be put in an order. They are not development estimates.
+        Matt confirms or corrects every one.
+    </Callout>
+    <ProposalSummary />
+</Section>
+
+<Section title="The screens" intro="Click one to open the story.">
+    <ShotGrid
+        shots={[
+            {
+                id: `${G}-1-tables-that-say-something--step-two`,
+                title: "1. Tables that say something",
+                caption: "The live floor: the room, the chairs, and what each open order knows.",
+                badge: "Jan 22",
+            },
+            {
+                id: `${G}-2-the-table-token--every-state`,
+                title: "2. The table token",
+                caption: "Every state on one four-top, each tagged by the data it needs.",
+            },
+            {
+                id: `${G}-3-side-panel-on-tap--seated`,
+                title: "3. Side panel on tap",
+                caption: "Five facts and two buttons, before the order screen.",
+                badge: "Jan 22",
+            },
+            {
+                id: `${G}-4-room-builder--table-selected`,
+                title: "4. Room builder",
+                caption: "Five shapes on the left, the selected table on the right.",
+                badge: "Jan 22",
+            },
+            {
+                id: `${G}-5-host-cases--party-of-five`,
+                title: "5. Host cases",
+                caption: "Twelve cases, starting with which tables fit a party of five.",
+            },
+            {
+                id: `${G}-6-server-cases--my-tables`,
+                title: "6. Server cases",
+                caption: "Eleven cases, starting with my tables and everyone else’s.",
+            },
+        ]}
+    />
+    <div style={{ marginTop: 16 }}>
+        The phone has its own set: <DocLink to={`${G}-7-phone-list-view--my-tables`}>7. Phone list view</DocLink>, written up on{" "}
+        <DocLink to={`${G}-on-the-phone--overview`}>On the phone</DocLink>.
+    </div>
+</Section>
+
+<Section title="What to do next">
+    <Steps
+        steps={[
+            {
+                label: "Step 1",
+                status: "now",
+                title: "Send Matt the link",
+                body: "This folder and the checklist. He asked for the link, not a spec.",
+                owner: "Justin",
+            },
+            {
+                label: "Step 2",
+                status: "next",
+                title: "Yes or no, line by line",
+                body: "Matt marks each check, corrects the sizes, and says which fields the order really carries.",
+                owner: "Matt",
+            },
+            {
+                label: "Step 3",
+                status: "next",
+                title: "Settle the open decision",
+                body: "A V1 facelift, or V2 in phases.",
+                owner: "Weston, with Matt and Jonathan",
+            },
+            {
+                label: "Step 4",
+                status: "next",
+                title: "Build the Jan 22 set",
+                body: "The room, the information on the table, the panel, the builder.",
+                owner: "Development",
+            },
+        ]}
+    />
+</Section>
+
+<Section title="Open questions">
+    <Callout tone="amber" title="Seven things this review could not settle.">
+        <ol style={{ margin: "8px 0 0", paddingLeft: 20, display: "grid", gap: 6 }}>
+            <li>
+                <b>A V1 facelift, or V2 in phases.</b> Weston, with Matt and Jonathan.
+            </li>
+            <li>
+                <b>The panel first, or a tap straight to the order.</b> Weston’s scope had no new popover for now. Matt spoke of a preview on the
+                side, and Justin’s note makes the panel the step before the order. Both are drawn:{" "}
+                <DocLink to={`${G}-3-side-panel-on-tap--tap-look-then-open`}>the panel first</DocLink>,{" "}
+                <DocLink to={`${G}-3-side-panel-on-tap--straight-to-the-table`}>straight to the table</DocLink>.
+            </li>
+            <li>
+                <b>The colours.</b> V2’s seated green and check orange do not carry white text at 4.5 to 1, so the mockups darken both. Keep that,
+                and take the same fix into V2? Or stay with V1’s greens:{" "}
+                <DocLink to={`${G}-1-tables-that-say-something--v-one-greens`}>the same floor in V1’s greens</DocLink>.
+            </li>
+            <li>
+                <b>The smallest screen for the builder.</b> Matt named roughly 14 inches. V1’s reference tablet is 10 inches at 1280 by 800, and
+                the builder mockups are drawn at that size.
+            </li>
+            <li>
+                <b>The minutes.</b> Ten with nothing ordered, 60 for a long table, 90 for a very long one. All three are placeholders. Fixed, or
+                set by each course?
+            </li>
+            <li>
+                <b>The server and the opening time.</b> The floor needs both from the open order. Matt to say whether they are there to read.
+            </li>
+            <li>
+                <b>Barriers, regions and labels.</b> In the first build of the builder, or the one after?
+            </li>
+        </ol>
+    </Callout>
+</Section>
+
+<Section
+    title="In their words"
+    intro={
+        <>
+            From the Dec 22 call. More of Matt’s, in context, is on <DocLink to={`${G}-instructions-from-development--overview`}>Instructions from development</DocLink>.
+        </>
+    }
+>
+    <Quote cite="Matt, Dec 22 call">
+        We just don't have a lot of the data for like the seated and reserved. Like we don't have active reservations and like seating data.
+    </Quote>
+    <Quote cite="Matt, Dec 22 call">
+        We can throw the seats on as a general utility to show the capacity of the table, and then we could also show how many seats are
+        occupied, based on like how many seats are actively on that order.
+    </Quote>
+    <Quote cite="Matt, Dec 22 call">The right panel, it's probably better than the floating overlay.</Quote>
+    <Quote cite="Matt, Dec 22 call">Right-click and long press are the same thing.</Quote>
+    <Quote cite="Weston, Dec 22 call, on a timer for a seated table">
+        It's been 30 minutes. Oh crap. You know, things like that to help them out.
+    </Quote>
+</Section>
+
+</DocPage>

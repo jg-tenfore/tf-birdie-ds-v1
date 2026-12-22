@@ -25,6 +25,9 @@ const OUT = ".storybook/static/legacy-redirects.js";
 const EXTRA = {
     "introduction--docs": "docs/start-here-overview--overview",
     "mobile-screens-overview--docs": "docs/prototypes-mobile-screen-index--overview",
+    // Dec 22: the page was first published as "What Matt said".
+    "reviews-dec-22-tables-for-birdie-v1-what-matt-said--overview":
+        "docs/reviews-dec-22-tables-for-birdie-v1-instructions-from-development--overview",
 };
 
 const load = async (src) => (src.startsWith("http") ? (await fetch(src)).json() : JSON.parse(readFileSync(src, "utf8")));

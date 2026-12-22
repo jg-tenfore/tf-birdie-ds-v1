@@ -10,6 +10,7 @@
 /* global window, URL */
 (function () {
     var MOVED = {
+        "reviews-dec-22-tables-for-birdie-v1-what-matt-said--overview": "docs/reviews-dec-22-tables-for-birdie-v1-instructions-from-development--overview",
         "app-chrome-navigation-drawer--closed": "story/prototypes-tablet-global-nav-navigation-drawer--closed",
         "app-chrome-navigation-drawer--contents": "story/prototypes-tablet-global-nav-navigation-drawer--contents",
         "app-chrome-navigation-drawer--open": "story/prototypes-tablet-global-nav-navigation-drawer--open",

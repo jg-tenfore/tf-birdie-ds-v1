@@ -1,0 +1,110 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { Banner, Callout, DocButton, DocLink, DocPage, DocTable, Pill, Quote, Section, StatusPill } from "../../docs-kit/docs-kit";
+import { ShotGrid } from "../review-parts";
+
+<Meta title="Reviews/Dec 22 – Tables for Birdie V1/On the phone" />
+
+export const G = "reviews-dec-22-tables-for-birdie-v1";
+export const P = `${G}-7-phone-list-view`;
+export const M = "prototypes-mobile-tables-floor-service";
+
+<DocPage>
+
+<Banner
+    eyebrow="Review · Dec 22, 2026"
+    title="On the phone"
+    pills={
+        <>
+            <Pill tone="brand">A list, not a floor</Pill>
+            <Pill>13 screens</Pill>
+            <Pill>Dec 22 call · Matt</Pill>
+            <Pill>Justin · Dec 22</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to={`${P}--flow`}>Play the flow</DocButton>
+            <DocLink to={`${P}--my-tables`}>My tables</DocLink>
+            <DocLink to={`${G}-v2-and-v1-scope--overview`}>V2 and V1 scope</DocLink>
+        </>
+    }
+>
+    The floor plan stays a tablet view. On the handheld, tables are a list: mine first, everyone else's after, and a picker for the free ones. Tapping a table brings up a sheet with the same facts as the tablet's side panel, and only then goes on to the order screen that exists today.
+</Banner>
+
+<Section title="Why a list">
+    <Quote cite="Matt, Dec 22 call, 1:50 PM">
+        And on the mobile ones, we'll just not allow table editor on a mobile phone factor, and then we'll probably Have some kind of either small zoomed in or we'll just drop it for the list view
+    </Quote>
+    The layout follows the reference Justin shared on Dec 22: room tabs across the top, then My tables and Other tables, each row a card with the table on the left and its order on the right. Three things are different here. It is on V1's phone shell, light, with the app bar and tab row the other phone screens use. The table's color is its status, in the same colors as the tablet floor. And the name on the order is on the row, because a runner is told a name more often than a number.
+</Section>
+
+<Section title="Before and after" intro="Today the phone opens on the menu and assumes you arrived with a table in hand. The list is the step before it.">
+    <ShotGrid
+        cols={4}
+        shots={[
+            { id: `${P}--today`, frame: "handheld", eyebrow: "Before", title: "Today: no table to pick", caption: "The phone's Tables screen is the menu. There is nowhere to see who is sitting where." },
+            { id: `${P}--my-tables`, frame: "handheld", eyebrow: "After", title: "My tables", caption: "Mine first, longest open at the top. Other servers' tables are quieter and still open." },
+            { id: `${P}--table-sheet-seated`, frame: "handheld", eyebrow: "After", title: "Tap a table", caption: "Server, guests, time, items and total. Open order, or Pay." },
+            { id: `${P}--open-a-table`, frame: "handheld", eyebrow: "After", title: "Open a table", caption: "The free ones, by how many they seat." },
+        ]}
+    />
+</Section>
+
+<Section title="The flow" intro="From the list to the order. The last two screens exist today and are not changed.">
+    <ShotGrid
+        cols={4}
+        shots={[
+            { id: `${P}--my-tables`, frame: "handheld", eyebrow: "1 · New", title: "Find the table", caption: "Pick the room, then the row." },
+            { id: `${P}--table-sheet-long`, frame: "handheld", eyebrow: "2 · New", title: "Look before opening", caption: "A table open more than 90 minutes shows its time in red, here and on the row." },
+            { id: `${M}--seated-order`, frame: "handheld", eyebrow: "3 · Exists today", title: "The order", caption: "Seat by seat. Add items, re-fire, pay." },
+            { id: `${M}--default`, frame: "handheld", eyebrow: "3 · Exists today", title: "Or the menu, for a new table", caption: "A free table goes on to the menu." },
+        ]}
+    />
+</Section>
+
+<Section title="What a row carries" intro="Everything on a row comes from the open order, so the list needs nothing new from the back end.">
+    <DocTable
+        columns={["On the row", "Where it comes from", "Scope"]}
+        widths={["30%", "45%", "25%"]}
+        rows={[
+            ["The table: shape and number", "The room builder", <StatusPill key="1" tone="done">In scope for Jan 22</StatusPill>],
+            ["Its color: free or open", "Whether the table has an open order", <StatusPill key="2" tone="done">In scope for Jan 22</StatusPill>],
+            ["The server", "Who holds the order", <StatusPill key="3" tone="done">In scope for Jan 22</StatusPill>],
+            ["The name, and what is on the order", "The order and its lines", <StatusPill key="4" tone="done">In scope for Jan 22</StatusPill>],
+            ["Guests and checks", "Seats active on the order; its checks", <StatusPill key="5" tone="done">In scope for Jan 22</StatusPill>],
+            ["Time open, amber at 60 minutes and red at 90", "When the order was opened. The two thresholds are placeholders.", <StatusPill key="6" tone="open">Confirm with Matt</StatusPill>],
+            ["Check, reserved, bussing, out of service", "A flag on the order or the table, or reservations", <StatusPill key="7" tone="parked">Needs new data</StatusPill>],
+        ]}
+    />
+</Section>
+
+<Section title="The cases a server meets">
+    <ShotGrid
+        cols={4}
+        shots={[
+            { id: `${P}--busy-lunch`, frame: "handheld", title: "Busy lunch", caption: "A long list still starts with mine. The button says how many tables are left." },
+            { id: `${P}--none-of-mine`, frame: "handheld", title: "None of mine", caption: "Covering a shift: the empty box says so, and the room is right under it." },
+            { id: `${P}--empty-at-open`, frame: "handheld", title: "Empty at open", caption: "Before the first order. One thing to do." },
+            { id: `${P}--table-sheet-free`, frame: "handheld", title: "A free table", caption: "On Jan 22 it does one thing: open an order." },
+        ]}
+    />
+</Section>
+
+<Section title="Where it ends" intro="The same screens once the states that need new data exist. Not for Jan 22.">
+    <ShotGrid
+        cols={3}
+        shots={[
+            { id: `${P}--every-status`, frame: "handheld", title: "Every status", caption: "Check first. Reserved, bussing and out of service in a section of their own." },
+            { id: `${P}--table-sheet-check`, frame: "handheld", title: "Check requested", caption: "The notice, then Open order, Move, Pay and Clear check request." },
+            { id: `${P}--table-sheet-free-later`, frame: "handheld", title: "A free table, later", caption: "Seat a reservation here, or take it out of service." },
+        ]}
+    />
+</Section>
+
+<Callout tone="mint" title="For development.">
+    The list and the sheet are one tap deeper than today, and what is past them is today's code. No phone floor map and no phone editor are drawn anywhere in this review.
+</Callout>
+
+</DocPage>

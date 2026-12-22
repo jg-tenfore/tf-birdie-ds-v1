@@ -109,6 +109,17 @@ export default defineConfig({
                  */
                 v2: resolve(repoRoot, "app/v2.html"),
                 v2mobile: resolve(repoRoot, "app/v2-mobile.html"),
+                /**
+                 * **Tables**, from Dec 22. Not a full app: the new tables
+                 * experience for V1 on its own (floor, side panel, room
+                 * builder, phone list), with a V1 scope / V2 scope switch.
+                 * It mounts the review's own components from
+                 * `src/components/concepts/tables-dec-22/`, so it is one more
+                 * entry here rather than a copy of the V1 tree.
+                 */
+                tables: resolve(repoRoot, "app/tables.html"),
+                /** The same, for the handhelds: the list of tables, its sheet and the order screen. */
+                tablesmobile: resolve(repoRoot, "app/tables-mobile.html"),
             },
         },
     },

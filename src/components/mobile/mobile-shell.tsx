@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { type ReactNode, createContext, useContext } from "react";
 
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
@@ -122,29 +122,43 @@ const NavBar = () => (
 );
 
 /**
+ * The size the frame is drawn at. It is 402×797, the canvas every phone screen
+ * was designed on, unless something provides another one.
+ *
+ * The one thing that does is the tables prototype (`app/src-tables/`), which
+ * lays the same screens out on the handhelds Birdie runs on, 360×800 and
+ * 360×720, to see what the narrower and shorter screens do to them. Stories
+ * and the mobile app provide nothing, so they are unchanged.
+ */
+export const MobileFrameSize = createContext<{ width: number; height: number }>({ width: MOBILE_WIDTH, height: MOBILE_HEIGHT });
+
+/**
  * The device. Fixed 402×797, with both system bars drawn.
  *
  * Fixed rather than fluid because the whole point of this category is to check
  * layouts against a real canvas. A frame that grew with the Storybook window
  * would let a screen look fine here and overflow on the device.
  */
-export const MobileFrame = ({ children }: { children: ReactNode }) => (
-    <Box
-        sx={{
-            width: MOBILE_WIDTH,
-            height: MOBILE_HEIGHT,
-            display: "flex",
-            flexDirection: "column",
-            overflow: "hidden",
-            bgcolor: appColors.canvas,
-            fontFamily: "Roboto, sans-serif",
-        }}
-    >
-        <StatusBar />
-        <Box sx={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" }}>{children}</Box>
-        <NavBar />
-    </Box>
-);
+export const MobileFrame = ({ children }: { children: ReactNode }) => {
+    const { width, height } = useContext(MobileFrameSize);
+    return (
+        <Box
+            sx={{
+                width,
+                height,
+                display: "flex",
+                flexDirection: "column",
+                overflow: "hidden",
+                bgcolor: appColors.canvas,
+                fontFamily: "Roboto, sans-serif",
+            }}
+        >
+            <StatusBar />
+            <Box sx={{ flex: 1, minHeight: 0, display: "flex", flexDirection: "column", overflow: "hidden" }}>{children}</Box>
+            <NavBar />
+        </Box>
+    );
+};
 
 /* ---------------------------------------------------------------- app bar */
 
