@@ -10,6 +10,7 @@
  * Entries already in the file are kept (so later regroups append), and a page whose file was
  * deleted can be pointed somewhere by hand in EXTRA below.
  */
+import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const OUT = ".storybook/static/legacy-redirects.js";
@@ -55,6 +56,7 @@ writeFileSync(
 // shared before then (Linear, Slack, email) still opens the right page: this runs on every page
 // (manager-head.html and preview-head.html), before Storybook reads the address, and does nothing
 // unless the address asks for an id below. Pattern from tf-birdie-ds-v2 and TF Crane.
+/* global window, URL */
 (function () {
   var MOVED = {
 ${body}
@@ -75,4 +77,5 @@ ${body}
 })();
 `,
 );
+execFileSync("npx", ["prettier", "--write", "--log-level", "warn", OUT], { stdio: "inherit" });
 console.log(`${Object.keys(moved).length} redirects, ${missing} without a home`);

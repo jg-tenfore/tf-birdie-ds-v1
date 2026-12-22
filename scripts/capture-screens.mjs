@@ -42,9 +42,7 @@ const ids = args.filter((a) => !a.startsWith("--"));
 
 const index = await (await fetch(`${SB}/index.json`)).json();
 const stories = Object.values(index.entries).filter((e) => e.type === "story");
-const wanted = stories.filter(
-    (e) => ids.includes(e.id) || (prefix && e.id.startsWith(prefix)),
-);
+const wanted = stories.filter((e) => ids.includes(e.id) || (prefix && e.id.startsWith(prefix)));
 for (const id of ids) if (!stories.some((e) => e.id === id)) console.warn(`unknown story id: ${id}`);
 
 const isMobile = (e) => e.title.startsWith("Prototypes/Mobile");

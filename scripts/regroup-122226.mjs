@@ -125,7 +125,14 @@ if (isMain) {
             if (!m) continue;
             const next = mapTitle(m[2]);
             if (next === null) {
-                if (!m[2].startsWith("Start Here") && !m[2].startsWith("Prototypes") && !m[2].startsWith("Design System") && !m[2].startsWith("Reviews") && !m[2].startsWith("Archive")) unmatched.push(`${file}: ${m[2]}`);
+                if (
+                    !m[2].startsWith("Start Here") &&
+                    !m[2].startsWith("Prototypes") &&
+                    !m[2].startsWith("Design System") &&
+                    !m[2].startsWith("Reviews") &&
+                    !m[2].startsWith("Archive")
+                )
+                    unmatched.push(`${file}: ${m[2]}`);
                 continue;
             }
             console.log(`${m[2]}  →  ${next}`);
