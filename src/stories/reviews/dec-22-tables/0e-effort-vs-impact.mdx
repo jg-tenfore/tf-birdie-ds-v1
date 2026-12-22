@@ -1,0 +1,118 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { Banner, Callout, DocButton, DocLink, DocPage, Pill, Section, Timeline, screen } from "../../docs-kit/docs-kit";
+import { Matrix, OrderColumns, PROPOSALS, ProposalTable, countWhen } from "./proposals";
+
+<Meta title="Reviews/Dec 22 – Tables for Birdie V1/Effort vs impact" />
+
+export const G = "reviews-dec-22-tables-for-birdie-v1";
+
+<DocPage>
+
+<Banner
+    eyebrow="Review · Dec 22, 2026"
+    title="Effort vs impact"
+    pills={
+        <>
+            <Pill tone="brand">{PROPOSALS.length} proposals</Pill>
+            <Pill>{countWhen("jan22")} by Jan 22</Pill>
+            <Pill>{countWhen("after")} right after</Pill>
+            <Pill>{countWhen("v2")} wait for V2</Pill>
+            <Pill tone="amber">Sizes are design estimates</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to={`${G}-checklist-for-matt--overview`}>Checklist for Matt</DocButton>
+            <DocLink to={`${G}-summary--overview`}>Summary</DocLink>
+            <DocLink to={`${G}-before-and-after--overview`}>Before and after</DocLink>
+        </>
+    }
+>
+    Every proposal in this review on one page: who gains from it, how big it looks, what data it needs, what has to exist first, and when it could land. The aim is an order of work for the four weeks to Jan 22, and an honest list of what does not fit.
+</Banner>
+
+<Callout tone="amber" title="The sizes are design estimates.">
+    S, M and L are a designer’s guess at how big each piece is, made so the list can be put in an order. They are not development estimates and nobody in development has seen them. Matt confirms or corrects every one, and the order below moves when he does. The impact columns are the design’s reading too. Only the data column rests on the call: it follows what Matt said V1 has and does not have.
+</Callout>
+
+<Section title="Every proposal" intro="Click a name to open its mockup. Under Who gains, three dots is high, two is medium, one is low. After is the proposal that has to exist first.">
+    <ProposalTable />
+</Section>
+
+<Section
+    title="Impact against effort"
+    intro="The same rows as four boxes. A proposal is high impact when its four audiences add up to nine or more of twelve, and smaller effort when it is an S."
+>
+    <Matrix />
+    <div style={{ marginTop: 16 }}>
+        The top right box is the body of the work, and most of it is medium. That is the real shape of the next four weeks: no single piece is
+        hard, but they stack, and each one needs the one before it. The two in the top left are the cheapest wins once the floor draws a room.
+    </div>
+</Section>
+
+<Section title="A suggested order" intro="What fits by Jan 22, what comes right after, and what waits. The letter beside each is its size.">
+    <OrderColumns />
+    <Callout title="The phone is its own row.">
+        Number 25, the <DocLink to={`${G}-7-phone-list-view--my-tables`}>phone list view</DocLink>, reads the same open-order facts as the
+        tablet floor, so it can follow step 2 without waiting for the panel or the builder. It is written up on{" "}
+        <DocLink to={`${G}-on-the-phone--overview`}>On the phone</DocLink>.
+    </Callout>
+</Section>
+
+<Section title="The path from V1 to V2" intro="Each step ships on its own, and each one leaves V1 closer to V2’s tables without a screen that looks half finished.">
+    <Timeline
+        items={[
+            {
+                date: "Step 1 · By Jan 22",
+                status: "now",
+                title: "Visual only: the room, drawn",
+                body: "Tables at their saved place and shape, with a chair per seat. The same name and total today’s box shows, in today’s teal. Free tables appear for the first time, and orders with no table move to a tray.",
+                img: screen(`${G}-1-tables-that-say-something--step-one`),
+                link: { to: `${G}-1-tables-that-say-something--step-one`, label: "Step 1. Shapes and seats" },
+            },
+            {
+                date: "Step 2 · By Jan 22",
+                status: "now",
+                title: "Information on the table",
+                body: "The new colours arrive: green when an order is open. On the table, the server, seats taken, minutes open and the total. The phone’s list reads the same facts.",
+                img: screen(`${G}-1-tables-that-say-something--step-two`),
+                link: { to: `${G}-1-tables-that-say-something--step-two`, label: "Step 2. Information on the table" },
+            },
+            {
+                date: "Step 3 · By Jan 22",
+                status: "now",
+                title: "The side panel, before the order",
+                body: "Tap a table: five facts, Open order and Pay. The order screen is the one that exists today.",
+                img: screen(`${G}-3-side-panel-on-tap--seated`),
+                link: { to: `${G}-3-side-panel-on-tap--tap-look-then-open`, label: "Tap, look, then open the order" },
+            },
+            {
+                date: "Step 4 · By Jan 22",
+                status: "now",
+                title: "The builder catches up",
+                body: "Five shapes from a palette, and a panel that edits the selected table. A long press opens the same short menu a right-click does. Barriers, regions and labels follow when they get a yes.",
+                img: screen(`${G}-4-room-builder--table-selected`),
+                link: { to: `${G}-4-room-builder--table-selected`, label: "A table selected" },
+            },
+            {
+                date: "Step 5 · Right after",
+                status: "next",
+                title: "States that need one flag, and the small flows",
+                body: "Check requested and out of service. My tables. Move, hand off, and two tables for one party. Each waits on a yes from Matt, not on new systems.",
+                img: screen(`${G}-3-side-panel-on-tap--check-requested`),
+                link: { to: `${G}-3-side-panel-on-tap--check-requested`, label: "Where it ends. Check requested" },
+            },
+            {
+                date: "Step 6 · Waits for V2",
+                status: "next",
+                title: "States that need new data",
+                body: "Reserved tables and seating a booking, paid but still sitting, bussing, server sections. This is where V2’s tables are today.",
+                img: screen(`${G}-1-tables-that-say-something--every-status`),
+                link: { to: `${G}-1-tables-that-say-something--every-status`, label: "Later. Every status" },
+            },
+        ]}
+    />
+</Section>
+
+</DocPage>

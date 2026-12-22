@@ -23,7 +23,7 @@ import { AuthLayout } from "@/components/auth/auth-layout";
  * so this screen is designed to be rare.
  */
 const meta = {
-    title: "Sign in ∕ Sign up/Log in",
+    title: "Prototypes/Tablet/Sign-in/Log in",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

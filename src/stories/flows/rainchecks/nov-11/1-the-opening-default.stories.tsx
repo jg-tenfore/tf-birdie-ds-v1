@@ -70,7 +70,7 @@ import { partlyDoneFoursome, rainedOutFoursome, rainedOutHeading } from "@/compo
  * raining."* The solitary case is not an edge case.
  */
 const meta = {
-    title: "Flows/Rainchecks/Nov 11/1 — The opening default",
+    title: "Reviews/Nov 11 – Rainchecks, the opening default/1 — The opening default",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

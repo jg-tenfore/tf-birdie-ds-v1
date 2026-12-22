@@ -22,7 +22,7 @@ import { PinPad } from "@/components/auth/pin-pad";
  * with the Android keyboard open.
  */
 const meta = {
-    title: "Sign in ∕ Sign up/Sign up",
+    title: "Prototypes/Tablet/Sign-in/Sign up",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

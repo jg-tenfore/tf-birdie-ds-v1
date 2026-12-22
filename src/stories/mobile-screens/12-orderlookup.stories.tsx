@@ -12,7 +12,7 @@ import { MobileOrderLookup } from "@/components/mobile/screens/mobile-order-look
  * to stop sitting beside something.
  */
 const meta = {
-    title: "Mobile Screens/12-orderlookup",
+    title: "Prototypes/Mobile/Order Lookup/Order search",
     parameters: { layout: "fullscreen", replica: true },
     globals: { viewport: { value: "mobile", isRotated: false } },
 } satisfies Meta;

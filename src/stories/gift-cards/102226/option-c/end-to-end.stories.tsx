@@ -31,7 +31,7 @@ import { OptionC, saveLabelC, titleC } from "@/components/concepts/gift-cards/10
  * separately. If that split is wrong, A or B is the answer.
  */
 const meta = {
-    title: "Flows/Gift Cards/102226/Option C — Card first/End to end",
+    title: "Reviews/Oct 22 – Gift cards, cleanup and reload/Option C — Card first/End to end",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

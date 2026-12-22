@@ -21,7 +21,7 @@ import { RefundBackdrop, RefundResultsScreen } from "./backdrop";
  * the two is a sideways move rather than a hunt.
  */
 const meta = {
-    title: "Flows/Refunds/100626/Option A — One pane",
+    title: "Reviews/Oct 6 – Create a refund as a modal/Option A — One pane",
     // The replica theme, deliberately: this is a cleanup of a screen inside
     // the shipping app, so it is drawn with the app's own type, chrome and
     // controls rather than the design system's target-state ones.

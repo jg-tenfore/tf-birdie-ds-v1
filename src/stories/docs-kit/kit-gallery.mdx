@@ -1,0 +1,228 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import {
+    Banner,
+    BigThumb,
+    Bullets,
+    Callout,
+    Choice,
+    Code,
+    DOC,
+    DocButton,
+    DocLink,
+    DocPage,
+    DocTable,
+    Eyebrow,
+    Grid,
+    Hero,
+    HeroScreen,
+    NavCard,
+    NumberedRow,
+    P,
+    Pill,
+    Prose,
+    Quote,
+    Rule,
+    ScreenCard,
+    ScreenThumb,
+    Section,
+    StatusPill,
+    Steps,
+    SubHead,
+    Swatch,
+    Timeline,
+    mobilePrototype,
+    screen,
+    tabletPrototype,
+} from "./docs-kit";
+import { DeepLink, PROTOTYPE_ROUTES, PrototypeLaunchpad, PrototypeLinks, SIGN_IN_PIN, SURFACES, SiteLink } from "../SiteLink";
+
+<Meta title="Archive/Docs kit gallery" />
+
+export const photo = "store-images/generated/teebox.jpg";
+export const cart = "store-images/generated/cart.jpg";
+export const missing = screen("tablet-not-captured");
+
+<DocPage>
+
+<Banner
+    eyebrow="Docs kit"
+    title="Every block, once"
+    pills={
+        <>
+            <Pill>{PROTOTYPE_ROUTES.length} routes</Pill>
+            <Pill tone="brand">Brand</Pill>
+            <Pill tone="mint">Mint</Pill>
+            <Pill tone="amber">Amber</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton href={tabletPrototype()}>Open the V1 tablet</DocButton>
+            <DocButton variant="secondary" href={mobilePrototype("#/teesheet", "v2")}>
+                V2 handheld tee sheet
+            </DocButton>
+            <DocLink to="prototypes-tablet-tee-sheet-sheet-views--grid-view">A story, in place</DocLink>
+        </>
+    }
+>
+    A smoke page for `src/stories/docs-kit`: if a block here looks wrong, every page built on the kit looks wrong. Not a page to send anyone to.
+</Banner>
+
+<Hero
+    eyebrow="Hero"
+    title="The landing hero"
+    pills={<Pill>With screens</Pill>}
+    actions={<DocButton to="start-here-overview--overview">A docs page, in place</DocButton>}
+    screens={
+        <>
+            <HeroScreen src={photo} label="Terminal, real image" href={tabletPrototype()} />
+            <HeroScreen src={missing} label="Terminal, not captured" />
+            <HeroScreen src={cart} frame="handheld" label="Handheld" />
+        </>
+    }
+    footnote="Footnote: a caption under the band."
+>
+    The hero is for Start Here only. Every other page opens on a Banner.
+</Hero>
+
+<Section title="Cards" intro="NavCard, Choice and ScreenCard in a Grid.">
+    <Grid cols={3}>
+        <NavCard eyebrow="Nav card" title="Into Storybook" cta="Open the grid view" to="prototypes-tablet-tee-sheet-sheet-views--grid-view">
+            Switches in place over the preview channel.
+        </NavCard>
+        <NavCard eyebrow="Nav card" title="Into a prototype" cta="Open the tee sheet" href={tabletPrototype("#/teesheet")}>
+            New tab, through `surfaceUrl`.
+        </NavCard>
+        <Choice title="An open decision" built="What the prototype does today." alternative="What it could do instead." href={tabletPrototype("#/teesheet")} />
+    </Grid>
+    <SubHead>Screen cards</SubHead>
+    <Grid cols={3}>
+        <ScreenCard
+            src={photo}
+            frame="terminal"
+            badge="V1"
+            eyebrow="Terminal"
+            title="A real image in the terminal frame"
+            lookAt="the bezel, chin and stand."
+            links={[
+                { label: "Open", href: tabletPrototype("#/teesheet") },
+                { label: "Story", to: "prototypes-tablet-tee-sheet-sheet-views--grid-view" },
+            ]}
+        >
+            1280×800, from the tokens.
+        </ScreenCard>
+        <ScreenCard src={cart} frame="handheld" eyebrow="Handheld" title="A real image in the handheld frame" links={[{ label: "Open", href: mobilePrototype("#/teesheet") }]}>
+            402×797, peeking at the top.
+        </ScreenCard>
+        <ScreenCard src={missing} frame="terminal" eyebrow="Placeholder" title="A screenshot not captured yet">
+            `screen()` of a file that doesn’t exist: a panel, not a broken image.
+        </ScreenCard>
+    </Grid>
+</Section>
+
+<Section title="Notes and quotes">
+    <Callout title="Context.">A mint callout, for context a reviewer needs before the next block.</Callout>
+    <Callout tone="amber" title="Caution.">An amber callout, for a caveat. Deep links in a fresh tab open on the PIN pad (any four digits, e.g. {SIGN_IN_PIN}).</Callout>
+    <Quote cite="Someone at the counter">A quote with attribution.</Quote>
+    <Bullets
+        items={[
+            ["Bullets", "with a bold lead-in."],
+            ["Code", <>inline, like <Code>surfaceUrl()</Code>.</>],
+        ]}
+    />
+    <P>A paragraph with docs spacing. <DocLink href="https://github.com/jg-tenfore/tf-birdie-ds-v1">An outside link</DocLink></P>
+</Section>
+
+<Section title="Status">
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+        <StatusPill tone="done" />
+        <StatusPill tone="now" />
+        <StatusPill tone="next" />
+        <StatusPill tone="open" />
+        <StatusPill tone="parked" />
+        <StatusPill tone="dropped" />
+    </div>
+    <div style={{ marginTop: 20 }}>
+        <Steps
+            steps={[
+                { label: "Step 1", status: "done", title: "Captured", body: "Screens in." },
+                { label: "Step 2", status: "now", title: "Reviewing", body: "This week.", owner: "Design" },
+                { label: "Step 3", status: "next", title: "Build", body: "After sign-off." },
+                { label: "Step 4", status: "next", title: "Ship" },
+            ]}
+        />
+    </div>
+    <SubHead>Timeline</SubHead>
+    <Timeline
+        items={[
+            { date: "Oct 30", status: "done", title: "V2 forked", body: "The bay sheet rebuilt.", img: photo, link: { label: "Open V2", href: tabletPrototype("#/baysheet", "v2") } },
+            { date: "Dec 22", status: "now", title: "Storybook regrouped", body: "Five roots." },
+            { date: "Next", status: "next", title: "Screenshots captured" },
+        ]}
+    />
+    <SubHead>Numbered row</SubHead>
+    <NumberedRow
+        items={[
+            { title: "Run the app", body: <Code>npm run dev:app</Code> },
+            { title: "Run Storybook", body: <Code>npm run storybook</Code> },
+            { title: "Sign in", body: "Any four digits." },
+        ]}
+    />
+</Section>
+
+<Section title="Tables" intro="DocTable takes rows as arrays of cells; strings use the typographic apostrophe.">
+    <DocTable
+        columns={["Surface", "Device", "What it is", ""]}
+        widths={["16%", "26%", "44%", "14%"]}
+        rows={Object.entries(SURFACES)
+            .filter(([id]) => id !== "site")
+            .map(([id, s]) => [s.label, s.device, s.detail, <SiteLink to={id}>Open</SiteLink>])}
+    />
+    <SubHead>Deep links (first six of {PROTOTYPE_ROUTES.length})</SubHead>
+    <DocTable
+        columns={["Route", "Screen", "On"]}
+        rows={PROTOTYPE_ROUTES.slice(0, 6).map((r) => [<DeepLink hash={r.example ?? r.path} />, r.title, r.on.map((s) => SURFACES[s].label).join(", ")])}
+    />
+</Section>
+
+<Section title="Style guide blocks">
+    <Rule n={1} eyebrow="Rule" title="A rule beside a real screen" img={photo} caption="Caption under the screen." links={[{ label: "See it", href: tabletPrototype() }]} note="Settled in a review.">
+        The rule on one side, a screen that follows it on the other.
+    </Rule>
+    <Rule n={2} eyebrow="Rule" title="Flipped, handheld" img={cart} frame="handheld" flip>
+        The screen on the left.
+    </Rule>
+    <Grid cols={4}>
+        <Swatch color={DOC.brand} role="Brand" value={DOC.brand} use="Fills, rules, dots." />
+        <Swatch color={DOC.brandText} role="Brand text" value={DOC.brandText} use="Links and eyebrows." />
+        <Swatch color={DOC.mint} role="Mint" value={DOC.mint} use="Done, mint pills." />
+        <Swatch color={DOC.surface} role="Surface" value={DOC.surface} use="Table heads, panels." ring />
+    </Grid>
+    <Grid cols={2} style={{ marginTop: 16 }}>
+        <ScreenThumb src={photo} badge="Thumb" />
+        <BigThumb src={cart} frame="handheld" />
+    </Grid>
+</Section>
+
+<Section title="Prototype links">
+    <Eyebrow>Launchpad</Eyebrow>
+    <PrototypeLaunchpad />
+    <PrototypeLinks />
+</Section>
+
+<Section title="Prose">
+<Prose>
+
+### Markdown inside a kit page
+
+Written as Markdown, styled like the kit: **bold**, `code`, and a table.
+
+| Hash | Opens |
+| --- | --- |
+| `#/teesheet/7:10 AM` | A tee time |
+
+</Prose>
+</Section>
+
+</DocPage>

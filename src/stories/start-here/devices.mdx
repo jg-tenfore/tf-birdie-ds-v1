@@ -1,0 +1,77 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Banner, Bullets, Callout, Code, DocButton, DocLink, DocPage, Grid, NavCard, P, Pill, Section, mobilePrototype, tabletPrototype } from "../docs-kit/docs-kit";
+import { DevicePair, DeviceTable } from "./start-parts";
+
+<Meta title="Start Here/Devices" />
+
+<DocPage>
+
+<Banner
+  eyebrow="Devices"
+  title="A landscape counter terminal, and a handheld."
+  pills={<><Pill tone="brand">Terminal 1280×800</Pill><Pill tone="brand">Handheld 402×797</Pill><Pill>6 sizes in the toolbar</Pill></>}
+  actions={<><DocButton href={tabletPrototype("#/teesheet")}>Open the tablet prototype</DocButton><DocLink href={mobilePrototype("#/teesheet")}>The handheld prototype</DocLink></>}
+>
+  Birdie runs on a 10-inch Android tablet mounted at the counter, used standing, by finger, at about arm’s length. Since Sep 4 it also has a handheld layout. Every size here comes from <Code>devices</Code> in <Code>src/theme/tokens.ts</Code>, the same list Storybook’s viewport toolbar reads.
+</Banner>
+
+<Section title="The two Birdie ships on" intro="Drawn to one scale, each with a real screen captured at its own size: the tee sheet on the terminal, the tee sheet list on the handheld.">
+<DevicePair tablet="prototypes-tablet-tee-sheet-sheet-views--grid-view" handheld="prototypes-mobile-tee-sheet-sheet-views--list-view" />
+</Section>
+
+<Section title="What each one means for a layout">
+<Grid cols={2}>
+<NavCard eyebrow="Counter terminal · 1280×800" title="Landscape, and never responsive" to="prototypes-tablet-screen-index--overview" cta="Every tablet screen">
+  <Bullets
+    items={[
+      ["No portrait layout,", "no breakpoints, no collapse to a hamburger. The terminal is fixed in landscape."],
+      ["Height runs out first.", "800 tall, 136 of it chrome (a 64 app bar and a 72 action bar). Regions scroll inside; the page never does."],
+      ["Every tablet story", "opens at this size, and so does every tablet screenshot in these docs."],
+    ]}
+  />
+</NavCard>
+<NavCard eyebrow="Handheld · 402×797" title="A second layout, not a breakpoint" to="prototypes-mobile-screen-index--overview" cta="Every handheld screen">
+  <Bullets
+    items={[
+      ["Re-laid out, not reflowed.", "An order panel beside a content pane has no responsive path to a phone, so the handheld uses bottom navigation and full-screen steps."],
+      ["About 725 of the 797 is app.", "The Android status bar and three-button navigation take about 72dp. The mobile frame draws both, so what fits in Storybook fits on the device."],
+      ["Stories under Prototypes › Mobile", "open on this size by themselves; nothing else lands on it by accident."],
+    ]}
+  />
+</NavCard>
+</Grid>
+</Section>
+
+<Section title="Every size in the toolbar" intro="The two above are the ones Birdie ships on. The others are there to check a layout against: whether it gets cramped first, or stretches sensibly.">
+<DeviceTable />
+<P>
+  All the tablet sizes are landscape on purpose. The terminal is fixed in that orientation, and offering a portrait tablet would invite layouts that can never ship. The handheld is the only portrait size.
+</P>
+</Section>
+
+<Section title="See a screen at device size">
+<Grid cols={2}>
+<div style={{ fontSize: 14, lineHeight: "22px" }}>
+  <Bullets
+    items={[
+      ["In Storybook,", "open any story and use the viewport toolbar at the top. Stories start on the 10-inch tablet; handheld stories start on the phone canvas."],
+      ["Fullscreen by default.", "Nearly every story is a whole screen or a panel, so stories fill the canvas with no padding."],
+      ["Light and dark", "are on the Theme toolbar control, for the Design System stories."],
+    ]}
+  />
+</div>
+<div style={{ fontSize: 14, lineHeight: "22px" }}>
+  <Bullets
+    items={[
+      ["In the prototype,", "the app fills the browser window. For a true read, size the window to 1280×800, or use the browser’s device toolbar at 402×797 for the handheld."],
+      ["Same paths on both.", <>A deep link like <Code>#/teesheet</Code> is the same screen on the tablet and the handheld.</>],
+    ]}
+  />
+</div>
+</Grid>
+<Callout title="Sending someone a screen?">
+  A Storybook story’s address carries the viewport too, so a copied link opens at the size you were looking at.
+</Callout>
+</Section>
+
+</DocPage>

@@ -43,7 +43,7 @@ import { PaneFrame } from "./pane-frame";
  * level down, visibly subordinate.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 31/Components/Tabs & badge",
+    title: "Reviews/Aug 31 – Rainchecks, the chosen solution/Components/Tabs & badge",
     parameters: { layout: "centered" },
 } satisfies Meta;
 

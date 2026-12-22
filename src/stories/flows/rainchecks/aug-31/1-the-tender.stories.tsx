@@ -18,14 +18,14 @@ import { creditsForCustomer, isRedeemable, rainchecks } from "@/data/rainchecks"
  * Every story here is the **shipping redeem screen** — same app bar, same
  * ticket, same seven-tender strip, same action bar — with the RAIN panel's
  * contents replaced and nothing else touched. Open
- * [4 — Redeem at the register](?path=/story/flows-rainchecks-4-redeem-at-the-register--default)
+ * [4 — Redeem at the register](?path=/story/prototypes-flows-rainchecks-4-redeem-at-the-register--default)
  * beside it.
  *
  * **Start with "Available is empty"**, which is the incident and the reason
  * this folder exists. It involves no search at all.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 31/1 — The RAIN tender",
+    title: "Reviews/Aug 31 – Rainchecks, the chosen solution/1 — The RAIN tender",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

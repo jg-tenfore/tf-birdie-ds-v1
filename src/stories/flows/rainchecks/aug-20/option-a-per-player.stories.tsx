@@ -42,7 +42,7 @@ import { appColors } from "@/theme/app-replica-tokens";
  * did not survive.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 20/Option A — Row per player",
+    title: "Reviews/Aug 20 – Rainchecks for the whole group/Option A — Row per player",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

@@ -1,0 +1,169 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Banner, Bullets, Code, DocButton, DocPage, DocTable, Pill, Rule, Section, screen } from "../docs-kit/docs-kit";
+import { RoleSwatches, TouchTiers } from "./start-parts";
+
+<Meta title="Start Here/Style guide" />
+
+<DocPage>
+
+<Banner
+  eyebrow="The Birdie style guide"
+  title="Seven rules, each beside a screen that follows it."
+  pills={<><Pill>48dp floor</Pill><Pill>800px height</Pill><Pill>16px body</Pill><Pill>Sentence case</Pill><Pill>No hover</Pill><Pill>8px gaps</Pill><Pill>Two themes</Pill></>}
+  actions={<><DocButton to="design-system-styles-touch-targets--sizes">Touch targets</DocButton><DocButton variant="secondary" to="design-system-styles-colors--palette">Colours</DocButton></>}
+>
+  The rules every Design System screen follows, from this repo’s own rules and <Code>src/theme/tokens.ts</Code>. They describe the target. The replica screens under Prototypes break most of them, on purpose, because they record what ships today. Rule 7 is how to tell the two apart.
+</Banner>
+
+<Rule
+  n={1}
+  eyebrow="Touch"
+  title="48dp is the floor, and size tracks the cost of a mis-tap"
+  img={screen("design-system-styles-touch-targets--sizes")}
+  caption="Design System › Styles › Touch Targets"
+  links={[
+    { label: "Touch targets", to: "design-system-styles-touch-targets--sizes" },
+    { label: "Button sizes", to: "design-system-components-actions-button--sizes" },
+  ]}
+>
+  <Bullets
+    items={[
+      ["Four tiers.", <><Code>min</Code> 48 for icon buttons, rows and tabs; <Code>comfortable</Code> 56, the default; <Code>large</Code> 64 for tender keys and product tiles; <Code>critical</Code> 80 for Charge, Void and Refund.</>],
+      ["Why 48.", "Android’s accessibility minimum. It also clears WCAG 2.2 AA (24px) and AAA (44px)."],
+      ["Why bigger.", "Counter work is fast and eyes-off. A wrong tab costs a second; a wrong Refund costs a phone call to a member."],
+    ]}
+  />
+</Rule>
+
+<TouchTiers />
+
+<Rule
+  n={2}
+  eyebrow="Height"
+  title="800px tall, and 136 of it is chrome"
+  img={screen("design-system-styles-spacing--spacing")}
+  caption="Design System › Styles › Spacing"
+  flip
+  links={[{ label: "Spacing and layout", to: "design-system-styles-spacing--spacing" }]}
+>
+  <Bullets
+    items={[
+      ["Wide, not tall.", "The terminal is 1280×800. Width is plentiful; height is what runs out."],
+      ["A fixed budget.", <>A 64px app bar and a 72px action bar. Never add vertical chrome without taking some away.</>],
+      ["The page never scrolls.", "Regions scroll inside themselves: the order panel, a list, a sheet. The bars stay put."],
+    ]}
+  />
+</Rule>
+
+<Rule
+  n={3}
+  eyebrow="Type"
+  title="Body text starts at 16px"
+  img={screen("design-system-styles-typography--scale")}
+  caption="Design System › Styles › Typography"
+  links={[{ label: "Typography", to: "design-system-styles-typography--scale" }]}
+>
+  <Bullets
+    items={[
+      ["Never 14px.", "At arm’s length, standing, under shop lights, 14 is unreadable. Captions are 13 at the very least and used sparingly."],
+      ["Totals get a size of their own.", "44px display for the amount due: the number the operator and the guest both look at."],
+      ["Roboto.", "The Android system face, so the reference stays honest. Prices use tabular figures in Roboto Mono."],
+    ]}
+  />
+</Rule>
+
+<Rule
+  n={4}
+  eyebrow="Buttons and colour"
+  title="Sentence case, and green means the one action to take"
+  img={screen("design-system-components-actions-button--pos-actions")}
+  caption="Design System › Components › Button, POS actions"
+  flip
+  links={[
+    { label: "POS actions", to: "design-system-components-actions-button--pos-actions" },
+    { label: "Colours", to: "design-system-styles-colors--palette" },
+  ]}
+>
+  <Bullets
+    items={[
+      ["Sentence case, never ALL CAPS.", "Capitals are slower to read, and every label on a POS is read under time pressure."],
+      ["Brand green is reserved.", "It marks the action the operator should take next, so the eye finds it without reading."],
+      ["Success is not brand green.", "It is shifted towards teal, so a done chip beside a Charge button can’t be mistaken for it."],
+    ]}
+  />
+</Rule>
+
+<RoleSwatches />
+
+<Rule
+  n={5}
+  eyebrow="Hover"
+  title="A finger has no hover"
+  img={screen("design-system-components-feedback-status-tooltip--touch-behavior")}
+  caption="Design System › Components › Tooltip, touch behaviour"
+  links={[{ label: "Tooltip on touch", to: "design-system-components-feedback-status-tooltip--touch-behavior" }]}
+>
+  <Bullets
+    items={[
+      ["Progressive enhancement only.", "Tooltips and hover-revealed actions may exist, but no flow can depend on one to be found."],
+      ["If it matters, it’s on screen.", "A label, a visible button or a long-press, never a pointer resting on something."],
+    ]}
+  />
+</Rule>
+
+<Rule
+  n={6}
+  eyebrow="Spacing"
+  title="At least 8px between two targets"
+  img={screen("design-system-components-layout-structure-card--product-tiles")}
+  caption="Design System › Components › Card, product tiles"
+  flip
+  links={[
+    { label: "Product tiles", to: "design-system-components-layout-structure-card--product-tiles" },
+    { label: "Spacing", to: "design-system-styles-spacing--spacing" },
+  ]}
+>
+  <Bullets
+    items={[
+      ["So one finger can’t hit two.", <><Code>touchTarget.minGap</Code> is 8. Tiles, keys and row actions keep it.</>],
+      ["An 8px grid.", "Layouts stay on multiples of 8, so tiles line up across panels."],
+    ]}
+  />
+</Rule>
+
+<Rule
+  n={7}
+  eyebrow="Two themes"
+  title="The replica records what ships; the design system is where it’s going"
+  img={screen("prototypes-tablet-tee-sheet-tee-time-detail--foursome")}
+  caption="Prototypes › Tablet › Tee Sheet, a foursome · replica theme"
+  links={[
+    { label: "This screen", to: "prototypes-tablet-tee-sheet-tee-time-detail--foursome" },
+    { label: "Every replica screen", to: "prototypes-tablet-screen-index--overview" },
+  ]}
+>
+  <Bullets
+    items={[
+      ["Replica screens are never improved.", "They are transcribed from screenshots of the shipping app. If one disagrees with the screenshot, the screen is wrong."],
+      ["And their patterns never travel back.", "ALL CAPS, 4px corners and sub-48dp targets stay in the replica. Components are built to the rules above."],
+      ["Storybook picks the theme.", <>A story under <Code>src/stories/screens/</Code>, or with <Code>parameters.replica</Code>, gets the replica theme. Stories never wrap their own.</>],
+    ]}
+  />
+</Rule>
+
+<Section title="The two themes, side by side" intro="From this repo’s own rules.">
+<DocTable
+  widths={["20%", "40%", "40%"]}
+  columns={["", "Design system (birdieTheme)", "Replica (appReplicaTheme)"]}
+  rows={[
+    ["Represents", "The target state", "The shipping app, as it is"],
+    ["Applies to", "Design System: styles and components", "Prototypes: tablet and handheld screens"],
+    ["Buttons", "Sentence case", "ALL CAPS, Material Design 2"],
+    ["Corners", "10 to 14px", "4px"],
+    ["Touch floor", "48dp, enforced by the theme", "Not enforced: it documents what ships"],
+    ["Tokens", <Code>tokens.ts</Code>, <Code>app-replica-tokens.ts</Code>],
+  ]}
+/>
+</Section>
+
+</DocPage>

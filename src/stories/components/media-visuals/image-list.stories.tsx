@@ -18,8 +18,9 @@ import { brand, fontFamily, neutral } from "@/theme/tokens";
  * range buckets. The text tile in Layout & Structure → Card is the default.
  */
 const meta = {
-    title: "Components/Media & Visuals/Image List",
+    title: "Design System/Components/Media & Visuals/Image List",
     component: ImageList,
+    tags: ["autodocs"],
     parameters: { layout: "padded" },
     // Stories render their own instance; satisfies ImageList's required
     // `children` so the Docs tab still builds a props table from `component`.

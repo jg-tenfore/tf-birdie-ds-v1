@@ -13,8 +13,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * color alone, and never a message that requires reading a sentence to act on.
  */
 const meta = {
-    title: "Components/Feedback & Status/Alert",
+    title: "Design System/Components/Feedback & Status/Alert",
     component: Alert,
+    tags: ["autodocs"],
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Alert>;
 

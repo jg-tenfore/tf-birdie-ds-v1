@@ -10,7 +10,7 @@ import { OptionBFlow, saveLabelB, titleB } from "@/components/concepts/gift-card
  * Both stories are live — switch modes, tap the amount, search a customer.
  */
 const meta = {
-    title: "Flows/Gift Cards/102226/Option B — Two paths/Screens",
+    title: "Reviews/Oct 22 – Gift cards, cleanup and reload/Option B — Two paths/Screens",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 
@@ -39,7 +39,7 @@ export const Choose: Story = {
 /**
  * **The cleaned create screen**, reached by choosing *Sell a new card*.
  *
- * Against the [shipping version](?path=/story/flows-gift-cards-current-state-screens--empty),
+ * Against the [shipping version](?path=/story/prototypes-flows-gift-cards-screens--empty),
  * five changes — all of them labelling or subtraction:
  *
  * 1. **The amount has a caption.** On the device the biggest control on screen

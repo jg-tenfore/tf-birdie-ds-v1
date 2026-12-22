@@ -12,7 +12,7 @@ import { MobileEventOrder, MobileEventsList } from "@/components/mobile/screens/
  * — the same break `5-quickorder` and `1-proshop` hit, resolved the same way.
  */
 const meta = {
-    title: "Mobile Screens/15-events",
+    title: "Prototypes/Mobile/Events/Events & charges",
     parameters: { layout: "fullscreen", replica: true },
     globals: { viewport: { value: "mobile", isRotated: false } },
 } satisfies Meta;

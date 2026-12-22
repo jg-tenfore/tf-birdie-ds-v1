@@ -14,7 +14,7 @@ import { MobileCheckoutTender, MobileCheckoutTicket, MobileOrderComplete } from 
  * *what is owed* is the question that comes before *how it is paid*.
  */
 const meta = {
-    title: "Mobile Screens/checkoutScreens",
+    title: "Prototypes/Mobile/Checkout/Payment",
     parameters: { layout: "fullscreen", replica: true },
     /**
      * Portrait, only here.

@@ -26,9 +26,12 @@ import { fontFamily, touchTarget } from "@/theme/tokens";
  * rests — the opposite of the web convention, and deliberate.
  */
 const meta = {
-    title: "Components/Feedback & Status/Dialog",
+    title: "Design System/Components/Feedback & Status/Dialog",
     component: Dialog,
-    parameters: { layout: "padded" },
+    tags: ["autodocs"],
+    // Every story opens its dialog on load, so the docs page renders each one
+    // in its own frame instead of letting the dialog cover the page.
+    parameters: { layout: "padded", docs: { story: { inline: false, iframeHeight: 560 } } },
     args: { open: true },
 } satisfies Meta<typeof Dialog>;
 
@@ -79,6 +82,7 @@ export const Confirmation: Story = {
 /** A manager override — the dialog *is* the interaction, not a wrapper for one. */
 export const ManagerOverride: Story = {
     name: "Manager override",
+    parameters: { docs: { story: { inline: false, iframeHeight: 820 } } },
     render: () => (
         <Launcher label="Request override">
             {(close) => (
@@ -174,6 +178,7 @@ export const WithForm: Story = {
  * and the operator loses their place in the ticket behind it.
  */
 export const Sizing: Story = {
+    parameters: { docs: { story: { inline: true } } },
     render: () => (
         <Stack spacing={2} sx={{ p: 3, maxWidth: 680 }}>
             <Typography variant="h6">Sizing guidance</Typography>

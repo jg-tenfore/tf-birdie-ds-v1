@@ -1,106 +1,294 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 
-<Meta title="Flows/Gift Cards/102226/Overview" />
+import {
+    Banner,
+    Callout,
+    Code,
+    DocButton,
+    DocLink,
+    DocPage,
+    DocTable,
+    Pill,
+    Prose,
+    Quote,
+    Section,
+    StatusPill,
+} from "../../docs-kit/docs-kit";
+import { ShotGrid } from "../../reviews/review-parts";
 
-# Oct 22 — clean it up, and add reload
+<Meta title="Reviews/Oct 22 – Gift cards, cleanup and reload/Summary" />
 
-Two separate jobs from the same call. **Current state** sits beside this folder
-as the record of what ships today.
+export const G = "reviews-oct-22-gift-cards-cleanup-and-reload";
+export const A = `${G}-option-a-mode-switch`;
+export const B = `${G}-option-b-two-paths`;
+export const C = `${G}-option-c-card-first`;
 
-## The cleanup
+<DocPage>
 
-> *"With gift cards, try and attempt to clean this up. Make it look better for
-> sure."* → *"The titles just seem very crammed, and then the 'same as from'
-> button is just…"*
+<Banner
+    eyebrow="Review · Oct 22, 2026"
+    title="Gift cards: clean it up, and add reload"
+    pills={
+        <>
+            <Pill>2 jobs</Pill>
+            <Pill>3 options for reload</Pill>
+            <Pill tone="amber">Not chosen yet</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to={`${A}-end-to-end--sell-and-reload`}>A — Mode switch, end to end</DocButton>
+            <DocLink to={`${B}-end-to-end--sell-and-reload`}>B — Two paths</DocLink>
+            <DocLink to={`${C}-end-to-end--reload-a-card`}>C — Card first</DocLink>
+            <DocLink to="prototypes-flows-gift-cards-overview--overview">Current state</DocLink>
+            <DocLink to="reviews-oct-22-clinics-one-registration-summary--overview">Clinics, same call</DocLink>
+        </>
+    }
+>
+    Two separate jobs from the same Oct 22 call with Weston: <b>clean up</b> the gift card screen, and add <b>reload</b>, which is new
+    functionality. The cleanup is shared by A and B. Reload is drawn three ways, and none of them has been chosen. <b>Current state</b>{" "}
+    sits beside this folder as the record of what ships today.
+</Banner>
 
-Five changes, all of them labelling or subtraction, shared by A and B:
+<Section title="What we heard" intro="From the Oct 22 call with Weston.">
+    <DocTable
+        columns={["Theme", "What was said", "Signal"]}
+        widths={["22%", "58%", "20%"]}
+        rows={[
+            [
+                "Clean it up",
+                <>
+                    “With gift cards, try and attempt to clean this up. Make it look better for sure.” → “The titles just seem very crammed,
+                    and then the ‘same as from’ button is just…”
+                </>,
+                <StatusPill tone="now">Ask</StatusPill>,
+            ],
+            [
+                "The type dropdown",
+                <>All three entries behave identically: “it’s mostly for reporting purposes, they act the same”.</>,
+                <StatusPill tone="done">Left alone</StatusPill>,
+            ],
+            [
+                "Reload a card",
+                <>
+                    Search by customer name or UPC code, “for the gift card or gift card ID”, pick the card “because they could have
+                    multiple”, then put the amount to add.
+                </>,
+                <StatusPill tone="now">New</StatusPill>,
+            ],
+            [
+                "Reload is a sale",
+                <>Not a manual adjustment: “it’ll just be another incoming order that adds value to that card.”</>,
+                <StatusPill tone="done">Agreed</StatusPill>,
+            ],
+            [
+                "Where it lives",
+                <>
+                    “there’s gift card, and there’s an option to reload or purchase new.” Then, from the customer profile: “yeah, just do it in
+                    both places.”
+                </>,
+                <StatusPill tone="open">Open</StatusPill>,
+            ],
+            [
+                "The rail",
+                <>Weston reversed the Oct 20 call after testing it: “I was wrong… let’s add the rail back then. To keep it consistent.”</>,
+                <StatusPill tone="done">Built</StatusPill>,
+            ],
+        ]}
+    />
+</Section>
 
-| | |
-| :-- | :-- |
-| **The amount gets a caption** | On the device the biggest control on screen has no label at all |
-| **FROM and TO become cards** | *Bought by* and *For*, instead of `Gift Card FROM ——— Golf Course Customer ID 0` crammed above its fields |
-| **`Same as From` stops being a dark button** | It sat where a primary action goes while doing a copy. Now a text action inside the card it fills, and only once there is a buyer to copy |
-| **The spend categories get a sentence** | Saying what unticking one does, which the device never says |
-| **The expiry says *set automatically*** | It is computed from today, and nobody chose it |
+<Section title="Options and decisions" intro="The cleanup is decided and shared by A and B. Reload has three options; none is chosen yet.">
+    <DocTable
+        columns={["#", "Option", "What it is", "Status"]}
+        widths={["4%", "22%", "52%", "22%"]}
+        rows={[
+            [
+                "A",
+                <b>Mode switch</b>,
+                "A segmented control on the screen. The cheapest thing that works, and worth seeing before paying for either of the others.",
+                <>
+                    <StatusPill tone="open">Not chosen yet</StatusPill> <DocLink to={`${A}-screens--reload`}>Reload mode</DocLink>
+                </>,
+            ],
+            [
+                "B",
+                <b>Two paths</b>,
+                "A question before the screen. The shape Weston reached for: gift card, with an option to reload or purchase new.",
+                <>
+                    <StatusPill tone="open">Not chosen yet</StatusPill> <DocLink to={`${B}-screens--choose`}>New card or reload?</DocLink>
+                </>,
+            ],
+            [
+                "C",
+                <b>Card first</b>,
+                "No choice: it only reloads. The shape his second ask implies — a screen whose whole job is this customer’s cards is already the customer-profile section.",
+                <>
+                    <StatusPill tone="open">Not chosen yet</StatusPill> <DocLink to={`${C}-screens--reload`}>Find the card</DocLink>
+                </>,
+            ],
+        ]}
+    />
+    <div style={{ height: 16 }} />
+    <DocTable
+        columns={["", "A — Mode switch", "B — Two paths", "C — Card first"]}
+        widths={["22%", "26%", "26%", "26%"]}
+        rows={[
+            [
+                <b>Where the choice lives</b>,
+                "A segmented control on the screen",
+                "A question before the screen",
+                "There is no choice — it only reloads",
+            ],
+            [<b>Taps to sell a card</b>, "Fewest", "One more, every time", "n/a"],
+            [
+                <b>Risk</b>,
+                "Arriving to sell and finding a search box, because the switch was left on Reload",
+                "A tap nobody needed on the common path",
+                "Selling a new card lives somewhere else entirely",
+            ],
+            [<b>Build</b>, "Lightest", "Medium", "Medium"],
+            [<b>Answers “do it in both places”</b>, "Needs a second entry built", "Needs a second entry built", <b>Already is that screen</b>],
+        ]}
+    />
+</Section>
 
-And **SAVE is disabled until there is an amount**, where the device's is live
-on an empty form.
+<Section title="The screens" intro="Click one to open the story.">
+    <ShotGrid
+        shots={[
+            { id: `${A}-screens--create`, eyebrow: "Option A", title: "Create, cleaned up", caption: "The five cleanup changes." },
+            { id: `${A}-screens--reload`, eyebrow: "Option A", title: "Reload mode", caption: "The segmented control, on Reload." },
+            { id: `${B}-screens--choose`, eyebrow: "Option B", title: "New card or reload?", caption: "The question before the screen." },
+            { id: `${B}-screens--create`, eyebrow: "Option B", title: "Create, cleaned up", caption: "The same cleanup as A." },
+            { id: `${B}-screens--reload`, eyebrow: "Option B", title: "Reload a card", caption: "Search, pick, add funds." },
+            { id: `${C}-screens--reload`, eyebrow: "Option C", title: "Find the card, add funds", caption: "Reload only." },
+        ]}
+    />
+</Section>
 
-The type dropdown is left alone on purpose. Weston confirmed all three entries
-behave identically — *"it's mostly for reporting purposes, they act the same"* —
-so the only honest label is the one already on it.
+<Section title="What to do next">
+<Prose>
 
-## Reload — new functionality
+1. **Run all three** with the edge case below, then choose. Nothing in the docs names a choice yet.
+2. **Build the cleanup** either way: it is shared by A and B, and it is labelling and subtraction.
+3. **Answer where selling a new card lives in Option C**, if C is the one.
 
-> *"I think we need another option… able to **reload** a gift card. You would be
-> searching for a customer name or UPC code, for the gift card or gift card ID.
-> You would click on it, **because they could have multiple**. And then you
-> would put the amount that you want to add to it."*
+</Prose>
+</Section>
 
-And what it is not:
+<Section title="Still open">
+    <Callout tone="amber" title="Not chosen yet">
+<Prose>
 
-> — *"So you're not adjusting the balance like a manual adjustment?"*
-> — *"Correct… it'll just be another **incoming order** that adds value to that
-> card."*
-
-So a reload is a **sale**: it lands in the cart and goes through the same
-tender as everything else. The balance moves because money moved, which is why
-this cannot be an editable number on a record.
-
-**Custom reload amounts work in A, B, and C.** After selecting a card, type
-the amount to add in **Custom amount ($)**, including cents, or use a quick
-amount. The balance preview, ADD action, cart, and payment all use that amount.
-An empty, zero, negative, or invalid amount keeps ADD disabled.
-
-## The three
-
-| | **A — Mode switch** | **B — Two paths** | **C — Card first** |
-| :-- | :-- | :-- | :-- |
-| Where the choice lives | A segmented control on the screen | A question before the screen | There is no choice — it only reloads |
-| Taps to sell a card | Fewest | One more, every time | n/a |
-| Risk | Arriving to sell and finding a search box, because the switch was left on Reload | A tap nobody needed on the common path | Selling a new card lives somewhere else entirely |
-| Build | Lightest | Medium | Medium |
-| Answers *"do it in both places"* | Needs a second entry built | Needs a second entry built | **Already is that screen** |
-
-**B is the shape Weston reached for** — *"there's gift card, and there's an
-option to reload or purchase new."* **C is the shape his second ask implies**:
-*"I definitely think from the customer profile it could be accessible… there's
-a section that says gift cards"* → *"yeah, just do it in both places."* A
-version whose whole screen is *this customer's cards* is already that section.
-
-**A** is the cheapest thing that works, and worth seeing before paying for
-either of the others.
-
-## Run them
-
-- **[A — End to end](?path=/story/flows-gift-cards-102226-option-a-mode-switch-end-to-end--sell-and-reload)** — sell one, switch, reload one
-- **[B — End to end](?path=/story/flows-gift-cards-102226-option-b-two-paths-end-to-end--sell-and-reload)** — the question first, both times
-- **[C — End to end](?path=/story/flows-gift-cards-102226-option-c-card-first-end-to-end--reload-a-card)** — search, pick, add funds
-
-In every one, search `justin`: he holds **three** cards and one of them is
-empty, which is the case the feature exists for — *"oh, I'm at $25, can I make
-this to $100?"*
-
-Try that edge case in **each option**: select the card ending **8890** with
-**$25.00** on it, then type **75** in **Custom amount ($)**. The preview shows
-**$25.00 + $75.00 = $100.00**. Add it and pay for the **$75.00** reload. For a
-reload with cents, try **37.45**; the resulting balance is **$62.45**.
-
-## The rail
-
-On every screen, here as in clinics. Weston reversed the Oct 20 call after
-testing it: *"I was wrong… let's add the rail back then. To keep it
-consistent."*
-
-## About the numbers
-
-The five gift cards are invented. The two things that are not: **a customer can
-hold several**, and **a card is found by customer or by code**.
-
-## Still open
-
+- **A, B or C for reload.** B is the shape Weston reached for; C is the shape his second ask implies; A is the cheapest thing that works.
 - **Where selling a new card lives in Option C.** Nothing here answers it.
-- **Whether the customer-profile entry needs its own design.** C implies not;
-  A and B both need one built.
-- The other half of the same call is
-  [Clinics 102226](?path=/docs/flows-clinics-102226-overview--docs).
+- **Whether the customer-profile entry needs its own design.** C implies not; A and B both need one built.
+
+</Prose>
+    </Callout>
+</Section>
+
+<Section title="In their words">
+    <Quote cite="Weston, Oct 22">
+        I think we need another option… able to reload a gift card. You would be searching for a customer name or UPC code, for the gift
+        card or gift card ID. You would click on it, because they could have multiple. And then you would put the amount that you want to
+        add to it.
+    </Quote>
+    <Quote cite="Weston, Oct 22">Correct… it’ll just be another incoming order that adds value to that card.</Quote>
+    <Quote cite="Weston, Oct 22">I was wrong… let’s add the rail back then. To keep it consistent.</Quote>
+</Section>
+
+<Section title="The cleanup" intro="Five changes, all of them labelling or subtraction, shared by A and B.">
+    <DocTable
+        columns={["Change", "What it fixes"]}
+        widths={["32%", "68%"]}
+        rows={[
+            [<b>The amount gets a caption</b>, "On the device the biggest control on screen has no label at all"],
+            [
+                <b>FROM and TO become cards</b>,
+                <>
+                    <i>Bought by</i> and <i>For</i>, instead of <Code>Gift Card FROM ——— Golf Course Customer ID 0</Code> crammed above its
+                    fields
+                </>,
+            ],
+            [
+                <>
+                    <b>
+                        <Code>Same as From</Code> stops being a dark button
+                    </b>
+                </>,
+                "It sat where a primary action goes while doing a copy. Now a text action inside the card it fills, and only once there is a buyer to copy",
+            ],
+            [<b>The spend categories get a sentence</b>, "Saying what unticking one does, which the device never says"],
+            [
+                <>
+                    <b>
+                        The expiry says <i>set automatically</i>
+                    </b>
+                </>,
+                "It is computed from today, and nobody chose it",
+            ],
+        ]}
+    />
+    <div style={{ height: 16 }} />
+<Prose>
+
+And **SAVE is disabled until there is an amount**, where the device’s is live on an empty form.
+
+The type dropdown is left alone on purpose. Weston confirmed all three entries behave identically — “it’s mostly for reporting purposes, they act the same” — so the only honest label is the one already on it.
+
+</Prose>
+</Section>
+
+<Section title="Reload — new functionality">
+<Prose>
+
+Weston described it (quoted above), and then said what it is not:
+
+> — “So you’re not adjusting the balance like a manual adjustment?”
+> — “Correct… it’ll just be another **incoming order** that adds value to that card.”
+
+So a reload is a **sale**: it lands in the cart and goes through the same tender as everything else. The balance moves because money moved, which is why this cannot be an editable number on a record.
+
+**Custom reload amounts work in A, B, and C.** After selecting a card, type the amount to add in **Custom amount ($)**, including cents, or use a quick amount. The balance preview, ADD action, cart, and payment all use that amount. An empty, zero, negative, or invalid amount keeps ADD disabled.
+
+**B is the shape Weston reached for** — “there’s gift card, and there’s an option to reload or purchase new.” **C is the shape his second ask implies**: “I definitely think from the customer profile it could be accessible… there’s a section that says gift cards” → “yeah, just do it in both places.” A version whose whole screen is _this customer’s cards_ is already that section.
+
+**A** is the cheapest thing that works, and worth seeing before paying for either of the others.
+
+</Prose>
+</Section>
+
+<Section title="Run them">
+<Prose>
+
+- <DocLink to={`${A}-end-to-end--sell-and-reload`}>A — End to end</DocLink> — sell one, switch, reload one
+- <DocLink to={`${B}-end-to-end--sell-and-reload`}>B — End to end</DocLink> — the question first, both times
+- <DocLink to={`${C}-end-to-end--reload-a-card`}>C — End to end</DocLink> — search, pick, add funds
+
+In every one, search <Code>justin</Code>: he holds **three** cards and one of them is empty, which is the case the feature exists for — “oh, I’m at $25, can I make this to $100?”
+
+Try that edge case in **each option**: select the card ending **8890** with **$25.00** on it, then type **75** in **Custom amount ($)**. The preview shows **$25.00 + $75.00 = $100.00**. Add it and pay for the **$75.00** reload. For a reload with cents, try **37.45**; the resulting balance is **$62.45**.
+
+</Prose>
+</Section>
+
+<Section title="The rail">
+<Prose>
+
+On every screen, here as in clinics. Weston reversed the Oct 20 call after testing it: “I was wrong… let’s add the rail back then. To keep it consistent.”
+
+</Prose>
+</Section>
+
+<Section title="About the numbers">
+<Prose>
+
+The five gift cards are invented. The two things that are not: **a customer can hold several**, and **a card is found by customer or by code**.
+
+The other half of the same call is <DocLink to="reviews-oct-22-clinics-one-registration-summary--overview">Clinics, one registration</DocLink>.
+
+</Prose>
+</Section>
+
+</DocPage>

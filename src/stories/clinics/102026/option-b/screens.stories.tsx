@@ -18,7 +18,7 @@ import { ClinicListB, ClinicSessionsB } from "@/components/concepts/clinics/1020
  * Both stories are live: tap the rows.
  */
 const meta = {
-    title: "Flows/Clinics/102026/Option B — Roster first/Screens",
+    title: "Reviews/Oct 20 – Fixing the clinic screens/Option B — Roster first/Screens",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

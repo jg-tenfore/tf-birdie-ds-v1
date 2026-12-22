@@ -36,7 +36,7 @@ import { ClinicBookingB, openLabelsB } from "@/components/concepts/clinics/10212
  * start. Whether that is the right call is the question this round leaves open.
  */
 const meta = {
-    title: "Flows/Clinics/102126/Option B — Party up front/End to end",
+    title: "Reviews/Oct 21 – Clinics, the party question/Option B — Party up front/End to end",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

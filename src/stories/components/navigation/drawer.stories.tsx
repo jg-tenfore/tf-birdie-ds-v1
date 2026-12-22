@@ -22,16 +22,17 @@ import { layout } from "@/theme/tokens";
 /**
  * Drawer.
  *
- * The important guidance is about what Birdie *doesn't* do: there is no
- * hamburger. Primary navigation lives in a permanently visible 88px rail,
- * because a landscape tablet has the width and hiding destinations behind a tap
- * costs one on every screen change.
+ * The shipping app navigates with a hamburger flyout (Temporary, the way
+ * `app-shell.tsx` draws it). The Permanent and Expanded rail stories are a
+ * design-system proposal, not a decision: an earlier 88px-rail shell was removed
+ * because the product doesn't have that layout (CLAUDE.md, The shipping app's
+ * chrome). Rail or flyout is an open decision on the Design System overview.
  *
- * Drawers are used for temporary side content — a ticket's history, a filter
- * panel, the expanded nav labels — never as the only route to a destination.
+ * Drawers also carry temporary side content: a ticket's history, a filter panel.
  */
 const meta = {
-    title: "Components/Navigation/Drawer",
+    title: "Design System/Components/Navigation/Drawer",
+    tags: ["autodocs"],
     component: Drawer,
     parameters: { layout: "padded" },
     args: { open: false },
@@ -50,7 +51,7 @@ const destinations: { label: string; Icon: SvgIconComponent }[] = [
 export const Permanent: Story = {
     render: () => (
         <Stack spacing={2} sx={{ p: 3 }}>
-            <Typography variant="h6">Permanent — the Birdie default</Typography>
+            <Typography variant="h6">Permanent rail, a proposal</Typography>
             <Box sx={{ display: "flex", height: 360, border: "1px solid", borderColor: "divider", borderRadius: 2, overflow: "hidden" }}>
                 <Box sx={{ width: layout.navRailWidth, borderRight: "1px solid", borderColor: "divider", py: 1 }}>
                     <Stack spacing={0.5} sx={{ alignItems: "center" }}>
@@ -83,8 +84,8 @@ export const Permanent: Story = {
                 </Box>
             </Box>
             <Typography variant="body2" sx={{ color: "text.secondary", maxWidth: 680 }}>
-                88px, icon plus label, always on screen. Every destination is one tap from every other destination — which is the entire
-                argument against a hamburger on a tablet.
+                88px, icon plus label, always on screen. The case for it: every destination is one tap from every other. The shipping app
+                uses the flyout instead; this is not built.
             </Typography>
         </Stack>
     ),
@@ -160,8 +161,7 @@ export const ExpandedRail: Story = {
                     </Box>
                 </Drawer>
                 <Typography variant="body2" sx={{ color: "text.secondary", mt: 2, maxWidth: 680 }}>
-                    {layout.navDrawerWidth}px expanded. This is an *enhancement* of the rail, not a replacement — the rail's icons and
-                    labels remain visible underneath at all times.
+                    {layout.navDrawerWidth}px expanded, part of the rail proposal: the rail opens to show full labels and groups.
                 </Typography>
             </Box>
         );

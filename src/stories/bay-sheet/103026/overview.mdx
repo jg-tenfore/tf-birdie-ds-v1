@@ -1,187 +1,439 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 
-<Meta title="Bay Sheet Oct 30/Overview" />
+import {
+    Banner,
+    Callout,
+    Code,
+    DocButton,
+    DocLink,
+    DocPage,
+    DocTable,
+    Pill,
+    Prose,
+    Quote,
+    Section,
+    StatusPill,
+    tabletPrototype,
+} from "../../docs-kit/docs-kit";
+import { SIGN_IN_PIN } from "../../SiteLink";
+import { ShotGrid } from "../../reviews/review-parts";
 
-# Bay Sheet — Oct 30
+<Meta title="Reviews/Oct 30 – Bay sheet/Summary" />
 
-Everything in this category answers one document:
-**[PRD — Bay Sheet Enhancements](https://linear.app/tenfore/document/prd-bay-sheet-enhancements-d75cb6a50d85)**,
-written by Weston on Oct 30.
+export const S = "reviews-oct-30-bay-sheet-screens";
+export const C = "reviews-oct-30-bay-sheet-components";
+export const PRD = "https://linear.app/tenfore/document/prd-bay-sheet-enhancements-d75cb6a50d85";
+export const v2 = (hash) => tabletPrototype(hash, "v2");
+export const Addr = ({ hash }) => (
+    <DocLink href={v2(hash)}>
+        <Code>{hash}</Code>
+    </DocLink>
+);
 
-> *"Staff need one screen to see every bay's schedule, book and edit
-> reservations, and charge customers, the same way they run the tee sheet
-> today."*
+<DocPage>
 
-It is built in step with **[Prototype V2](/prototype/v2.html)** — the same
-components run in both, so nothing here is a picture of something that does not
-work.
+<Banner
+    eyebrow="Review · Oct 30, 2026"
+    title="Bay sheet"
+    pills={
+        <>
+            <Pill tone="brand">33 requirements</Pill>
+            <Pill>22 components</Pill>
+            <Pill tone="mint">Option A chosen Nov 2</Pill>
+            <Pill tone="amber">10 open questions in the PRD</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to={`${S}--sheet`}>1 — The day</DocButton>
+            <DocLink to="reviews-oct-30-bay-sheet-end-to-end--run-the-day">Run the day</DocLink>
+            <DocLink to="reviews-nov-2-bay-sheet-for-cody-summary--overview">What came out of Nov 2</DocLink>
+            <DocLink href={PRD}>The PRD</DocLink>
+            <DocLink href={v2("#/baysheet")}>Open in Prototype V2</DocLink>
+        </>
+    }
+>
+    Everything in this category answers one document: <b>PRD — Bay Sheet Enhancements</b>, written by Weston on Oct 30. It is built in
+    step with <b>Prototype V2</b> — the same components run in both, so nothing here is a picture of something that does not work.
+    Justin’s Nov 1 notes rebuilt the dialogs; the Nov 2 review with Weston and Cody chose the layout and moved the work on to{" "}
+    <b>Nov 2 – Bay sheet for Cody</b>.
+</Banner>
 
-## Nov 1 — the dialogs, rebuilt
+<Section title="What we heard" intro="The PRD, Justin’s notes on the draft, and the Nov 2 review that settled the layout.">
+    <DocTable
+        columns={["Theme", "What was said", "Signal"]}
+        widths={["22%", "58%", "20%"]}
+        rows={[
+            [
+                "One screen for the bays",
+                <>
+                    Weston’s PRD, Oct 30: “Staff need one screen to see every bay’s schedule, book and edit reservations, and charge
+                    customers, the same way they run the tee sheet today.” 33 requirements and ten open questions.
+                </>,
+                <StatusPill tone="now">Brief</StatusPill>,
+            ],
+            [
+                "The dialogs",
+                <>
+                    Justin’s notes on the Oct 30 draft, Nov 1: cancel and save in the footer and nothing else; destructive actions in the
+                    body; every question a bordered field with its label inside; a much taller dialog with a six-row note.
+                </>,
+                <StatusPill tone="done">Built Nov 1</StatusPill>,
+            ],
+            [
+                "Fifteen bays on a tablet",
+                <>Nov 1: fifteen bays, of which eight fit a 1280 tablet. The sheet scrolls sideways rather than squeezing.</>,
+                <StatusPill tone="done">Built Nov 1</StatusPill>,
+            ],
+            [
+                "The layout",
+                <>
+                    Nov 2 review with Weston and Cody: Option A, the calendar grid, picked unanimously. Cody: “I want to get away from that
+                    paradigm that B has.”
+                </>,
+                <StatusPill tone="done">Chosen Nov 2</StatusPill>,
+            ],
+            [
+                "Bay sheet against tee sheet",
+                <>
+                    They will look different for a while, accepted on purpose. The tee sheet takes the new elements gradually, starting with
+                    its detail view becoming a slide-over.
+                </>,
+                <StatusPill tone="done">Accepted</StatusPill>,
+            ],
+        ]}
+    />
+</Section>
 
-Justin's notes on the Oct 30 draft. Four changes, all of them to the three
-dialogs:
+<Section title="Options and decisions">
+    <DocTable
+        columns={["#", "Question", "Decision", "Status"]}
+        widths={["4%", "22%", "54%", "20%"]}
+        rows={[
+            [
+                "1",
+                "The day as a calendar grid, or as rows",
+                <>
+                    <b>Option A, the calendar grid</b>, picked unanimously in the Nov 2 review with Weston and Cody. Minutes are pixels, a
+                    chip’s height is its duration, and you read down a column. <b>Option B</b> drew the day the way the shipping tee sheet
+                    draws its own, one white card per half hour; it is kept as the record, marked not chosen.
+                </>,
+                <>
+                    <StatusPill tone="done">Chosen</StatusPill> <DocLink to={`${S}--sheet`}>A</DocLink>{" "}
+                    <DocLink to={`${S}--sheet-rows`}>B</DocLink>
+                </>,
+            ],
+            [
+                "2",
+                "What the dialog footer carries",
+                <>Cancel and save, and nothing else. It was carrying up to five keys, four of them red. Justin, Nov 1.</>,
+                <StatusPill tone="done">Built</StatusPill>,
+            ],
+            [
+                "3",
+                "Where the destructive actions go",
+                <>Into the body, each its own button, under a heading that says what they do. Justin, Nov 1.</>,
+                <>
+                    <StatusPill tone="done">Built</StatusPill> <DocLink to={`${C}--danger`}>DangerActions</DocLink>
+                </>,
+            ],
+            [
+                "4",
+                "How a question looks",
+                <>A bordered field with its label inside, from the reference Justin sent. The bay is a dropdown. Justin, Nov 1.</>,
+                <>
+                    <StatusPill tone="done">Built</StatusPill> <DocLink to={`${C}--shell`}>FieldShell</DocLink>
+                </>,
+            ],
+            [
+                "5",
+                "Overlap against daily limit",
+                <>Drawn differently on purpose: an overlap is red with no way past it; the limit is amber with an override switch.</>,
+                <>
+                    <StatusPill tone="done">Built</StatusPill> <DocLink to={`${C}--conflict`}>Conflict</DocLink>{" "}
+                    <DocLink to={`${C}--limit`}>Limit</DocLink>
+                </>,
+            ],
+            [
+                "6",
+                "Fifteen bays on a 1280 tablet",
+                <>Eight fit; the sheet scrolls sideways, the clock and bay names stick. The filter row picks the bays you are running.</>,
+                <>
+                    <StatusPill tone="done">Built</StatusPill> <DocLink to={`${C}--filter`}>Filter row</DocLink>
+                </>,
+            ],
+            [
+                "7",
+                "CANCEL in the footer beside CANCEL BOOKING in the body",
+                <>
+                    Built as asked. <i>CLOSE</i> beside <i>CANCEL BOOKING</i> would be unambiguous, and the change is one line.
+                </>,
+                <StatusPill tone="open">Worth arguing</StatusPill>,
+            ],
+        ]}
+    />
+</Section>
 
-1. **The footer is cancel and save, and nothing else.** It was carrying up to
-   five keys, four of them red, which made the most irreversible things on the
-   screen the loudest and left the footer unreadable at a glance.
-2. **The destructive actions moved into the body** — each its own button,
-   flexed to fill the width, under a heading that says what they do. See
-   **[DangerActions](?path=/story/bay-sheet-oct-30-components--danger)**.
-3. **Every question is a bordered field with its label inside it**, from the
-   reference Justin sent. The bay is a dropdown; how long, party size and
-   repeat each take the full width. See
-   **[FieldShell](?path=/story/bay-sheet-oct-30-components--shell)**.
-4. **The dialog is much taller** and the note is six rows, because requirement
-   4 puts notes on the sheet where everyone reads them all day.
+<Section title="The screens" intro="1 — The day is Option A, chosen Nov 2. Click one to open the story.">
+    <ShotGrid
+        shots={[
+            { id: `${S}--sheet`, title: "1 — The day", caption: "The calendar grid.", badge: "Chosen" },
+            { id: `${S}--sheet-rows`, title: "Option B — not chosen", caption: "The day in the tee sheet’s language." },
+            { id: `${S}--booking`, title: "2 — Book a bay", caption: "Requirements 5–13." },
+            { id: `${S}--conflict`, title: "3 — Overlap is refused", caption: "Requirement 10. Red, no way past." },
+            { id: `${S}--limit`, title: "4 — Over the daily limit", caption: "Requirements 16–18. Amber, with an override." },
+            { id: `${S}--details`, title: "5 — Reservation details", caption: "Requirements 14, 19–21." },
+            { id: `${S}--tab`, title: "6 — Open a tab", caption: "Requirements 24 and 30." },
+            { id: `${S}--block`, title: "7 — Block a bay", caption: "Requirements 31–33." },
+            { id: `${S}--empty`, title: "8 — An empty day" },
+            { id: `${S}--zoomed-out`, title: "9 — Zoomed out", caption: "All fourteen hours, and what that costs." },
+            { id: `${S}--narrowed`, title: "10 — Narrow the sheet", caption: "The filter removes the scroll." },
+            { id: "reviews-oct-30-bay-sheet-end-to-end--run-the-day", title: "Run the day", caption: "End to end." },
+        ]}
+    />
+</Section>
 
-One thing worth arguing with: the footer now says **CANCEL** beside a body
-button that says **CANCEL BOOKING**. Those are two very different acts sharing
-a word. The footer wording is what was asked for, so it is what is built —
-but *CLOSE* beside *CANCEL BOOKING* would be unambiguous, and the change is one
-line.
+<Section title="What happened next">
+<Prose>
 
-## Every dialog has an address
+1. **Nov 1:** Justin’s notes rebuilt the three dialogs (below).
+2. **Nov 2:** the review with Weston and Cody picked Option A and produced five more things. **What came out of that review is in <DocLink to="reviews-nov-2-bay-sheet-for-cody-summary--overview">Nov 2 – Bay sheet for Cody</DocLink>**, with the three things still open called out.
+3. **Nov 3:** Weston’s check-in replaced the ribbon’s status model and the rate table. See the <DocLink to="reviews-nov-2-bay-sheet-for-cody-nov-3-follow-up--overview">Nov 3 follow-up</DocLink>.
 
-A review that says *"open the details modal on the standing Tuesday lesson"* is
-a sentence and three taps. These are links, which is the difference between a
-comment somebody can act on and one they have to reconstruct.
+</Prose>
+</Section>
 
-Times are `HHMM` on a 24-hour clock.
+<Section title="Still open">
+    <Callout tone="amber" title="Weston’s ten questions from the PRD">
+        None are answered here. The build makes a working assumption for each, every one cheap to reverse: see{" "}
+        <b>Weston’s open questions, and what this build assumed</b> below. Also open: the footer says <b>CANCEL</b> beside a body button
+        that says <b>CANCEL BOOKING</b>.
+    </Callout>
+</Section>
 
-| Link | What opens |
-| :-- | :-- |
-| [`#/baysheet`](/prototype/v2.html#/baysheet) | The sheet |
-| [`#/baysheet/reservation/r-7`](/prototype/v2.html#/baysheet/reservation/r-7) | Justin's standing Tuesday lesson — a repeating booking, so all three destructive actions |
-| [`#/baysheet/reservation/r-2`](/prototype/v2.html#/baysheet/reservation/r-2) | Maya's 9:00, where a tab can be opened |
-| [`#/baysheet/book/teal/1100`](/prototype/v2.html#/baysheet/book/teal/1100) | A new booking, Teal Bay at 11:00 AM |
-| [`#/baysheet/book/blue/1100?customer=c-6`](/prototype/v2.html#/baysheet/book/blue/1100?customer=c-6) | The overlap that is refused |
-| [`#/baysheet/book/magenta/1500?customer=c-1`](/prototype/v2.html#/baysheet/book/magenta/1500?customer=c-1) | The daily limit, and its override |
-| [`#/baysheet/newblock/green/1200`](/prototype/v2.html#/baysheet/newblock/green/1200) | A new block on Green Bay at noon |
-| [`#/baysheet/block/bl-1`](/prototype/v2.html#/baysheet/block/bl-1) | The league-night block, which repeats |
+<Section title="In their words">
+    <Quote cite="Weston, PRD — Bay Sheet Enhancements, Oct 30">
+        Staff need one screen to see every bay’s schedule, book and edit reservations, and charge customers, the same way they run the tee
+        sheet today.
+    </Quote>
+    <Quote cite="Cody, Nov 2">I want to get away from that paradigm that B has.</Quote>
+    <Quote cite="Nov 2 review">I like the flags for the colouring instead of the whole freaking tile being the colour.</Quote>
+    <Quote cite="Nov 2 review">
+        that’s a pill we just have to swallow for a while, because if we don’t start moving pieces over bit by bit we’re never going to
+        change.
+    </Quote>
+</Section>
 
-Back closes the dialog, because the dialog is a page. A link to a bay or a time
-that does not exist opens the sheet rather than an error.
+<Section title="Nov 1 — the dialogs, rebuilt" intro="Justin’s notes on the Oct 30 draft. Four changes, all of them to the three dialogs.">
+<Prose>
 
-## The parts list
+1. **The footer is cancel and save, and nothing else.** It was carrying up to five keys, four of them red, which made the most irreversible things on the screen the loudest and left the footer unreadable at a glance.
+2. **The destructive actions moved into the body** — each its own button, flexed to fill the width, under a heading that says what they do. See <DocLink to={`${C}--danger`}>DangerActions</DocLink>.
+3. **Every question is a bordered field with its label inside it**, from the reference Justin sent. The bay is a dropdown; how long, party size and repeat each take the full width. See <DocLink to={`${C}--shell`}>FieldShell</DocLink>.
+4. **The dialog is much taller** and the note is six rows, because requirement 4 puts notes on the sheet where everyone reads them all day.
 
-**[Components](?path=/story/bay-sheet-oct-30-components--sheet)** has one story
-per component, twenty-two of them, and reading down the sidebar is the whole
-surface area of the feature: six things that draw the day, fifteen that ask a
-question inside a dialog, and the dialog frame itself.
+One thing worth arguing with: the footer now says **CANCEL** beside a body button that says **CANCEL BOOKING**. Those are two very different acts sharing a word. The footer wording is what was asked for, so it is what is built — but _CLOSE_ beside _CANCEL BOOKING_ would be unambiguous, and the change is one line.
 
-## Where the shipping sheet stops
+</Prose>
+</Section>
 
-The bay sheet already exists. It draws six bays over four hours and knows four
-things about a reservation: who, how long, how many, and what it costs. The PRD
-asks it to know nine more — checked in, paid, whether a tab is open, the note,
-whether it repeats, whether it was cancelled or no-showed, which punch card
-paid for it, and whether booking it puts the golfer over their daily limit.
+<Section title="Every dialog has an address">
+<Prose>
 
-## The 33 requirements, and where each one lives
+A review that says _open the details modal on the standing Tuesday lesson_ is a sentence and three taps. These are links, which is the difference between a comment somebody can act on and one they have to reconstruct. Times are <Code>HHMM</Code> on a 24-hour clock. Each opens Prototype V2 in a new tab on the PIN pad (any four digits, e.g. <Code>{SIGN_IN_PIN}</Code>); after sign-in the app lands on <Code>#/proshop</Code>, so open the link again once signed in.
 
-| # | Requirement | Where to see it |
-| :-- | :-- | :-- |
-| 1 | As many bays as possible without scrolling | **[1 — The day · Option A](?path=/story/bay-sheet-oct-30-screens--sheet)** · eight of fifteen bays fit, the rest scroll sideways; **[Option B](?path=/story/bay-sheet-oct-30-screens--sheet-rows)** answers it as rows; **[10 — Narrow the sheet](?path=/story/bay-sheet-oct-30-screens--narrowed)** removes the scroll |
-| 2 | Player, duration, party, checked-in, paid | **[ReservationChip](?path=/story/bay-sheet-oct-30-components--chips)** |
-| 3 | An indicator for an open tab | Same chip — the receipt mark |
-| 4 | Notes show on the sheet | Same chip — text when tall enough, a glyph when not |
-| 5 | Clicking blank time opens booking | **[2 — Book a bay](?path=/story/bay-sheet-oct-30-screens--booking)** |
-| 6 | Search and select a customer | Booking dialog, first question |
-| 7 | The right fee for that customer | **[FeePanel](?path=/story/bay-sheet-oct-30-components--fee)** — member/guest, peak after 4pm |
-| 8 | A punch card can cover the fee | Same panel — and the shortfall when it cannot |
-| 9 | A note on the reservation | Booking dialog |
-| 10 | Double bookings and overlaps prevented | **[3 — Overlap is refused](?path=/story/bay-sheet-oct-30-screens--conflict)** |
-| 11 | A confirmation email on booking | Stated on the toggle |
-| 12 | A "Don't send confirmation" toggle | Booking dialog, last control |
-| 13 | Repeat daily / weekly / bi-weekly / monthly | **[RepeatPicker](?path=/story/bay-sheet-oct-30-components--repeat)** |
-| 14 | Editing a repeat changes one occurrence | **[5 — Reservation details](?path=/story/bay-sheet-oct-30-screens--details)**, said above the fields |
-| 15 | Cancel one occurrence, or clear the series | Same modal — **[DangerActions](?path=/story/bay-sheet-oct-30-components--danger)**, in the body |
-| 16–18 | Daily limit, warning, override | **[4 — Over the daily limit](?path=/story/bay-sheet-oct-30-screens--limit)** |
-| 19–21 | Details modal, everything editable | **[5 — Reservation details](?path=/story/bay-sheet-oct-30-screens--details)** |
-| 22 | Move to a different bay | **[BayPicker](?path=/story/bay-sheet-oct-30-components--bays)** — a dropdown, in both dialogs |
-| 23 | Fee and punches recalculate | Change the duration and watch |
-| 24 | Open a tab from the reservation | **[6 — Open a tab](?path=/story/bay-sheet-oct-30-screens--tab)** |
-| 25–26 | Cancel, and mark a no-show | Details modal, under *Remove this reservation* |
-| 27 | Cancelled and no-show free the time | The chip turns to paper; the slot answers taps again |
-| 28 | Golfers cancel online | Not here — web, not Birdie |
-| 29 | No-shows count toward the limit | Stated on the limit warning |
-| 30 | Bay fee onto a tab | **[6 — Open a tab](?path=/story/bay-sheet-oct-30-screens--tab)** |
-| 31–33 | Blocks, repeating blocks, same rules | **[7 — Block a bay](?path=/story/bay-sheet-oct-30-screens--block)** |
+</Prose>
+    <div style={{ height: 12 }} />
+    <DocTable
+        columns={["Link", "What opens"]}
+        widths={["45%", "55%"]}
+        rows={[
+            [<Addr hash="#/baysheet" />, "The sheet"],
+            [
+                <Addr hash="#/baysheet/reservation/r-7" />,
+                "Justin’s standing Tuesday lesson — a repeating booking, so all three destructive actions",
+            ],
+            [<Addr hash="#/baysheet/reservation/r-2" />, "Maya’s 9:00, where a tab can be opened"],
+            [<Addr hash="#/baysheet/book/teal/1100" />, "A new booking, Teal Bay at 11:00 AM"],
+            [<Addr hash="#/baysheet/book/blue/1100?customer=c-6" />, "The overlap that is refused"],
+            [<Addr hash="#/baysheet/book/magenta/1500?customer=c-1" />, "The daily limit, and its override"],
+            [<Addr hash="#/baysheet/newblock/green/1200" />, "A new block on Green Bay at noon"],
+            [<Addr hash="#/baysheet/block/bl-1" />, "The league-night block, which repeats"],
+        ]}
+    />
+    <div style={{ height: 12 }} />
+<Prose>
 
-## Two decisions worth arguing with
+Back closes the dialog, because the dialog is a page. A link to a bay or a time that does not exist opens the sheet rather than an error.
 
-**The two guards are drawn differently on purpose.** An overlap is red and has
-no way past it — requirement 10 says prevent it. The daily limit is amber and
-has a switch in it — requirement 18 says staff can override it. One is physics,
-the other is policy, and a screen that drew them alike would teach staff to
-ignore both. See **[ConflictWarning](?path=/story/bay-sheet-oct-30-components--conflict)** and
-**[LimitWarning](?path=/story/bay-sheet-oct-30-components--limit)**.
+</Prose>
+</Section>
 
-**The chip reads its own height.** Seven things have to fit in a column about
-150px wide, so only the name and the duration are words and everything else is
-a mark. A two-hour booking has room for its note as text; a thirty-minute one
-does not, and shows a glyph instead. The legend above the sheet teaches the
-marks, because they cannot teach themselves.
+<Section title="The parts list">
+<Prose>
 
-**The sheet scrolls sideways rather than squeezing.** Nov 1: fifteen bays, of
-which eight fit a 1280 tablet. 150px is where a chip stops reading, so past
-that the sheet gets wider than the screen and the clock and the bay names ride
-`position: sticky` instead. The **[filter row](?path=/story/bay-sheet-oct-30-components--filter)**
-is the other half of the answer — choose the six bays you are running tonight
-and nothing scrolls at all. Its marks narrow rather than widen, and it keeps a
-count on the right, because a filtered sheet and a quiet day are the same
-picture.
+<DocLink to={`${C}--sheet`}>Components</DocLink> has one story per component, twenty-two of them, and reading down the sidebar is the whole surface area of the feature: six things that draw the day, fifteen that ask a question inside a dialog, and the dialog frame itself.
 
-## The layout is decided — Nov 2
+</Prose>
+</Section>
 
-**Option A, the calendar grid, was picked unanimously** in the review with
-Weston and Cody. It is now simply
-**[1 — The day](?path=/story/bay-sheet-oct-30-screens--sheet)**. Minutes are
-pixels, a chip's height *is* its duration, and you read down a column.
+<Section title="Where the shipping sheet stops">
+<Prose>
 
-**[Option B](?path=/story/bay-sheet-oct-30-screens--sheet-rows)** drew the same
-day the way the shipping tee sheet draws its own — one white card per half
-hour, the clock on the left, the bays across it. It is kept as the record of
-what was weighed and marked *not chosen*. Cody: *"I want to get away from that
-paradigm that B has."* What they were buying was less visual noise: *"I like
-the flags for the colouring instead of the whole freaking tile being the
-colour."*
+The bay sheet already exists. It draws six bays over four hours and knows four things about a reservation: who, how long, how many, and what it costs. The PRD asks it to know nine more — checked in, paid, whether a tab is open, the note, whether it repeats, whether it was cancelled or no-showed, which punch card paid for it, and whether booking it puts the golfer over their daily limit.
 
-That leaves the bay sheet and the tee sheet looking different for a while,
-which the review accepted on purpose — *"that's a pill we just have to swallow
-for a while, because if we don't start moving pieces over bit by bit we're
-never going to change."* The plan is to introduce the new elements into the tee
-sheet gradually, starting with its detail view becoming a slide-over.
+</Prose>
+</Section>
 
-**What came out of that review is in
-[Cody to Review › Nov 2 — Bay Sheet](?path=/docs/cody-to-review-what-changed-nov-2--docs)**,
-with the three things still open called out.
+<Section title="The 33 requirements, and where each one lives">
+    <DocTable
+        columns={["#", "Requirement", "Where to see it"]}
+        widths={["9%", "36%", "55%"]}
+        rows={[
+            [
+                "1",
+                "As many bays as possible without scrolling",
+                <>
+                    <DocLink to={`${S}--sheet`}>1 — The day · Option A</DocLink> eight of fifteen bays fit, the rest scroll sideways;{" "}
+                    <DocLink to={`${S}--sheet-rows`}>Option B</DocLink> answers it as rows;{" "}
+                    <DocLink to={`${S}--narrowed`}>10 — Narrow the sheet</DocLink> removes the scroll
+                </>,
+            ],
+            ["2", "Player, duration, party, checked-in, paid", <DocLink to={`${C}--chips`}>ReservationChip</DocLink>],
+            ["3", "An indicator for an open tab", "Same chip — the receipt mark"],
+            ["4", "Notes show on the sheet", "Same chip — text when tall enough, a glyph when not"],
+            ["5", "Clicking blank time opens booking", <DocLink to={`${S}--booking`}>2 — Book a bay</DocLink>],
+            ["6", "Search and select a customer", "Booking dialog, first question"],
+            [
+                "7",
+                "The right fee for that customer",
+                <>
+                    <DocLink to={`${C}--fee`}>FeePanel</DocLink> member/guest, peak after 4pm
+                </>,
+            ],
+            ["8", "A punch card can cover the fee", "Same panel — and the shortfall when it cannot"],
+            ["9", "A note on the reservation", "Booking dialog"],
+            ["10", "Double bookings and overlaps prevented", <DocLink to={`${S}--conflict`}>3 — Overlap is refused</DocLink>],
+            ["11", "A confirmation email on booking", "Stated on the toggle"],
+            ["12", <>A <b>Don’t send confirmation</b> toggle</>, "Booking dialog, last control"],
+            ["13", "Repeat daily / weekly / bi-weekly / monthly", <DocLink to={`${C}--repeat`}>RepeatPicker</DocLink>],
+            [
+                "14",
+                "Editing a repeat changes one occurrence",
+                <>
+                    <DocLink to={`${S}--details`}>5 — Reservation details</DocLink> said above the fields
+                </>,
+            ],
+            [
+                "15",
+                "Cancel one occurrence, or clear the series",
+                <>
+                    Same modal — <DocLink to={`${C}--danger`}>DangerActions</DocLink> in the body
+                </>,
+            ],
+            ["16–18", "Daily limit, warning, override", <DocLink to={`${S}--limit`}>4 — Over the daily limit</DocLink>],
+            ["19–21", "Details modal, everything editable", <DocLink to={`${S}--details`}>5 — Reservation details</DocLink>],
+            [
+                "22",
+                "Move to a different bay",
+                <>
+                    <DocLink to={`${C}--bays`}>BayPicker</DocLink> a dropdown, in both dialogs
+                </>,
+            ],
+            ["23", "Fee and punches recalculate", "Change the duration and watch"],
+            ["24", "Open a tab from the reservation", <DocLink to={`${S}--tab`}>6 — Open a tab</DocLink>],
+            ["25–26", "Cancel, and mark a no-show", "Details modal, under Remove this reservation"],
+            ["27", "Cancelled and no-show free the time", "The chip turns to paper; the slot answers taps again"],
+            ["28", "Golfers cancel online", "Not here — web, not Birdie"],
+            ["29", "No-shows count toward the limit", "Stated on the limit warning"],
+            ["30", "Bay fee onto a tab", <DocLink to={`${S}--tab`}>6 — Open a tab</DocLink>],
+            ["31–33", "Blocks, repeating blocks, same rules", <DocLink to={`${S}--block`}>7 — Block a bay</DocLink>],
+        ]}
+    />
+</Section>
 
-## Weston's open questions, and what this build assumed
+<Section title="Two decisions worth arguing with">
+<Prose>
 
-The PRD ends with ten questions. None are answered here — these are the
-working assumptions, each one cheap to reverse.
+**The two guards are drawn differently on purpose.** An overlap is red and has no way past it — requirement 10 says prevent it. The daily limit is amber and has a switch in it — requirement 18 says staff can override it. One is physics, the other is policy, and a screen that drew them alike would teach staff to ignore both. See <DocLink to={`${C}--conflict`}>ConflictWarning</DocLink> and <DocLink to={`${C}--limit`}>LimitWarning</DocLink>.
 
-| His question | What this build does |
-| :-- | :-- |
-| What device, and how many bays fit without scrolling? | **Eight of fifteen** at 1280 landscape; the day scrolls down and the rest of the bays scroll across. The filter is how a house with fifteen bays gets a sheet that fits. See also **[9 — Zoomed out](?path=/story/bay-sheet-oct-30-screens--zoomed-out)**, which fits all fourteen hours and shows what that costs |
-| Do repeats need an end date or a number of occurrences? | Neither yet. The picker says the cadence and the dialog says the question is open |
-| One confirmation email per series, or one per occurrence? | Not modelled |
-| Does the daily limit count reservations or minutes? Across all bays? Who can override? | **Reservations**, across all bays, anyone can override |
-| What if a punch card only covers part of the fee? | The shortfall is shown and still charged — never silently absorbed |
-| Paid, unpaid, or open tab while a tab is open? | **Its own state.** Paid and unpaid are the only two the shipping sheet can say, and the answer is plainly a third |
-| Can staff create a customer, or book a walk-in with no profile? | Neither door is wired |
-| Is there a cancellation fee? Are payments refunded and punches returned? | Not modelled |
-| Can a block cover existing reservations? Should it have a label? | **No** to the first, by running the same overlap check; **yes** to the second — a block cannot be saved without a reason |
-| Which parts need backend work? | Out of scope here, but the four that clearly do: recurrence, overlap checks, the daily limit, and the no-show status |
+**The chip reads its own height.** Seven things have to fit in a column about 150px wide, so only the name and the duration are words and everything else is a mark. A two-hour booking has room for its note as text; a thirty-minute one does not, and shows a glyph instead. The legend above the sheet teaches the marks, because they cannot teach themselves.
 
-## About the data
+**The sheet scrolls sideways rather than squeezing.** Nov 1: fifteen bays, of which eight fit a 1280 tablet. 150px is where a chip stops reading, so past that the sheet gets wider than the screen and the clock and the bay names ride <Code>position: sticky</Code> instead. The <DocLink to={`${C}--filter`}>filter row</DocLink> is the other half of the answer — choose the six bays you are running tonight and nothing scrolls at all. Its marks narrow rather than widen, and it keeps a count on the right, because a filtered sheet and a quiet day are the same picture.
 
-The bays, the fee idea and the party/duration fields come from the reference
-device. **Everything else is invented** — the fifteen bay names, the customers,
-the rates, the punch cards, the daily limit of two, and the seeded day.
+</Prose>
+</Section>
 
-That day is built to carry every state at once rather than to look plausible:
-two checked in, one with an open tab, one paid, one with a note long enough to
-crowd its chip, two weekly series, a cancellation and a no-show that have given
-their time back, and two blocks.
+<Section title="The layout is decided — Nov 2">
+<Prose>
+
+**Option A, the calendar grid, was picked unanimously** in the review with Weston and Cody. It is now simply <DocLink to={`${S}--sheet`}>1 — The day</DocLink>. Minutes are pixels, a chip’s height _is_ its duration, and you read down a column.
+
+<DocLink to={`${S}--sheet-rows`}>Option B</DocLink> drew the same day the way the shipping tee sheet draws its own — one white card per half hour, the clock on the left, the bays across it. It is kept as the record of what was weighed and marked _not chosen_. Cody: _I want to get away from that paradigm that B has._ What they were buying was less visual noise: _I like the flags for the colouring instead of the whole freaking tile being the colour._
+
+That leaves the bay sheet and the tee sheet looking different for a while, which the review accepted on purpose — _that’s a pill we just have to swallow for a while, because if we don’t start moving pieces over bit by bit we’re never going to change._ The plan is to introduce the new elements into the tee sheet gradually, starting with its detail view becoming a slide-over.
+
+**What came out of that review is in <DocLink to="reviews-nov-2-bay-sheet-for-cody-summary--overview">Nov 2 – Bay sheet for Cody</DocLink>**, with the three things still open called out.
+
+</Prose>
+</Section>
+
+<Section title="Weston’s open questions, and what this build assumed" intro="The PRD ends with ten questions. None are answered here — these are the working assumptions, each one cheap to reverse.">
+    <DocTable
+        columns={["His question", "What this build does"]}
+        widths={["40%", "60%"]}
+        rows={[
+            [
+                "What device, and how many bays fit without scrolling?",
+                <>
+                    <b>Eight of fifteen</b> at 1280 landscape; the day scrolls down and the rest of the bays scroll across. The filter is how
+                    a house with fifteen bays gets a sheet that fits. See also <DocLink to={`${S}--zoomed-out`}>9 — Zoomed out</DocLink>,
+                    which fits all fourteen hours and shows what that costs
+                </>,
+            ],
+            [
+                "Do repeats need an end date or a number of occurrences?",
+                "Neither yet. The picker says the cadence and the dialog says the question is open",
+            ],
+            ["One confirmation email per series, or one per occurrence?", "Not modelled"],
+            [
+                "Does the daily limit count reservations or minutes? Across all bays? Who can override?",
+                <>
+                    <b>Reservations</b>, across all bays, anyone can override
+                </>,
+            ],
+            ["What if a punch card only covers part of the fee?", "The shortfall is shown and still charged — never silently absorbed"],
+            [
+                "Paid, unpaid, or open tab while a tab is open?",
+                <>
+                    <b>Its own state.</b> Paid and unpaid are the only two the shipping sheet can say, and the answer is plainly a third
+                </>,
+            ],
+            ["Can staff create a customer, or book a walk-in with no profile?", "Neither door is wired"],
+            ["Is there a cancellation fee? Are payments refunded and punches returned?", "Not modelled"],
+            [
+                "Can a block cover existing reservations? Should it have a label?",
+                <>
+                    <b>No</b> to the first, by running the same overlap check; <b>yes</b> to the second — a block cannot be saved without a
+                    reason
+                </>,
+            ],
+            [
+                "Which parts need backend work?",
+                "Out of scope here, but the four that clearly do: recurrence, overlap checks, the daily limit, and the no-show status",
+            ],
+        ]}
+    />
+</Section>
+
+<Section title="About the data">
+<Prose>
+
+The bays, the fee idea and the party/duration fields come from the reference device. **Everything else is invented** — the fifteen bay names, the customers, the rates, the punch cards, the daily limit of two, and the seeded day.
+
+That day is built to carry every state at once rather than to look plausible: two checked in, one with an open tab, one paid, one with a note long enough to crowd its chip, two weekly series, a cancellation and a no-show that have given their time back, and two blocks.
+
+</Prose>
+</Section>
+
+</DocPage>

@@ -1,0 +1,134 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Banner, Callout, Code, DocButton, DocLink, DocPage, DocTable, Grid, NavCard, P, Pill, ScreenCard, Section, StatusPill, mobilePrototype, screen, tabletPrototype } from "../docs-kit/docs-kit";
+import { PrototypeLaunchpad, SURFACES } from "../SiteLink";
+import { PinNote, routeCount, v2OnlyCount } from "./start-parts";
+
+<Meta title="Start Here/Prototypes" />
+
+<DocPage>
+
+<Banner
+  eyebrow="Start Here · Prototypes"
+  title="Four working apps over one store: V1 and V2, on the tablet and the handheld."
+  pills={<><Pill tone="brand">V1 frozen as it ships</Pill><Pill tone="brand">V2 where new work lands</Pill><Pill>{routeCount} deep links</Pill></>}
+  actions={<><DocButton href={tabletPrototype("#/teesheet")}>Open V1 on the tablet</DocButton><DocButton variant="secondary" href={tabletPrototype("#/baysheet", "v2")}>Open V2 on the tablet</DocButton></>}
+>
+  The prototypes are separate apps built from the same components as these stories. All four share one store, the same reducer, cart and tee sheet, so a sale rung up on any of them is the same object. That is what makes V1 and V2 comparable rather than merely similar.
+</Banner>
+
+<PrototypeLaunchpad />
+
+<Section title="At a glance" intro="One row per app. One dev server, four entry files; the file picks which one you see.">
+<DocTable
+  widths={["16%", "13%", "21%", "28%", "22%"]}
+  columns={["App", "Status", "Device", "What it is", "Entry"]}
+  rows={[
+    [<strong>{SURFACES["v1-tablet"].label}</strong>, <StatusPill tone="done">Frozen</StatusPill>, SURFACES["v1-tablet"].device, "The counter terminal as it ships today, so V2 can be diffed against it.", <><Code>/</Code> on the dev server<br /><Code>/prototype/</Code> on Pages</>],
+    [<strong>{SURFACES["v1-mobile"].label}</strong>, <StatusPill tone="done">Frozen</StatusPill>, SURFACES["v1-mobile"].device, "The same app laid out for one hand. Same PIN, same store, same routes.", <><Code>/mobile.html</Code></>],
+    [<strong>{SURFACES["v2-tablet"].label}</strong>, <StatusPill tone="now">Active</StatusPill>, SURFACES["v2-tablet"].device, "The bay sheet rebuilt (every dialog has an address), plus Clinics, Gift cards, Memberships and Refunds.", <><Code>/v2.html</Code></>],
+    [<strong>{SURFACES["v2-mobile"].label}</strong>, <StatusPill tone="now">Active</StatusPill>, SURFACES["v2-mobile"].device, "The V2 build on the handheld.", <><Code>/v2-mobile.html</Code></>],
+  ]}
+/>
+<Callout title="Opening a link?">
+  <PinNote />
+</Callout>
+</Section>
+
+<Section title="Each app in detail" intro="What it is, what is in it, and when to open it.">
+<Grid cols={2}>
+<ScreenCard
+  src={screen("prototypes-tablet-tee-sheet-sheet-views--grid-view")}
+  badge="V1"
+  eyebrow="Frozen · since Jul 29, 2026"
+  title="V1 on the tablet"
+  links={[
+    { label: "Open the prototype", href: tabletPrototype("#/teesheet") },
+    { label: "Tablet screen index", to: "prototypes-tablet-screen-index--overview" },
+  ]}
+>
+  <P style={{ marginTop: 0 }}><strong>What it is.</strong> The shipping counter app, rebuilt from screenshots as a working POS: flyout drawer, order panel on the left, slate action bar along the bottom.</P>
+  <P><strong>What is in it.</strong> Every destination in the drawer: Pro Shop, Tee Sheet, Court Sheet, Bay Sheet, the Restaurant (Quick Order, Tabs, Tables, Reservations, Orders & Tips, Table Chart), Customer Search, Gift Cards, Events, Inventory, Order Lookup, Time Clock, Shift and Settings.</P>
+  <P><strong>When to open it.</strong> To answer “what does the app do today”. It doesn’t change, so it stays a fair baseline.</P>
+</ScreenCard>
+
+<ScreenCard
+  src={screen("prototypes-mobile-pro-shop-register-order--items-in-order")}
+  frame="handheld"
+  badge="V1"
+  eyebrow="Frozen · since Sep 4, 2026"
+  title="V1 on the handheld"
+  links={[
+    { label: "Open the prototype", href: mobilePrototype("#/proshop") },
+    { label: "Mobile screen index", to: "prototypes-mobile-screen-index--overview" },
+  ]}
+>
+  <P style={{ marginTop: 0 }}><strong>What it is.</strong> The same app at 402×797. A genuine re-layout, not the tablet reflowed: a 390px order panel beside a content pane has no responsive path to a phone.</P>
+  <P><strong>What is in it.</strong> The same folders as the tablet, plus the tipping flow, which only the handheld has.</P>
+  <P><strong>When to open it.</strong> To see what the phone gives up and what it keeps.</P>
+</ScreenCard>
+
+<ScreenCard
+  src={screen("reviews-oct-30-bay-sheet-screens--sheet")}
+  badge="V2"
+  eyebrow="Active · since Oct 31, 2026"
+  title="V2 on the tablet"
+  links={[
+    { label: "Open the bay sheet", href: tabletPrototype("#/baysheet", "v2") },
+    { label: "The Oct 30 review", to: "reviews-oct-30-bay-sheet-summary--overview" },
+  ]}
+>
+  <P style={{ marginTop: 0 }}><strong>What it is.</strong> V1 duplicated on Oct 31 as a foundation, then changed. Designs that existed only in Storybook are now reachable from the Pro Shop.</P>
+  <P><strong>What is in it.</strong> The bay sheet rebuilt against Weston’s Oct 30 PRD: eight bays over a full day, bookings that know if they are checked in, paid, on a tab or repeating, overlap and daily-limit guards, and blocks. Plus Clinics (the Oct 22 registration), Gift cards (sell new or reload), Memberships and Refunds (the Oct 8 design).</P>
+  <P><strong>When to open it.</strong> To see a decision from Reviews running for real.</P>
+</ScreenCard>
+
+<ScreenCard
+  src={screen("prototypes-mobile-checkout-payment--credit")}
+  frame="handheld"
+  badge="V2"
+  eyebrow="Active · since Oct 31, 2026"
+  title="V2 on the handheld"
+  links={[{ label: "Open the prototype", href: mobilePrototype("#/proshop", "v2") }]}
+>
+  <P style={{ marginTop: 0 }}><strong>What it is.</strong> The V2 build at the handheld’s size, on the same store.</P>
+  <P><strong>What is different.</strong> The V2 bay sheet dialogs, Clinics, Memberships and Refunds are tablet routes only ({v2OnlyCount} of the {routeCount} deep links). On the handheld, V2 matches V1 so far.</P>
+</ScreenCard>
+</Grid>
+</Section>
+
+<Section title="Memberships: the one fix nobody asked for" intro="From the V2 notes of Oct 31.">
+<P>
+  The shipping memberships screen shows a price of $1.00 on the tile, $0.32 on the form and $0.36 on the ticket, with only a read-only “First month type: Prorated” connecting them. V2 shows the arithmetic instead. Nothing else about that screen moved.
+</P>
+</Section>
+
+<Section title="How the sidebar maps to the apps" intro="Prototypes in the sidebar is the same app, one story per screen and state, so the states that take a dozen taps to reach are one click away.">
+<Grid cols={3}>
+  <NavCard eyebrow="Prototypes › Tablet" title="The V1 tablet, screen by screen" to="prototypes-tablet-screen-index--overview" cta="Tablet screen index">
+    One folder per destination, in the drawer’s order. Every story renders on the replica theme at 1280×800.
+  </NavCard>
+  <NavCard eyebrow="Prototypes › Mobile" title="The V1 handheld, screen by screen" to="prototypes-mobile-screen-index--overview" cta="Mobile screen index">
+    The same folders at 402×797, folder for folder, so the two can be read side by side.
+  </NavCard>
+  <NavCard eyebrow="Prototypes › Flows" title="Journeys across screens" to="prototypes-flows-overview--overview" cta="Flows">
+    Rainchecks, refunds, clinics, gift cards and memberships as the shipping app runs them today. The failures between screens live here.
+  </NavCard>
+</Grid>
+<Callout title="Where the redesigns are.">
+  Proposed screens are not in Prototypes. They live in <DocLink to="reviews-nov-12-rainchecks-the-settled-screen-summary--overview">Reviews</DocLink>, one dated folder per round, and once a round is chosen it is built into the V2 prototype.
+</Callout>
+</Section>
+
+<Section title="Where they run">
+<DocTable
+  widths={["24%", "38%", "38%"]}
+  columns={["", "On this machine", "On GitHub Pages"]}
+  rows={[
+    ["Prototypes", <><Code>npm run dev:app</Code>, then <Code>localhost:5181</Code> (set <Code>VITE_PROTOTYPE_ORIGIN</Code> if yours runs elsewhere)</>, <Code>/tf-birdie-ds-v1/prototype/</Code>],
+    ["This Storybook", <Code>npm run storybook</Code>, <Code>/tf-birdie-ds-v1/storybook/</Code>],
+    ["Both, on one page", "—", <DocLink href="https://jg-tenfore.github.io/tf-birdie-ds-v1/">The landing page</DocLink>],
+  ]}
+/>
+</Section>
+
+</DocPage>

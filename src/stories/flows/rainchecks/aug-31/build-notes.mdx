@@ -1,13 +1,34 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 
-<Meta title="Flows/Rainchecks/Aug 31/Build notes" />
+import { Banner, DocButton, DocLink, DocPage, Pill, Prose } from "../../../docs-kit/docs-kit";
 
-# Build notes — the RAIN tender, Option B
+<Meta title="Reviews/Aug 31 – Rainchecks, the chosen solution/Build notes" />
 
-Everything a front-end developer needs that the screens do not say for
-themselves. Read `Overview` first for *why*; this page is *what*.
+<DocPage>
 
----
+<Banner
+    eyebrow="Review · Aug 31, 2026 · Build notes"
+    title="Build notes — the RAIN tender, Option B"
+    pills={
+        <>
+            <Pill>For front-end developers</Pill>
+            <Pill tone="amber">1 blocker still open</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to="reviews-aug-31-rainchecks-the-chosen-solution-summary--overview">Read the Summary first</DocButton>
+            <DocLink to="reviews-aug-31-rainchecks-the-chosen-solution-1-the-rain-tender--available-empty">1 — The RAIN tender</DocLink>
+            <DocLink to="reviews-aug-31-rainchecks-the-chosen-solution-5-issue-the-group--the-whole-trip">5 — Issue the group</DocLink>
+        </>
+    }
+>
+    Everything a front-end developer needs that the screens do not say for themselves. Read the <b>Summary</b> first for <i>why</i>; this
+    page is <i>what</i>.
+</Banner>
+
+<Prose>
+
 
 ## 1. Where the source is
 
@@ -208,19 +229,19 @@ Each links the story that specifies it.
 
 **Available**
 
-- [Two credits, the ordinary day](?path=/story/flows-rainchecks-aug-31-1-the-rain-tender--available-common) — the path a course runs all day
-- [Empty — the incident](?path=/story/flows-rainchecks-aug-31-1-the-rain-tender--available-empty) — **the branch that decides whether this worked**
-- [A search that finds nothing](?path=/story/flows-rainchecks-aug-31-1-the-rain-tender--available-search-empty) — hands off, carrying the query
-- One credit that does not cover the ticket — see [Credit row → Covers it, and doesn't](?path=/story/flows-rainchecks-aug-31-components-credit-row--coverage)
+- <DocLink to="reviews-aug-31-rainchecks-the-chosen-solution-1-the-rain-tender--available-common">Two credits, the ordinary day</DocLink> — the path a course runs all day
+- <DocLink to="reviews-aug-31-rainchecks-the-chosen-solution-1-the-rain-tender--available-empty">Empty — the incident</DocLink> — **the branch that decides whether this worked**
+- <DocLink to="reviews-aug-31-rainchecks-the-chosen-solution-1-the-rain-tender--available-search-empty">A search that finds nothing</DocLink> — hands off, carrying the query
+- One credit that does not cover the ticket — see <DocLink to="reviews-aug-31-rainchecks-the-chosen-solution-components-credit-row--coverage">Credit row → Covers it, and doesn't</DocLink>
 
 **History**
 
-- [Used, expired, cancelled](?path=/story/flows-rainchecks-aug-31-1-the-rain-tender--history) — the cart customer's, ranked
-- [Searched across every customer](?path=/story/flows-rainchecks-aug-31-1-the-rain-tender--history-searched) — spendable rows selectable
+- <DocLink to="reviews-aug-31-rainchecks-the-chosen-solution-1-the-rain-tender--history">Used, expired, cancelled</DocLink> — the cart customer's, ranked
+- <DocLink to="reviews-aug-31-rainchecks-the-chosen-solution-1-the-rain-tender--history-searched">Searched across every customer</DocLink> — spendable rows selectable
 - Nothing has ever been issued to this customer — the only true "nothing"
 
 **Empty-state sentences** — every variant `noCreditsSummary()` has to produce is
-in [Empty state & hand-off](?path=/story/flows-rainchecks-aug-31-components-empty-state-hand-off--summary-variants).
+in <DocLink to="reviews-aug-31-rainchecks-the-chosen-solution-components-empty-state-hand-off--summary-variants">Empty state & hand-off</DocLink>.
 
 ---
 
@@ -258,7 +279,7 @@ in [Empty state & hand-off](?path=/story/flows-rainchecks-aug-31-components-empt
 ## 8b. The issue screen (Option B — chosen)
 
 Where credits come from. Step 2 of the journey; screen **5** in this folder
-because it arrived last. See [5 — Issue the group](<?path=/story/flows-rainchecks-aug-31-5-issue-the-group--the-whole-trip>).
+because it arrived last. See <DocLink to="reviews-aug-31-rainchecks-the-chosen-solution-5-issue-the-group--the-whole-trip">5 — Issue the group</DocLink>.
 
 ### The batch model
 
@@ -345,7 +366,7 @@ to a single-issue screen — a build question, on WJ-71.
 - **A second credit row for History.** Use `CreditRow` with `showActivity`.
 - **A raincheck detail screen reached from the tender.** History rows expand in
   place. Leaving the sale to read a credit is the behaviour this work removes.
-- **Auto-switching to History.** See `Overview → Still open`. It is a question,
+- **Auto-switching to History.** See the Summary’s Still open. It is a question,
   not an omission.
 - **A new colour, token, or button style.** The tab bar is the only new control,
   and it is the shipping tender strip's pattern one level down.
@@ -365,8 +386,12 @@ to a single-issue screen — a build question, on WJ-71.
    *unspent* credit from another course is also invisible, that is a worse bug
    than the used one — a live credit failing at the wrong terminal — and it should
    lead this work rather than follow it. **Nobody has checked the device.** See
-   [4 → The near miss](?path=/story/flows-rainchecks-aug-31-4-start-to-finish--found-elsewhere).
+   <DocLink to="reviews-aug-31-rainchecks-the-chosen-solution-4-start-to-finish--found-elsewhere">4 → The near miss</DocLink>.
 2. **Should Available auto-switch to History when empty?** One tap versus zero,
    against losing the fact that Available *was* empty.
 3. **Can an expired credit be honoured with an override?** Decides whether
    `expired` means *dead* or *ask someone*.
+
+</Prose>
+
+</DocPage>

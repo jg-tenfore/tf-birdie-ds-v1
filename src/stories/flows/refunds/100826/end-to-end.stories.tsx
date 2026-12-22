@@ -34,7 +34,7 @@ import { RefundModalScreen } from "@/components/concepts/refunds/100826/refund-m
  * rather than reading.
  */
 const meta = {
-    title: "Flows/Refunds/100826/End to end",
+    title: "Reviews/Oct 8 – The chosen refund/End to end",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

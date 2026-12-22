@@ -18,7 +18,7 @@ import {
  * three-pair run becomes name + counted quantity over SKU and expected.
  */
 const meta = {
-    title: "Mobile Screens/16-inventory",
+    title: "Prototypes/Mobile/Inventory/Stock counts",
     parameters: { layout: "fullscreen", replica: true },
     globals: { viewport: { value: "mobile", isRotated: false } },
 } satisfies Meta;

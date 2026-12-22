@@ -19,7 +19,7 @@ import { TransactionDetails } from "@/components/concepts/refunds/transaction-de
  * *refund's* details — the same red REFUND button sits on that one too.
  */
 const meta = {
-    title: "Flows/Refunds/2 — The transaction",
+    title: "Prototypes/Flows/Refunds/2 — The transaction",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

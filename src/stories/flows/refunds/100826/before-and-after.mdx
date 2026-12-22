@@ -1,0 +1,36 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { Banner, DocButton, DocLink, DocPage, Pill, Section } from "../../../docs-kit/docs-kit";
+import { ChangeCards } from "../../../reviews/change-cards";
+import { AREAS, CHANGES } from "./changes";
+
+<Meta title="Reviews/Oct 8 – The chosen refund/Before and after" />
+
+<DocPage>
+
+<Banner
+    eyebrow="Review · Oct 8, 2026"
+    title="Before and after"
+    pills={
+        <>
+            <Pill tone="brand">{CHANGES.length} changes</Pill>
+            <Pill>Weston, Oct 7 walkthrough</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to="reviews-oct-8-the-chosen-refund-end-to-end--refund-an-order">Refund an order, end to end</DocButton>
+            <DocLink to="reviews-oct-8-the-chosen-refund-summary--overview">Summary</DocLink>
+            <DocLink to="reviews-oct-6-create-a-refund-as-a-modal-summary--overview">Oct 6, the two options</DocLink>
+        </>
+    }
+>
+    Weston’s notes on the chosen option, side by side. <b>Before</b> is Option A as it was put in front of him on Oct 6, or the shipping
+    transaction screen where Oct 6 did not touch it; <b>After</b> is the modal as it stands on Oct 8. Click a picture to open the story.
+</Banner>
+
+<Section title="Change by change">
+    <ChangeCards changes={CHANGES} areas={AREAS} />
+</Section>
+
+</DocPage>

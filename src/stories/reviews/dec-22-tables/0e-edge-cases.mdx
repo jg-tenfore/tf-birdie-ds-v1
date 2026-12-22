@@ -1,0 +1,68 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { Banner, Callout, DocButton, DocLink, DocPage, Pill, Section } from "../../docs-kit/docs-kit";
+import { ALL_CASES, CASE_GROUPS, CaseTable, countNeed } from "./cases";
+import { NeedPill } from "./proposals";
+
+<Meta title="Reviews/Dec 22 – Tables for Birdie V1/Host and server edge cases" />
+
+export const G = "reviews-dec-22-tables-for-birdie-v1";
+
+<DocPage>
+
+<Banner
+    eyebrow="Review · Dec 22, 2026"
+    title="Host and server edge cases"
+    pills={
+        <>
+            <Pill tone="brand">{ALL_CASES.length} cases</Pill>
+            <Pill>{countNeed("have")} covered by today’s data</Pill>
+            <Pill tone="amber">{countNeed("confirm")} for Matt to confirm</Pill>
+            <Pill>{countNeed("new")} need new data</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to={`${G}-5-host-cases--party-of-five`}>5. Host cases</DocButton>
+            <DocLink to={`${G}-6-server-cases--my-tables`}>6. Server cases</DocLink>
+            <DocLink to={`${G}-7-phone-list-view--my-tables`}>7. Phone list view</DocLink>
+            <DocLink to={`${G}-checklist-for-matt--overview`}>Checklist for Matt</DocLink>
+        </>
+    }
+>
+    Justin’s ask on the call: write down every edge case, pair each with a component, and let Matt say yes or no. This is that list. One row per case, by the person who meets it: what happens today, what the proposal does, the mockup that draws it, and whether the data V1 holds today covers it.
+</Banner>
+
+<Section title="The last column">
+    <div style={{ display: "grid", gap: 10 }}>
+        <div>
+            <NeedPill need="have" /> On an open order or a saved room today. Matt said seats and some order information can go on the floor with
+            what exists.
+        </div>
+        <div>
+            <NeedPill need="confirm" /> One flag, or one field nobody discussed. It did not come up on the call, so it is a question, not a plan.
+        </div>
+        <div>
+            <NeedPill need="new" /> Leans on reservation or seating data. Matt said V1 has neither, so these are parked and not in the Jan 22 set.
+        </div>
+    </div>
+</Section>
+
+{CASE_GROUPS.map((g) => (
+    <Section key={g.id} id={g.id} title={g.title} intro={g.intro}>
+        <CaseTable group={g} />
+    </Section>
+))}
+
+<Callout title="The phone is one row, and a set of its own.">
+    A server on the handheld does not get a floor plan. They get a list, then a sheet, then the order:{" "}
+    <DocLink to={`${G}-7-phone-list-view--my-tables`}>7. Phone list view</DocLink>, written up on{" "}
+    <DocLink to={`${G}-on-the-phone--overview`}>On the phone</DocLink>.
+</Callout>
+
+<Callout tone="amber" title="Today is read from the prototype.">
+    The Today column describes Birdie V1 as its prototype stories show it. Where the shipped app does more, the row is wrong and should be
+    corrected. The names, parties, totals and bookings in every mockup are invented.
+</Callout>
+
+</DocPage>

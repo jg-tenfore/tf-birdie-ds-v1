@@ -18,7 +18,7 @@ import { OrderLookupForm } from "@/components/screens/operations/order-lookup-fo
  * white canvas rather than the grey one every other screen sits on.
  */
 const meta = {
-    title: "App Screens/12-orderlookup",
+    title: "Prototypes/Tablet/Order Lookup/Order search",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

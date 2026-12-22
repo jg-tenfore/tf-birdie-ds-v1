@@ -1,73 +1,206 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 
-<Meta title="Flows/Clinics/102026/Overview" />
+import { Banner, DocButton, DocLink, DocPage, DocTable, Pill, Prose, Quote, Section, StatusPill } from "../../docs-kit/docs-kit";
+import { ShotGrid } from "../../reviews/review-parts";
 
-# Oct 20 — fixing the clinic screens
+<Meta title="Reviews/Oct 20 – Fixing the clinic screens/Summary" />
 
-Three versions of the two screens Weston named, from his walkthrough of the
-shipping flow. **Current state** sits beside this folder as the record of what
-ships today.
+export const A = "reviews-oct-20-fixing-the-clinic-screens-option-a-counts-in-place";
+export const B = "reviews-oct-20-fixing-the-clinic-screens-option-b-roster-first";
+export const C = "reviews-oct-20-fixing-the-clinic-screens-option-c-guest-first";
 
-He reviewed these on Oct 21 and took **B's rows and the stepper**; what he asked
-for next is in
-[102126](?path=/docs/flows-clinics-102126-overview--docs).
+<DocPage>
 
-## What he asked for
+<Banner
+    eyebrow="Review · Oct 20, 2026"
+    title="Fixing the clinic screens"
+    pills={
+        <>
+            <Pill tone="brand">3 options</Pill>
+            <Pill>5 notes from Weston</Pill>
+            <Pill tone="mint">B’s rows and stepper taken, Oct 21</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to={`${B}-end-to-end--sell-a-clinic`}>Run B, the one taken</DocButton>
+            <DocLink to={`${A}-end-to-end--sell-a-clinic`}>Run A</DocLink>
+            <DocLink to={`${C}-end-to-end--sell-a-clinic`}>Run C</DocLink>
+            <DocLink to="prototypes-flows-clinics-overview--overview">Current state</DocLink>
+            <DocLink to="reviews-oct-21-clinics-the-party-question-summary--overview">Oct 21, what came next</DocLink>
+        </>
+    }
+>
+    Three versions of the two screens Weston named, from his walkthrough of the shipping flow. <b>Current state</b> sits beside this folder
+    as the record of what ships today. All three versions do all five of his notes; they differ in how far they move. He reviewed them on
+    Oct 21 and took <b>B’s rows and the stepper</b>; what he asked for next is in Oct 21.
+</Banner>
 
-| His note | What it means on screen |
-| :-- | :-- |
-| *"The `10` shown on the clinic tile represents max roster size, not availability"* | The number on the card is unlabelled and answers the wrong question |
-| *"No indication of spots remaining before checkout. Users can fill out full registration and only hit the limit at the very end"* | Availability has to arrive before the work, not after it |
-| *"Show per-instance availability — e.g. 2 spots left per date"* | Every session carries its own count |
-| *"Remove the 'no items in order' shelf, not used"* | The empty order panel goes, on both clinic screens |
-| *"Clean up within the existing design system"* | Same chrome, same controls, no new visual language |
+<Section title="What we heard" intro="Weston’s notes from his walkthrough of the shipping clinic flow.">
+    <DocTable
+        columns={["Theme", "What was said", "What it means on screen"]}
+        widths={["20%", "45%", "35%"]}
+        rows={[
+            [
+                "The number on the tile",
+                <>“The 10 shown on the clinic tile represents max roster size, not availability”</>,
+                "The number on the card is unlabelled and answers the wrong question.",
+            ],
+            [
+                "Limits found too late",
+                <>
+                    “No indication of spots remaining before checkout. Users can fill out full registration and only hit the limit at the very
+                    end”
+                </>,
+                "Availability has to arrive before the work, not after it.",
+            ],
+            ["Per-date counts", <>“Show per-instance availability — e.g. 2 spots left per date”</>, "Every session carries its own count."],
+            ["The empty shelf", <>“Remove the ‘no items in order’ shelf, not used”</>, "The empty order panel goes, on both clinic screens."],
+            ["Same system", <>“Clean up within the existing design system”</>, "Same chrome, same controls, no new visual language."],
+        ]}
+    />
+</Section>
 
-All three versions do all five. They differ in how far they move.
+<Section title="Options and decisions" intro="One question: how far to move. Taken on Oct 21 by Weston.">
+    <DocTable
+        columns={["Option", "The change", "Risk", "Status"]}
+        widths={["20%", "50%", "10%", "20%"]}
+        rows={[
+            [
+                <b>A — Counts in place</b>,
+                <>
+                    Same screens, every number labelled. Nothing moves, and the freed order-panel space pays for a second line on each chip.
+                    Best when the fix should ship this sprint.
+                </>,
+                "Lowest",
+                <>
+                    <StatusPill tone="dropped">Not taken</StatusPill> <DocLink to={`${A}-end-to-end--sell-a-clinic`}>Run it</DocLink>
+                </>,
+            ],
+            [
+                <b>B — Roster first</b>,
+                <>
+                    Chips become rows: a table of date, time, fill meter, count, price. A clinic is a roster with dates attached. Best when a
+                    manager wants to see how the clinic is filling.
+                </>,
+                "Medium",
+                <>
+                    <StatusPill tone="done">Rows and stepper taken</StatusPill>{" "}
+                    <DocLink to={`${B}-end-to-end--sell-a-clinic`}>Run it</DocLink>
+                </>,
+            ],
+            [
+                <b>C — Guest first</b>,
+                <>
+                    The job is reordered: one search field for the guest, asked first, so a date they already hold reads{" "}
+                    <b>Already booked</b>. Best when the roster check at the end is what is hurting.
+                </>,
+                "Highest",
+                <>
+                    <StatusPill tone="dropped">Not taken</StatusPill> <DocLink to={`${C}-end-to-end--sell-a-clinic`}>Run it</DocLink>
+                </>,
+            ],
+        ]}
+    />
+</Section>
 
-## The three
+<Section title="The screens" intro="Click one to open the story.">
+    <ShotGrid
+        shots={[
+            { id: `${A}-screens--a-list`, eyebrow: "Option A", title: "Clinic list", caption: "Every number labelled." },
+            { id: `${A}-screens--a-sessions`, eyebrow: "Option A", title: "Choose dates", caption: "Chips, each with its own count." },
+            { id: `${B}-screens--b-list`, eyebrow: "Option B", title: "Clinic list", badge: "Taken" },
+            {
+                id: `${B}-screens--b-sessions`,
+                eyebrow: "Option B",
+                title: "Choose dates",
+                caption: "A table: date, time, fill meter, count, price.",
+                badge: "Taken",
+            },
+            { id: `${B}-screens--b-guest`, eyebrow: "Option B", title: "Guest details", caption: "The six fields, under the dates." },
+            { id: `${C}-screens--c-guest`, eyebrow: "Option C", title: "Who is it for", caption: "One search field, asked first." },
+            { id: `${C}-screens--c-dates`, eyebrow: "Option C", title: "Which dates", caption: "Cards, checked against the guest." },
+            { id: `${C}-screens--c-empty`, eyebrow: "Option C", title: "Before any date is picked" },
+            { id: `${C}-screens--c-full`, eyebrow: "Option C", title: "Every open date chosen" },
+        ]}
+    />
+</Section>
 
-| | **A — Counts in place** | **B — Roster first** | **C — Guest first** |
-| :-- | :-- | :-- | :-- |
-| The change | Same screens, every number labelled | Chips become rows | The job is reordered |
-| Dates | Chips, each with its own count | A table: date, time, fill meter, count, price | Cards, checked against the guest |
-| The guest | The six fields, kept | The six fields, under the dates | One search field, asked first |
-| Price | A line under the dates | A summary bar above the action bar | A running rail on the right |
-| Best when | The fix should ship this sprint | A manager wants to see how the clinic is filling | The roster check at the end is what is hurting |
-| Risk | Lowest | Medium | Highest |
+<Section title="What happened next">
+    <Prose>
 
-**A** is the small change he described: nothing moves, everything is labelled,
-and the freed order-panel space pays for a second line on each chip.
+Weston reviewed the three on **Oct 21** and took **B’s rows and the stepper**. He then changed the question to how more than one person gets registered: see <DocLink to="reviews-oct-21-clinics-the-party-question-summary--overview">Oct 21 – Clinics, the party question</DocLink>.
 
-**B** treats a clinic as a roster with dates attached. Ten rows in columns are
-read down; ten chips of text are read one at a time, and the nearly-full dates
-are the ones that matter.
+Still open from this round: what the order line should say once a booking lands in the cart. Today it prints the clinic’s blurb, _Come learn the game!_, with no dates and no guest — recorded under <DocLink to="prototypes-flows-clinics-screens--in-the-order">Current state, step 5</DocLink>, and untouched here.
 
-**C** asks *who* before *when*. Because the guest is known first, a date they
-already hold reads **Already booked** and cannot be chosen twice — a check the
-current design cannot make, since it never learns the guest until after the
-dates are picked.
+</Prose>
+</Section>
 
-## Running them
+<Section title="In their words">
+    <Quote cite="Weston’s note">The 10 shown on the clinic tile represents max roster size, not availability</Quote>
+    <Quote cite="Weston’s note">
+        No indication of spots remaining before checkout. Users can fill out full registration and only hit the limit at the very end
+    </Quote>
+</Section>
 
-Every customer field in these flows **fills on tap**: the forms are not typable,
-so tapping one stands in for the lookup and fills the whole record. Option C
-starts its guest step empty, so the run shows the lookup happening rather than a
-guest who was always there.
+<Section title="The three, side by side">
+    <DocTable
+        columns={["", "A — Counts in place", "B — Roster first", "C — Guest first"]}
+        widths={["16%", "28%", "28%", "28%"]}
+        rows={[
+            [<b>The change</b>, "Same screens, every number labelled", "Chips become rows", "The job is reordered"],
+            [
+                <b>Dates</b>,
+                "Chips, each with its own count",
+                "A table: date, time, fill meter, count, price",
+                "Cards, checked against the guest",
+            ],
+            [<b>The guest</b>, "The six fields, kept", "The six fields, under the dates", "One search field, asked first"],
+            [<b>Price</b>, "A line under the dates", "A summary bar above the action bar", "A running rail on the right"],
+            [
+                <b>Best when</b>,
+                "The fix should ship this sprint",
+                "A manager wants to see how the clinic is filling",
+                "The roster check at the end is what is hurting",
+            ],
+            [<b>Risk</b>, "Lowest", "Medium", "Highest"],
+        ]}
+    />
+    <div style={{ height: 14 }} />
+    <Prose>
 
-## Two things all three fix that were not on the list
+**A** is the small change he described: nothing moves, everything is labelled, and the freed order-panel space pays for a second line on each chip.
 
-- **Price appears before SAVE.** The shipping screens show no figure anywhere;
-  the first number anyone sees is in the order panel on the next screen.
-- **A full session loses its radio.** Today it keeps one, which invites a tap
-  that does nothing.
+**B** treats a clinic as a roster with dates attached. Ten rows in columns are read down; ten chips of text are read one at a time, and the nearly-full dates are the ones that matter.
 
-## About the numbers
+**C** asks _who_ before _when_. Because the guest is known first, a date they already hold reads **Already booked** and cannot be chosen twice — a check the current design cannot make, since it never learns the guest until after the dates are picked.
 
-The availability counts are **invented**. The device never exposes a remaining
-figure — that is the complaint — so the two sessions it marks `(FULL)` are the
-only real ones. The spread (one date with a single place left, two nearly full,
-the rest open) is there to show the states, not to describe this clinic.
+</Prose>
+</Section>
 
-Still open: what the order line should say once a booking lands in the cart.
-Today it prints the clinic's blurb, *"Come learn the game!"*, with no dates and
-no guest — recorded under **Current state**, step 5, and untouched here.
+<Section title="Running them">
+    <Prose>
+
+Every customer field in these flows **fills on tap**: the forms are not typable, so tapping one stands in for the lookup and fills the whole record. Option C starts its guest step empty, so the run shows the lookup happening rather than a guest who was always there.
+
+</Prose>
+</Section>
+
+<Section title="Two things all three fix that were not on the list">
+    <Prose>
+
+- **Price appears before SAVE.** The shipping screens show no figure anywhere; the first number anyone sees is in the order panel on the next screen.
+- **A full session loses its radio.** Today it keeps one, which invites a tap that does nothing.
+
+</Prose>
+</Section>
+
+<Section title="About the numbers">
+    <Prose>
+
+The availability counts are **invented**. The device never exposes a remaining figure — that is the complaint — so the two sessions it marks `(FULL)` are the only real ones. The spread (one date with a single place left, two nearly full, the rest open) is there to show the states, not to describe this clinic.
+
+</Prose>
+</Section>
+
+</DocPage>

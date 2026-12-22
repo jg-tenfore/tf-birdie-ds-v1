@@ -23,7 +23,7 @@ import { TransactionDetails } from "@/components/concepts/refunds/transaction-de
  * payments. The order it reverses is not named anywhere on it.
  */
 const meta = {
-    title: "Flows/Refunds/5 — The result",
+    title: "Prototypes/Flows/Refunds/5 — The result",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

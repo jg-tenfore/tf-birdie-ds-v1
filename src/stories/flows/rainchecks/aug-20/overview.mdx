@@ -1,154 +1,263 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 
-<Meta title="Flows/Rainchecks/Aug 20/Overview" />
+import { Banner, Callout, Code, DocButton, DocLink, DocPage, DocTable, Pill, Prose, Quote, Section, StatusPill } from "../../../docs-kit/docs-kit";
+import { ShotGrid } from "../../../reviews/review-parts";
 
-# Aug 20 — issuing the whole group at once
+<Meta title="Reviews/Aug 20 – Rainchecks for the whole group/Summary" />
 
-Two options, from one note. Concepts, not decisions, and nothing here is wired
-into the prototype.
+export const A = "reviews-aug-20-rainchecks-for-the-whole-group-option-a-row-per-player";
+export const B = "reviews-aug-20-rainchecks-for-the-whole-group-option-b-one-stop-for-the-group";
+export const E2E = "reviews-aug-20-rainchecks-for-the-whole-group-end-to-end";
+export const AUG31 = "reviews-aug-31-rainchecks-the-chosen-solution-summary--overview";
 
-## The note
+<DocPage>
 
-> *"It would be nice to set up all the rainchecks on one screen. So you would not
-> need to click through that flow four separate times for a foursome.*
+<Banner
+    eyebrow="Review · Aug 20, 2026"
+    title="Rainchecks for the whole group"
+    pills={
+        <>
+            <Pill tone="brand">2 options</Pill>
+            <Pill>3 requirements, both meet them</Pill>
+            <Pill tone="mint">Option B chosen, WJ-84, Sept 3</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to={`${E2E}--option-b`}>End to end, Option B</DocButton>
+            <DocLink to={`${E2E}--option-a`}>End to end, Option A</DocLink>
+            <DocLink to={AUG31}>Aug 31, the chosen solution</DocLink>
+        </>
+    }
 >
-> *You would need to be able to deselect the ones you do not want to issue a
-> raincheck for.*
->
-> *I wonder if something like name of the player you are issuing a raincheck to
-> on the left and on the right of each player there is a drop down to assign it
-> to someone else for each player.*
->
-> *Could you maybe come up with one or two options we could explore? The thought
-> is just making it easy to issue the raincheck for the whole group at once."*
+    Two options, from one note: issue the rainchecks for a whole group on one screen instead of four trips through the flow. Concepts, not
+    decisions, and nothing here is wired into the prototype. Both keep the record <b>per round</b> and make the task <b>per group</b>; they
+    differ in one thing only, <b>the hole count</b>.
+</Banner>
 
-## What it lands on
+<Callout title="Outcome:">
+    <b>Option B — one stop for the group</b> was chosen (WJ-84, Sept 3), and Option A is retired. The cap rule for a short booking in a longer
+    group was settled the same day. What gets built is in <DocLink to={AUG31}>Aug 31 – Rainchecks, the chosen solution</DocLink>, screen 5.
+</Callout>
 
-The **Aug 12–13 concept** made a single issuance clear — which round, how much,
-whose account, what has already happened — and then made you do it four times. It
-even advertised the repetition: after each credit, selection hopped to the next
-player still owed one. That loop was drawn as a feature, and it is the thing
-being complained about.
+<Section title="What we heard" intro="The Aug 20 note, and the three requirements that came with it.">
+    <DocTable
+        columns={["Theme", "What was said", "Signal"]}
+        widths={["22%", "58%", "20%"]}
+        rows={[
+            [
+                "Everyone on one screen",
+                <>“It would be nice to set up all the rainchecks on one screen. So you would not need to click through that flow four separate times for a foursome.”</>,
+                <StatusPill tone="now">Ask</StatusPill>,
+            ],
+            [
+                "Deselect",
+                <>“You would need to be able to deselect the ones you do not want to issue a raincheck for.”</>,
+                <StatusPill tone="now">Ask</StatusPill>,
+            ],
+            [
+                "Reassign per player",
+                <>A dropdown on the right of each player, to assign that player’s raincheck to someone else.</>,
+                <StatusPill tone="now">Ask</StatusPill>,
+            ],
+            [
+                "Keep the RAINCHECK button where it is",
+                <>Weston asked for the red RAINCHECK button to stay exactly where it is. What changes is where it goes.</>,
+                <StatusPill tone="done">Kept</StatusPill>,
+            ],
+            [
+                "Same design system",
+                <>A new flow tried in the old design system: no new tokens, colours or button styles.</>,
+                <StatusPill tone="done">Kept</StatusPill>,
+            ],
+        ]}
+    />
+</Section>
 
-That screen has been **retired**. It is no longer in the sidebar; the source
-survives at `concepts/rainchecks/reservation-raincheck.tsx` as the readable
-record of what it was.
+<Section title="Options and decisions" intro="One question separates them: the hole count. Everything else is identical on purpose.">
+    <DocTable
+        columns={["", "Option A — Row per player", "Option B — One stop for the group"]}
+        widths={["22%", "39%", "39%"]}
+        rows={[
+            [<b>Hole count</b>, "On every row", "Once, at the top"],
+            [<b>Group walks off together</b>, "Four identical adjustments", "One"],
+            [
+                <b>Group splits up</b>,
+                "Nothing special — it is already per row",
+                <>
+                    Tap that row’s hole count to turn it into a stepper; the row marks itself <Code>SET BY HAND</Code>
+                </>,
+            ],
+            [<b>Nine-hole booking in an eighteen-hole group</b>, "Needs no explanation", "Needs a banner and a per-row sentence"],
+            [<b>Row height</b>, "Taller — stepper on every row", "Shorter — rows carry only what differs"],
+            [<b>Bets that</b>, <>Groups stop at <b>different</b> holes</>, <>Groups stop at the <b>same</b> hole</>],
+            [
+                <b>Outcome</b>,
+                <>
+                    <StatusPill tone="dropped">Retired</StatusPill> <DocLink to={`${A}--default`}>Option A</DocLink>
+                </>,
+                <>
+                    <StatusPill tone="done">Chosen, WJ-84, Sept 3</StatusPill> <DocLink to={`${B}--default`}>Option B</DocLink>
+                </>,
+            ],
+        ]}
+    />
+</Section>
 
-The event these screens exist for is one event. It rains, the horn goes, a
-foursome walks off the ninth together and arrives at the counter as a group. The
-flow treats that as four transactions because a raincheck is cut **per round** —
-true of the record, untrue of the task. Both options keep the record per round
-and make the task per group.
+<Section title="The screens" intro="The same fixtures in both options. Click one to open the story.">
+    <ShotGrid
+        shots={[
+            { id: `${A}--default`, eyebrow: "Option A", title: "Rained-out foursome", caption: "Untick a row, reassign one, issue all in one press." },
+            { id: `${B}--default`, eyebrow: "Option B", title: "Rained-out foursome", caption: "Four prices move together off one number.", badge: "Chosen" },
+            { id: `${B}--one-exception`, eyebrow: "Option B", title: "One of them played on", caption: "The exception path, and SET BY HAND." },
+            { id: `${A}--mixed-holes`, eyebrow: "Option A", title: "A nine among the eighteens", caption: "Needs no explanation." },
+            { id: `${B}--mixed-holes`, eyebrow: "Option B", title: "A nine among the eighteens", caption: "Needs a banner." },
+            { id: `${A}--reassigned`, eyebrow: "Option A", title: "One credit to somebody else", caption: "Requirement 3 on its own." },
+            { id: `${E2E}--option-a`, eyebrow: "End to end", title: "Option A — row per player", caption: "Tee sheet → group screen → credits." },
+            { id: `${E2E}--option-b`, eyebrow: "End to end", title: "Option B — one stop for the group", caption: "The same trip through B." },
+        ]}
+    />
+</Section>
 
-Three requirements came with the note, and both options meet all three:
+<Section title="What to do next">
+<Prose>
 
-| # | Requirement | How both options answer it |
-| :-- | :-- | :-- |
-| 1 | Everyone on one screen | One list, one press, one commit |
-| 2 | Deselect | A tick per row. Unticked rows grey but stay legible — you have to be able to see what you turned off |
-| 3 | Reassign per player | The dropdown on the right, exactly as described |
+1. **Answer the question underneath: how often does a group stop at different holes?** Nobody in either transcript has said, and it decides this. One call to a pro shop settles it. _Settled: Option B, WJ-84, Sept 3._
+2. **Run both end to end**, not just the stills: the only place the batch’s claim — one visit, not four — can actually be checked.
+3. **Settle the open questions below** before either option is built.
 
-## Where the options differ
+</Prose>
+</Section>
 
-One question, and only one: **the hole count**.
+<Section title="Still open">
+    <Callout tone="amber" title="Questions this page left open">
+<Prose>
 
-| | **Option A — Row per player** | **Option B — One stop for the group** |
-| :-- | :-- | :-- |
-| Hole count | On every row | Once, at the top |
-| Group walks off together | Four identical adjustments | One |
-| Group splits up | Nothing special — it is already per row | Tap that row's hole count to turn it into a stepper; the row marks itself `SET BY HAND` |
-| Nine-hole booking in an eighteen-hole group | Needs no explanation | Needs a banner and a per-row sentence |
-| Row height | Taller — stepper on every row | Shorter — rows carry only what differs |
-| Bets that | Groups stop at **different** holes | Groups stop at the **same** hole |
+- **How often groups split.** The question above. Everything else follows from it. _Answered: Option B, WJ-84, Sept 3._
+- **Should the dropdown reach outside the group?** Both options list only the people on the reservation. Weston’s guest case is always inside the group; a league organiser collecting four credits under one account may not be. There is no _search for another customer_ entry on purpose, so the omission gets noticed rather than assumed.
+- **Does a batch need a confirmation step?** Four credits in one press is a bigger money action than one, and neither option has a dialog. The band and the labelled button are the review. That may not be enough.
+- **What the nine-hole clamp should do.** Crediting Tom Watson from the last hole of his own round leaves him $3.38 against the others’ $33.33. That may be right — he finished his nine — or it may be a case for dropping him off the group number rather than clamping him to it. _Settled Sept 3: cap at its own round; $3.38 stands._
+- **Does a twosome get this screen at all,** or fall back to the single-issue one?
+- **Undo.** Voiding exists per credit — see Voiding a credit in <DocLink to={`${A}--voidable`}>Option A</DocLink> or <DocLink to={`${B}--voidable`}>Option B</DocLink> — but there is no _undo that batch_, and a batch is where a wrong hole count does four times the damage.
 
-Everything else is identical on purpose. Same ticks, same dropdown, same amber
-tint on a reassigned row, same band across the bottom, same action bar. The
-comparison is only worth running if one variable moves.
+</Prose>
+    </Callout>
+</Section>
 
-**There is a third design neither file draws:** A, with B's group control at the
-top as a bulk-set. It would probably win. It is left out so the two bets stay
-legible against each other — and so the question underneath gets answered rather
-than designed around.
+<Section title="In their words">
+    <Quote cite="The Aug 20 note">
+        It would be nice to set up all the rainchecks on one screen. So you would not need to click through that flow four separate times
+        for a foursome. You would need to be able to deselect the ones you do not want to issue a raincheck for. I wonder if something like
+        name of the player you are issuing a raincheck to on the left and on the right of each player there is a drop down to assign it to
+        someone else for each player. Could you maybe come up with one or two options we could explore? The thought is just making it easy
+        to issue the raincheck for the whole group at once.
+    </Quote>
+    <Quote cite="The ground rule">
+        we can just change that in the existing system and use this as a good breeding ground — this is a new flow that we’re trying with the
+        old design system, but a new flow.
+    </Quote>
+</Section>
+
+<Section title="What it lands on" intro="The reasoning from the Aug 20 write-up, kept in full.">
+<Prose>
+
+The **Aug 12–13 concept** made a single issuance clear — which round, how much, whose account, what has already happened — and then made you do it four times. It even advertised the repetition: after each credit, selection hopped to the next player still owed one. That loop was drawn as a feature, and it is the thing being complained about.
+
+That screen has been **retired**. It is no longer in the sidebar; the source survives at <Code>concepts/rainchecks/reservation-raincheck.tsx</Code> as the readable record of what it was.
+
+The event these screens exist for is one event. It rains, the horn goes, a foursome walks off the ninth together and arrives at the counter as a group. The flow treats that as four transactions because a raincheck is cut **per round** — true of the record, untrue of the task. Both options keep the record per round and make the task per group.
+
+</Prose>
+    <DocTable
+        columns={["#", "Requirement", "How both options answer it"]}
+        widths={["6%", "30%", "64%"]}
+        rows={[
+            ["1", "Everyone on one screen", "One list, one press, one commit"],
+            ["2", "Deselect", "A tick per row. Unticked rows grey but stay legible — you have to be able to see what you turned off"],
+            ["3", "Reassign per player", "The dropdown on the right, exactly as described"],
+        ]}
+    />
+<Prose>
+
+Everything else is identical on purpose. Same ticks, same dropdown, same amber tint on a reassigned row, same band across the bottom, same action bar. The comparison is only worth running if one variable moves.
+
+**There is a third design neither file draws:** A, with B’s group control at the top as a bulk-set. It would probably win. It is left out so the two bets stay legible against each other — and so the question underneath gets answered rather than designed around.
 
 ### The question underneath
 
-**How often does a group stop at different holes?** Nobody in either transcript
-has said, and it decides this. One call to a pro shop settles it:
+**How often does a group stop at different holes?** One call to a pro shop settles it:
 
-- *Almost always together* → Option B, and A's per-row steppers are four controls
-  earning their space once a season.
-- *Routinely split* → Option A, and B's group number is a default operators fight.
-- *Both, regularly* → build the hybrid, and the group control is a convenience
-  rather than the model.
+- _Almost always together_ → Option B, and A’s per-row steppers are four controls earning their space once a season.
+- _Routinely split_ → Option A, and B’s group number is a default operators fight.
+- _Both, regularly_ → build the hybrid, and the group control is a convenience rather than the model.
 
-## What to look at
+</Prose>
+</Section>
 
-| Story | Why |
-| :-- | :-- |
-| **A → Rained-out foursome** | The batch working. Untick a row, reassign one, then issue all of them in one press |
-| **B → Rained-out foursome** | Drag the group slider and watch four different prices move together off one number |
-| **A → Two of them finished** | Requirement 2, on its own |
-| **A → One credit to somebody else** | Requirement 3, on its own — Weston's visiting-buddy case as one dropdown instead of a second trip through the flow |
-| **B → One of them played on** | The exception path — tap a row's hole count — and the `SET BY HAND` mark that stops a later group change dragging it back |
-| **A / B → A nine among the eighteens** | The same fixture in both. A needs no explanation; B needs a banner. This is the clearest single argument between them |
-| **A / B → One round already credited** | A round cannot be rainchecked twice, and neither the shipping screen nor the earlier concept can show that state |
-| **End to end → Option A / Option B** | The same trip through each: tee sheet → the group screen → where the credits land. The only place the batch's claim — one visit, not four — can actually be checked |
+<Section title="What to look at">
+    <DocTable
+        columns={["Story", "Why"]}
+        widths={["34%", "66%"]}
+        rows={[
+            [<DocLink to={`${A}--default`}>A → Rained-out foursome</DocLink>, "The batch working. Untick a row, reassign one, then issue all of them in one press"],
+            [<DocLink to={`${B}--default`}>B → Rained-out foursome</DocLink>, "Drag the group slider and watch four different prices move together off one number"],
+            [<DocLink to={`${A}--some-excluded`}>A → Two of them finished</DocLink>, "Requirement 2, on its own"],
+            [
+                <DocLink to={`${A}--reassigned`}>A → One credit to somebody else</DocLink>,
+                "Requirement 3, on its own — Weston’s visiting-buddy case as one dropdown instead of a second trip through the flow",
+            ],
+            [
+                <DocLink to={`${B}--one-exception`}>B → One of them played on</DocLink>,
+                <>
+                    The exception path — tap a row’s hole count — and the <Code>SET BY HAND</Code> mark that stops a later group change dragging
+                    it back
+                </>,
+            ],
+            [
+                <>
+                    <DocLink to={`${A}--mixed-holes`}>A</DocLink> / <DocLink to={`${B}--mixed-holes`}>B</DocLink> → A nine among the eighteens
+                </>,
+                "The same fixture in both. A needs no explanation; B needs a banner. This is the clearest single argument between them",
+            ],
+            [
+                <>
+                    <DocLink to={`${A}--one-already-issued`}>A</DocLink> / <DocLink to={`${B}--one-already-issued`}>B</DocLink> → One round
+                    already credited
+                </>,
+                "A round cannot be rainchecked twice, and neither the shipping screen nor the earlier concept can show that state",
+            ],
+            [
+                <>
+                    End to end → <DocLink to={`${E2E}--option-a`}>Option A</DocLink> / <DocLink to={`${E2E}--option-b`}>Option B</DocLink>
+                </>,
+                "The same trip through each: tee sheet → the group screen → where the credits land. The only place the batch’s claim — one visit, not four — can actually be checked",
+            ],
+        ]}
+    />
+</Section>
 
-## The trip, not just the screen
+<Section title="The trip, not just the screen">
+<Prose>
 
-**End to end** runs each option from the tee sheet. Both use the same harness and
-differ only in the middle step, so anything that feels different between them is
-the hole-count question and nothing else.
+**End to end** runs each option from the tee sheet. Both use the same harness and differ only in the middle step, so anything that feels different between them is the hole-count question and nothing else.
 
 Three things live there that neither option story can show:
 
-- **The entry point has not moved.** Step one is the shipping detail screen
-  itself — the same component **Flows → Rainchecks → 1 — Booking with a
-  raincheck** renders — with its buttons made live. Weston asked for the red
-  RAINCHECK button to stay exactly where it is. What changes is where it *goes*:
-  tapping it on one player now opens the whole group, which is his own *"anytime
-  you hit rain check, it just takes you there"* extended from one round to four.
-- **Coming back.** After the batch, every credited player carries a bolt and no
-  longer offers RAINCHECK. The single-issue flow reaches that state after four
-  round trips.
-- **What the dropdown is actually for.** The landing groups new credits by the
-  **account** holding them rather than by round, so a foursome that put two
-  credits on one name shows up as one account with two. That is the only thing
-  reassignment produces, and it is invisible on the issue screen itself.
+- **The entry point has not moved.** Step one is the shipping detail screen itself — the same component <DocLink to="prototypes-flows-rainchecks-1-booking-with-a-raincheck--default">Flows → Rainchecks → 1 — Booking with a raincheck</DocLink> renders — with its buttons made live. Weston asked for the red RAINCHECK button to stay exactly where it is. What changes is where it _goes_: tapping it on one player now opens the whole group, which is his own _“anytime you hit rain check, it just takes you there”_ extended from one round to four.
+- **Coming back.** After the batch, every credited player carries a bolt and no longer offers RAINCHECK. The single-issue flow reaches that state after four round trips.
+- **What the dropdown is actually for.** The landing groups new credits by the **account** holding them rather than by round, so a foursome that put two credits on one name shows up as one account with two. That is the only thing reassignment produces, and it is invisible on the issue screen itself.
 
-## Same ground rule as before
+</Prose>
+</Section>
 
-> *"we can just change that in the existing system and use this as a good
-> breeding ground — this is a new flow that we're trying with the old design
-> system, but a new flow."*
+<Section title="Same ground rule as before">
+<Prose>
 
-No new tokens, no new colours, no new button styles. Same navy band, same green,
-same MD2 surfaces, 48dp touch floor throughout. What changes is the arrangement
-and what the screen says out loud.
+No new tokens, no new colours, no new button styles. Same navy band, same green, same MD2 surfaces, 48dp touch floor throughout. What changes is the arrangement and what the screen says out loud.
 
-Two things are borrowed from the earlier concept and worth naming as deliberate:
-the **amber tint** on a reassigned row is the only new signal, and it exists
-because scanning four rows for the odd one out should be a colour rather than a
-reading task. And the action bar states the outcome — **Issue 4 rainchecks ·
-$206.18** — because four credits leaving the course is not something to commit
-behind a bare verb.
+Two things are borrowed from the earlier concept and worth naming as deliberate: the **amber tint** on a reassigned row is the only new signal, and it exists because scanning four rows for the odd one out should be a colour rather than a reading task. And the action bar states the outcome — **Issue 4 rainchecks · $206.18** — because four credits leaving the course is not something to commit behind a bare verb.
 
-## Still open
+</Prose>
+</Section>
 
-- **How often groups split.** The question above. Everything else follows from it.
-- **Should the dropdown reach outside the group?** Both options list only the
-  people on the reservation. Weston's guest case is always inside the group; a
-  league organiser collecting four credits under one account may not be. There is
-  no *search for another customer* entry on purpose, so the omission gets noticed
-  rather than assumed.
-- **Does a batch need a confirmation step?** Four credits in one press is a
-  bigger money action than one, and neither option has a dialog. The band and the
-  labelled button are the review. That may not be enough.
-- **What the nine-hole clamp should do.** Crediting Tom Watson from the last hole
-  of his own round leaves him $3.38 against the others' $33.33. That may be right
-  — he finished his nine — or it may be a case for dropping him off the group
-  number rather than clamping him to it.
-- **Does a twosome get this screen at all,** or fall back to the single-issue one?
-- **Undo.** Voiding exists per credit — see **Voiding a credit** in either option
-  — but there is no *undo that batch*, and a batch is where a wrong hole count
-  does four times the damage.
+</DocPage>

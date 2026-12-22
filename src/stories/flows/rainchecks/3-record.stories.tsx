@@ -27,7 +27,7 @@ import { bookingsForCustomer, may12Sheet, todaySheet } from "@/data/tee-sheet";
  * nothing about where it came from or whether it is nearly gone.
  */
 const meta = {
-    title: "Flows/Rainchecks/3 — The credit on the record",
+    title: "Prototypes/Flows/Rainchecks/3 — The credit on the record",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

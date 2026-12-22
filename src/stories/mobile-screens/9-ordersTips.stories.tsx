@@ -11,7 +11,7 @@ import { MobileOrdersTips, tradedDayPayments, tradedDayTotals } from "@/componen
  * once.
  */
 const meta = {
-    title: "Mobile Screens/9-ordersTips",
+    title: "Prototypes/Mobile/Orders & Tips/Tips ledger",
     parameters: { layout: "fullscreen", replica: true },
     globals: { viewport: { value: "mobile", isRotated: false } },
 } satisfies Meta;
@@ -65,5 +65,6 @@ export const TradedDay: Story = {
 };
 
 export const NoTippablePayments: Story = {
+    name: "No tippable payments",
     render: () => <MobileOrdersTips />,
 };

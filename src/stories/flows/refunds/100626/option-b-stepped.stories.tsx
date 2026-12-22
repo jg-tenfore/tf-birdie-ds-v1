@@ -20,7 +20,7 @@ import { RefundBackdrop, RefundResultsScreen } from "./backdrop";
  * Story names match Option A's wherever the situation is the same.
  */
 const meta = {
-    title: "Flows/Refunds/100626/Option B — Stepped",
+    title: "Reviews/Oct 6 – Create a refund as a modal/Option B — Stepped",
     // The replica theme, deliberately: this is a cleanup of a screen inside
     // the shipping app, so it is drawn with the app's own type, chrome and
     // controls rather than the design system's target-state ones.

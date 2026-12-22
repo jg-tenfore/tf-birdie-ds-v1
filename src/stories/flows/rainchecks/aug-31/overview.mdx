@@ -1,176 +1,357 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 
-<Meta title="Flows/Rainchecks/Aug 31/Overview" />
+import { Banner, Callout, Code, DocButton, DocLink, DocPage, DocTable, Pill, Prose, Quote, Section, StatusPill, Timeline } from "../../../docs-kit/docs-kit";
+import { ShotGrid } from "../../../reviews/review-parts";
 
-# Aug 31 — the chosen solution
+<Meta title="Reviews/Aug 31 – Rainchecks, the chosen solution/Summary" />
 
-**Two decisions have been made, and this folder is what gets built.** Both dated
-folders above stay where they are as the record of how each choice was reached.
+export const PRE = "reviews-aug-31-rainchecks-the-chosen-solution";
+export const T = `${PRE}-1-the-rain-tender`;
+export const L = `${PRE}-2-the-searchable-listing`;
+export const R = `${PRE}-3-the-payment-result`;
+export const E2E = `${PRE}-4-start-to-finish`;
+export const G = `${PRE}-5-issue-the-group`;
+export const NOTES = `${PRE}-build-notes--overview`;
+export const AUG20 = "reviews-aug-20-rainchecks-for-the-whole-group-summary--overview";
+export const AUG24 = "reviews-aug-24-the-raincheck-nobody-can-find-summary--overview";
+export const RECORD = "archive-rainchecks-record-and-register-3-the-credit-on-the-record--default";
 
-| Decision | Screen | Chosen | Was open in |
-| :-- | :-- | :-- | :-- |
-| **Redeem** | The RAIN tender | **Option B** — `AVAILABLE` / `HISTORY` as sibling tabs | Aug 24 |
-| **Issue** | The group screen | **Option B** — one stop for the group | Aug 20, WJ-84 |
+<DocPage>
 
-Aug 24's options A and C, and Aug 20's option A, are all retired. They are not
-alternatives any more.
+<Banner
+    eyebrow="Review · Aug 31, 2026"
+    title="Rainchecks, the chosen solution"
+    pills={
+        <>
+            <Pill tone="brand">2 decisions</Pill>
+            <Pill>5 screens + components</Pill>
+            <Pill tone="mint">What gets built</Pill>
+            <Pill tone="amber">4 questions open</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to={`${T}--available-empty`}>Available is empty</DocButton>
+            <DocLink to={`${G}--the-whole-trip`}>Issue the group</DocLink>
+            <DocLink to={NOTES}>Build notes</DocLink>
+            <DocLink to={AUG24}>Aug 24</DocLink>
+            <DocLink to={AUG20}>Aug 20</DocLink>
+        </>
+    }
+>
+    <b>Two decisions have been made, and this folder is what gets built.</b> Redeeming a raincheck at the RAIN tender takes Aug 24’s
+    Option B, <Code>AVAILABLE</Code> / <Code>HISTORY</Code> as sibling tabs; issuing them takes Aug 20’s Option B, one stop for the group.
+    Both dated folders stay where they are as the record of how each choice was reached.
+</Banner>
 
-> **AVAILABLE** — what ships today, and never slower.
-> **HISTORY** — everything else, one tap away, with a count badge.
+<Callout title="The tender in two lines:">
+    <b>AVAILABLE</b> — what ships today, and never slower. <b>HISTORY</b> — everything else, one tap away, with a count badge.
+</Callout>
 
-## What is here
+<Section title="What we heard" intro="The asks this folder answers, from Aug 20 and Aug 24.">
+    <DocTable
+        columns={["Theme", "What was said", "Signal"]}
+        widths={["22%", "58%", "20%"]}
+        rows={[
+            [
+                "The raincheck nobody can find",
+                <>The searched credit had been used at another course; the tender showed nothing, and a manager had to find it in Buck.</>,
+                <StatusPill tone="done">Fixed</StatusPill>,
+            ],
+            [
+                "A searchable listing",
+                <>Filters like expired; issuance date, course and activity; the same on the payment result.</>,
+                <StatusPill tone="done">Carried forward</StatusPill>,
+            ],
+            [
+                "One screen for the whole group",
+                <>“It would be nice to set up all the rainchecks on one screen.” Deselect, and reassign per player.</>,
+                <StatusPill tone="done">Chosen</StatusPill>,
+            ],
+            [
+                "Performance",
+                <>A worry that exhausted rainchecks would slow down the common search.</>,
+                <StatusPill tone="done">Answered</StatusPill>,
+            ],
+            [
+                "Same design system",
+                <>A new flow tried in the old design system: no new tokens, colours or button styles.</>,
+                <StatusPill tone="done">Kept</StatusPill>,
+            ],
+        ]}
+    />
+</Section>
 
-| | Screen | What it is |
-| :-- | :-- | :-- |
-| **1** | The RAIN tender | The chosen redeem design. Start with *Available is empty* |
-| **2** | The searchable listing | The written half of the ask. Carried forward unchanged |
-| **3** | The payment result | Where next month's argument gets settled |
-| **4** | Start to finish | The incident, walked through B |
-| **5** | Issue the group | Where credits come from. Aug 20's Option B, chosen |
-| | **Components** | Every part on its own, with the spec a developer needs |
-| | **Build notes** | Data, states, edge cases, and what is still open |
+<Section title="Options and decisions" intro="Aug 24’s options A and C, and Aug 20’s Option A, are all retired. They are not alternatives any more.">
+    <DocTable
+        columns={["Decision", "Screen", "Chosen", "Was open in", "Status"]}
+        widths={["14%", "18%", "32%", "16%", "20%"]}
+        rows={[
+            [
+                <b>Redeem</b>,
+                "The RAIN tender",
+                <>
+                    <b>Option B</b> — <Code>AVAILABLE</Code> / <Code>HISTORY</Code> as sibling tabs
+                </>,
+                <DocLink to={AUG24}>Aug 24</DocLink>,
+                <>
+                    <StatusPill tone="done">Chosen, Aug 24</StatusPill> <DocLink to={`${T}--available-common`}>Screen 1</DocLink>
+                </>,
+            ],
+            [
+                <b>Issue</b>,
+                "The group screen",
+                <>
+                    <b>Option B</b> — one stop for the group
+                </>,
+                <>
+                    <DocLink to={AUG20}>Aug 20</DocLink>, WJ-84
+                </>,
+                <>
+                    <StatusPill tone="done">Chosen, WJ-84, Sept 3</StatusPill> <DocLink to={`${G}--the-screen`}>Screen 5</DocLink>
+                </>,
+            ],
+            [
+                <b>Cap rule</b>,
+                "The group screen",
+                <>A short booking is capped at its own round. $3.38 stands.</>,
+                <DocLink to={AUG20}>Aug 20</DocLink>,
+                <>
+                    <StatusPill tone="done">Settled Sept 3</StatusPill> <DocLink to={`${G}--mixed-holes`}>The cap rule</DocLink>
+                </>,
+            ],
+            [
+                <b>Empty Available</b>,
+                "The RAIN tender",
+                <>Never an empty pane: the sentence plus a hand-off to History</>,
+                <DocLink to={AUG24}>Aug 24 risk note</DocLink>,
+                <>
+                    <StatusPill tone="done">Fixed</StatusPill> <DocLink to={`${T}--available-empty`}>Available is empty</DocLink>
+                </>,
+            ],
+            [
+                <b>Live credit in History</b>,
+                "The RAIN tender",
+                <>History rows are selectable whenever the credit is spendable</>,
+                "Aug 24",
+                <>
+                    <StatusPill tone="done">Fixed</StatusPill> <DocLink to={`${T}--history-searched`}>History, searched</DocLink>
+                </>,
+            ],
+        ]}
+    />
+</Section>
 
-**The numbering is arrival order, not journey order.** Issuing comes *before*
-redeeming in real life, so screen 5 is really step 2 of the trip. It is numbered
-last because screens 1–4 were already deployed and linked from Linear when it
-arrived, and journey order is not worth breaking those links for.
+<Section title="The screens" intro="Numbered in arrival order, not journey order: issuing comes before redeeming in real life. Click one to open the story.">
+    <ShotGrid
+        shots={[
+            { id: `${T}--available-empty`, eyebrow: "1 — The RAIN tender", title: "Available is empty — the incident, fixed", badge: "Start here" },
+            { id: `${T}--available-common`, eyebrow: "1 — The RAIN tender", title: "Available — the ordinary day" },
+            { id: `${T}--history`, eyebrow: "1 — The RAIN tender", title: "History — used, expired, cancelled" },
+            { id: `${L}--default`, eyebrow: "2 — The searchable listing", title: "Every credit, all courses", caption: "Carried forward unchanged." },
+            { id: `${R}--issued-elsewhere`, eyebrow: "3 — The payment result", title: "Issued at another course" },
+            { id: `${E2E}--used-elsewhere`, eyebrow: "4 — Start to finish", title: "The incident, settled", caption: "Walked through B." },
+            { id: `${G}--the-whole-trip`, eyebrow: "5 — Issue the group", title: "The whole trip", caption: "Tee sheet to the credits." },
+            { id: `${G}--the-screen`, eyebrow: "5 — Issue the group", title: "Rained-out foursome", caption: "Aug 20’s Option B, chosen." },
+            { id: `${G}--mixed-holes`, eyebrow: "5 — Issue the group", title: "A nine among the eighteens", caption: "The cap rule." },
+        ]}
+    />
+</Section>
 
-## The issue screen — Option B, and what it bets
+<Section title="What is here">
+    <DocTable
+        columns={["", "Screen", "What it is"]}
+        widths={["6%", "30%", "64%"]}
+        rows={[
+            ["1", <DocLink to={`${T}--available-empty`}>The RAIN tender</DocLink>, <>The chosen redeem design. Start with <i>Available is empty</i></>],
+            ["2", <DocLink to={`${L}--getting-there`}>The searchable listing</DocLink>, "The written half of the ask. Carried forward unchanged"],
+            ["3", <DocLink to={`${R}--partly-used`}>The payment result</DocLink>, "Where next month’s argument gets settled"],
+            ["4", <DocLink to={`${E2E}--used-elsewhere`}>Start to finish</DocLink>, "The incident, walked through B"],
+            ["5", <DocLink to={`${G}--the-whole-trip`}>Issue the group</DocLink>, "Where credits come from. Aug 20’s Option B, chosen"],
+            [
+                "",
+                <DocLink to={`${PRE}-components-tabs-badge--all-states`}>Components</DocLink>,
+                "Every part on its own, with the spec a developer needs",
+            ],
+            ["", <DocLink to={NOTES}>Build notes</DocLink>, "Data, states, edge cases, and what is still open"],
+        ]}
+    />
+<Prose>
 
-> *"It would be nice to set up all the rainchecks on one screen. So you would not
-> need to click through that flow four separate times for a foursome."*
+**The numbering is arrival order, not journey order.** Issuing comes _before_ redeeming in real life, so screen 5 is really step 2 of the trip. It is numbered last because screens 1–4 were already deployed and linked from Linear when it arrived, and journey order is not worth breaking those links for.
 
-A rained-off foursome is **one event**. The horn goes, they walk off the ninth
-together, they arrive at the counter as a group. The shipping flow treats that as
-four transactions because a raincheck is cut **per round** — true of the *record*,
-untrue of the *task*. The chosen design keeps the record per round and makes the
-task per group.
+</Prose>
+</Section>
 
-Option B goes further and asks the hole count **once**, for everybody, on the bet
-that **the hole count is a fact about the weather rather than about each
-player**. Rows that genuinely differ come off the group number by hand and mark
-themselves `SET BY HAND`.
+<Section title="How it got here">
+    <Timeline
+        items={[
+            {
+                date: "Aug 20",
+                status: "done",
+                title: "Issue the whole group at once: two options",
+                body: "Row per player, or one stop for the group. They differ only in the hole count.",
+                link: { label: "Aug 20 Summary", to: AUG20 },
+            },
+            {
+                date: "Aug 24",
+                status: "done",
+                title: "The raincheck nobody can find: three options, B chosen",
+                body: "Available / History tabs for the RAIN tender.",
+                link: { label: "Aug 24 Summary", to: AUG24 },
+            },
+            {
+                date: "Aug 31",
+                status: "done",
+                title: "The chosen solution",
+                body: "B for redeem, with its two weak spots closed; the issue screen added as screen 5.",
+                link: { label: "Available is empty", to: `${T}--available-empty` },
+            },
+            {
+                date: "Sept 3",
+                status: "done",
+                title: "Issue: B, and the cap rule (WJ-84)",
+                body: "One stop for the group. A short booking is capped at its own round; $3.38 stands.",
+                link: { label: "The cap rule", to: `${G}--mixed-holes` },
+            },
+        ]}
+    />
+</Section>
 
-**The cost, and it is real:** a nine-hole booking inside an eighteen-hole group
-has to be reconciled against a number it cannot follow. See *5 → A nine among the
-eighteens*, which is the strongest single argument against the option that was
-chosen — kept on screen rather than in a footnote.
+<Section title="What to do next">
+<Prose>
 
-**The cap rule, settled Sept 3:** a short booking is capped at its own round. Tom
-Watson booked nine, finished nine, and gets the last hole of it — **$3.38**
-against the others' $33.33. He finished what he paid for, so there is nothing
-more to give back. Unticking him automatically was considered and rejected: it
-would hide a decision the operator should see.
+1. **Check the device**: is the register’s lookup scoped to the current course today? The one genuine blocker (below).
+2. **Build from this folder**, with the <DocLink to={NOTES}>Build notes</DocLink> and the <DocLink to={`${PRE}-components-tabs-badge--all-states`}>Components</DocLink> as the spec.
+3. **Take the remaining questions to the Linear issues**, where they live rather than being settled here.
 
-## Option B did not ship as drawn — two holes had to be closed
+</Prose>
+</Section>
 
-A chosen solution has to have its known weaknesses fixed before anyone builds
-it. B had two, and one of them was written down on the day it was drawn.
+<Section title="Still open" intro="Four questions, and they are on the Linear issues rather than settled here.">
+    <Callout tone="amber" title="To decide">
+<Prose>
+
+- **Is the register’s lookup scoped to the current course today?** If a customer’s _unspent_ credit from another course is also invisible, that is a worse bug than the used one — a live credit failing at the wrong terminal — and it should lead this work rather than follow it. **Nobody has checked the device.** See <DocLink to={`${E2E}--found-elsewhere`}>4 → The near miss</DocLink>. This is the one genuine blocker.
+- **Should Available auto-switch to History when it is empty?** It does not today, deliberately: switching hides the fact that Available _was_ empty, which is half of what the operator has to tell the customer. One labelled tap keeps both facts. Worth putting to a pro shop rather than settling from a desk.
+- **Can an expired credit be honoured with a manager override?** History needs to know whether <Code>expired</Code> means _dead_ or _ask someone_, and it decides whether the listing’s expired filter is a report or a worklist.
+- **Does the group control earn its space below three players?** At a twosome it governs two rows, which is not obviously better than two steppers. Either the header stays regardless, or small bookings fall back to a single-issue screen. A build question rather than a design one — see <DocLink to={`${G}--twosome`}>5 → Two players</DocLink>.
+
+</Prose>
+    </Callout>
+</Section>
+
+<Section title="In their words">
+    <Quote cite="The Aug 20 note">
+        It would be nice to set up all the rainchecks on one screen. So you would not need to click through that flow four separate times
+        for a foursome.
+    </Quote>
+    <Quote cite="Aug 24’s own risk note">
+        The risk is the badge. It is the only thing standing between this and the screen that caused the incident. An operator who does not
+        notice it says ‘I don’t see it here’ exactly as before.
+    </Quote>
+    <Quote cite="The performance worry">
+        My worry is if we include all exhausted rainchecks it will slow down the search for the more common use case of actually using a
+        raincheck when there is one.
+    </Quote>
+    <Quote cite="The rule that governs all of it">
+        We can just change that in the existing system and use this as a good breeding ground — this is a new flow that we’re trying with
+        the old design system, but a new flow.
+    </Quote>
+</Section>
+
+<Section title="The issue screen — Option B, and what it bets" intro="The reasoning from the Aug 31 write-up, kept in full.">
+<Prose>
+
+A rained-off foursome is **one event**. The horn goes, they walk off the ninth together, they arrive at the counter as a group. The shipping flow treats that as four transactions because a raincheck is cut **per round** — true of the _record_, untrue of the _task_. The chosen design keeps the record per round and makes the task per group.
+
+Option B goes further and asks the hole count **once**, for everybody, on the bet that **the hole count is a fact about the weather rather than about each player**. Rows that genuinely differ come off the group number by hand and mark themselves <Code>SET BY HAND</Code>.
+
+**The cost, and it is real:** a nine-hole booking inside an eighteen-hole group has to be reconciled against a number it cannot follow. See <DocLink to={`${G}--mixed-holes`}>5 → A nine among the eighteens</DocLink>, which is the strongest single argument against the option that was chosen — kept on screen rather than in a footnote.
+
+**The cap rule, settled Sept 3:** a short booking is capped at its own round. Tom Watson booked nine, finished nine, and gets the last hole of it — **$3.38** against the others’ $33.33. He finished what he paid for, so there is nothing more to give back. Unticking him automatically was considered and rejected: it would hide a decision the operator should see.
+
+</Prose>
+</Section>
+
+<Section title="Option B did not ship as drawn — two holes had to be closed" intro="A chosen solution has to have its known weaknesses fixed before anyone builds it. B had two, and one of them was written down on the day it was drawn.">
+<Prose>
 
 ### 1. The badge was the only thing preventing a repeat of the incident
 
-Aug 24's own risk note:
+Aug 24’s own risk note is quoted above. A 22px amber pill is not a load-bearing structure. So **the Available tab is not permitted to render as an empty pane.** When nothing is spendable it shows:
 
-> *"The risk is the badge. It is the only thing standing between this and the
-> screen that caused the incident. An operator who does not notice it says 'I
-> don't see it here' exactly as before."*
+1. **The sentence, meant to be read out loud** — _“3 rainchecks on file. The most recent was spent 5/02/2026 at Falls Road — Twilight green fee.”_ That ends the conversation; _“nothing found”_ starts a longer one and a trip to a manager.
+2. **A 52dp hand-off naming the count**, which moves to History and carries any typed query with it.
 
-A 22px amber pill is not a load-bearing structure. So **the Available tab is not
-permitted to render as an empty pane.** When nothing is spendable it shows:
+The badge stays as the ambient signal. A blank pane is precisely the moment ambient stops being enough.
 
-1. **The sentence, meant to be read out loud** — *"3 rainchecks on file. The most
-   recent was spent 5/02/2026 at Falls Road — Twilight green fee."* That ends the
-   conversation; *"nothing found"* starts a longer one and a trip to a manager.
-2. **A 52dp hand-off naming the count**, which moves to History and carries any
-   typed query with it.
-
-The badge stays as the ambient signal. A blank pane is precisely the moment
-ambient stops being enough.
-
-**This closes the incident as Weston told it, and it involves no search at all.**
-The tender already opens on the cart customer.
+**This closes the incident as Weston told it, and it involves no search at all.** The tender already opens on the cart customer.
 
 ### 2. A credit found under another name could not be spent
 
-Aug 24 rendered every History row read-only, which was safe while that tab only
-ever held dead credits. But History search spans **every customer** — a
-misspelling, a spouse's booking, a company account — so it can surface a credit
-that is perfectly live. Finding it and not being able to tap it is the same dead
-end wearing different clothes.
+Aug 24 rendered every History row read-only, which was safe while that tab only ever held dead credits. But History search spans **every customer** — a misspelling, a spouse’s booking, a company account — so it can surface a credit that is perfectly live. Finding it and not being able to tap it is the same dead end wearing different clothes.
 
 **History rows are selectable whenever the credit is spendable.**
 
-## The performance worry, answered
+</Prose>
+</Section>
 
-> *"My worry is if we include all exhausted rainchecks it will slow down the
-> search for the more common use case of actually using a raincheck when there is
-> one."*
+<Section title="The performance worry, answered">
+<Prose>
 
-Option B answers this structurally rather than by argument. **Available's query
-is byte for byte the one that ships today** — `searchRainchecks()`, spendable
-only. It cannot get slower, because nothing was added to it. The broader question
-got its own tab instead of being folded into the narrow one.
+Option B answers this structurally rather than by argument. **Available’s query is byte for byte the one that ships today** — <Code>searchRainchecks()</Code>, spendable only. It cannot get slower, because nothing was added to it. The broader question got its own tab instead of being folded into the narrow one.
 
 That is the whole trade, and it costs no query time.
 
-## The fact that had nowhere to live
+</Prose>
+</Section>
+
+<Section title="The fact that had nowhere to live">
+<Prose>
 
 **The model had no course.** Not on the credit, not on a redemption.
 
-*"Used it at a different course"* is the load-bearing detail of the incident, and
-until Aug 24 there was nowhere to record it — so the terminal could say a credit
-was empty but never *where* it went. `Raincheck.course` and `Redemption.course`
-now exist. Everything else in this folder is presentation; **this part is data,
-and it gates the rest.**
+_Used it at a different course_ is the load-bearing detail of the incident, and until Aug 24 there was nowhere to record it — so the terminal could say a credit was empty but never _where_ it went. <Code>Raincheck.course</Code> and <Code>Redemption.course</Code> now exist. Everything else in this folder is presentation; **this part is data, and it gates the rest.**
 
-## What the two search surfaces each answer
+</Prose>
+</Section>
 
-The History tab and the listing are **not** duplicates, and neither replaces the
-other.
+<Section title="What the two search surfaces each answer" intro="The History tab and the listing are not duplicates, and neither replaces the other.">
+    <DocTable
+        columns={["", "Question", "Who asks it", "Where"]}
+        widths={["18%", "32%", "26%", "24%"]}
+        rows={[
+            [<DocLink to={`${T}--history`}>HISTORY tab</DocLink>, <i>Can this person pay, and if not, why not?</i>, "An operator, mid-sale, ticket open", "Inside the tender"],
+            [<DocLink to={`${L}--default`}>The listing</DocLink>, <i>Find me this raincheck</i>, "Whoever currently opens Buck", "Its own screen, under Gift Cards"],
+            [
+                <DocLink to={RECORD}>The record</DocLink>,
+                <i>What does this person have?</i>,
+                "Somebody who already knows who they are",
+                <>Customer profile — built, see Record & register → 3 (now in the Archive)</>,
+            ],
+        ]}
+    />
+</Section>
 
-| | Question | Who asks it | Where |
-| :-- | :-- | :-- | :-- |
-| **HISTORY tab** | *Can this person pay, and if not, why not?* | An operator, mid-sale, ticket open | Inside the tender |
-| **The listing** | *Find me this raincheck* | Whoever currently opens Buck | Its own screen, under Gift Cards |
-| **The record** | *What does this person have?* | Somebody who already knows who they are | Customer profile — built, see `Record & register → 3` |
+<Section title="The rule that governs all of it">
+<Prose>
 
-## The rule that governs all of it
+**No new tokens, no new colours, no new button styles.** Same navy section bars, same green, same MD2 surfaces, same 48dp touch floor. What changes is the arrangement, the defaults, and what the screen says out loud.
 
-> *"We can just change that in the existing system and use this as a good
-> breeding ground — this is a new flow that we're trying with the old design
-> system, but a new flow."*
+Nothing in this folder introduces a component. The tab bar is the only new control, and it is the shipping tender strip’s pattern one level down.
 
-**No new tokens, no new colours, no new button styles.** Same navy section bars,
-same green, same MD2 surfaces, same 48dp touch floor. What changes is the
-arrangement, the defaults, and what the screen says out loud.
+</Prose>
+</Section>
 
-Nothing in this folder introduces a component. The tab bar is the only new
-control, and it is the shipping tender strip's pattern one level down.
-
-## Recently settled
+<Section title="Recently settled">
+<Prose>
 
 - **Redeem: A, B or C?** → **B**, the Available / History tabs. Aug 24.
 - **Issue: A or B?** → **B**, one stop for the group. WJ-84, Sept 3.
-- **The cap rule for a short booking in a longer group** → cap at its own round.
-  $3.38 stands. Sept 3.
+- **The cap rule for a short booking in a longer group** → cap at its own round. $3.38 stands. Sept 3.
 
-## Still open
+</Prose>
+</Section>
 
-Four questions, and they are on the Linear issues rather than settled here.
-
-- **Is the register's lookup scoped to the current course today?** If a
-  customer's *unspent* credit from another course is also invisible, that is a
-  worse bug than the used one — a live credit failing at the wrong terminal — and
-  it should lead this work rather than follow it. **Nobody has checked the
-  device.** See *4 → The near miss*. This is the one genuine blocker.
-- **Should Available auto-switch to History when it is empty?** It does not
-  today, deliberately: switching hides the fact that Available *was* empty, which
-  is half of what the operator has to tell the customer. One labelled tap keeps
-  both facts. Worth putting to a pro shop rather than settling from a desk.
-- **Can an expired credit be honoured with a manager override?** History needs to
-  know whether `expired` means *dead* or *ask someone*, and it decides whether the
-  listing's expired filter is a report or a worklist.
-- **Does the group control earn its space below three players?** At a twosome it
-  governs two rows, which is not obviously better than two steppers. Either the
-  header stays regardless, or small bookings fall back to a single-issue screen.
-  A build question rather than a design one — see *5 → Two players*.
+</DocPage>

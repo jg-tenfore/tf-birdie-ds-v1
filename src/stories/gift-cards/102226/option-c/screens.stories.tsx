@@ -10,7 +10,7 @@ import { OptionC, saveLabelC, titleC } from "@/components/concepts/gift-cards/10
  * Live — search `justin`, or a card number like `7741`.
  */
 const meta = {
-    title: "Flows/Gift Cards/102226/Option C — Card first/Screens",
+    title: "Reviews/Oct 22 – Gift cards, cleanup and reload/Option C — Card first/Screens",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

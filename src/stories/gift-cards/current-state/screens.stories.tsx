@@ -23,11 +23,11 @@ import { CreateGiftCard, UpcDialog } from "@/components/screens/gift-cards/gift-
  * who to — and then SAVE drops a single line in the order. Every flaw below is
  * reproduced rather than corrected.
  *
- * **[End to end](?path=/story/flows-gift-cards-current-state-end-to-end--sell-a-purchased-gift-card)**
+ * **[End to end](?path=/story/prototypes-flows-gift-cards-end-to-end--purchased)**
  * runs the whole path.
  */
 const meta = {
-    title: "Flows/Gift Cards/Current state/Screens",
+    title: "Prototypes/Flows/Gift Cards/Screens",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

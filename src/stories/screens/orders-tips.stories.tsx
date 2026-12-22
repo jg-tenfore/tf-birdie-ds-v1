@@ -19,7 +19,7 @@ import { AntlerEmptyState, ColumnHeaderBand, EdgeLabel } from "@/components/scre
  * Replicated as-is from `references/072926/9-ordersTips/`.
  */
 const meta = {
-    title: "App Screens/9-ordersTips",
+    title: "Prototypes/Tablet/Orders & Tips/Tips ledger",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -34,6 +34,7 @@ type Story = StoryObj<typeof meta>;
  * row of headings over empty space.
  */
 export const NoTippablePayments: Story = {
+    name: "No tippable payments",
     render: () => (
         <AppShell
             title="Orders & Tips"

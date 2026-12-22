@@ -1,0 +1,51 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { Banner, Callout, DocButton, DocLink, DocPage, Pill, Section } from "../../docs-kit/docs-kit";
+import { GROUPS, ROWS, ScopeKey, ScopeTable, count } from "./scope";
+
+<Meta title="Reviews/Dec 22 – Tables for Birdie V1/V2 and V1 scope" />
+
+export const G = "reviews-dec-22-tables-for-birdie-v1";
+
+<DocPage>
+
+<Banner
+    eyebrow="Review · Dec 22, 2026"
+    title="V2 and V1 scope"
+    pills={
+        <>
+            <Pill tone="brand">{ROWS.length} features</Pill>
+            <Pill>{count("in")} in scope for Jan 22</Pill>
+            <Pill>{count("confirm")} to confirm with Matt</Pill>
+            <Pill>{count("data")} need new data</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton href="https://jg-tenfore.github.io/tf-birdie-ds-v2/">Open Birdie V2</DocButton>
+            <DocLink to={`${G}-instructions-from-development--overview`}>Instructions from development</DocLink>
+            <DocLink to={`${G}-before-and-after--overview`}>Before and after</DocLink>
+        </>
+    }
+>
+    What exists in Birdie V2's tables, what Birdie V1 does today, and what V1 takes on in this step, with the side panel. One row per feature. The V2 column is read from V2's source. The Matt column is his own words from the Dec 22 call, or says he did not cover it. The last column is the design's reading of scope, and it is Matt's to correct.
+</Banner>
+
+<Section title="The short version">
+    V1 cannot become V2 in one step, and nobody on the call asked it to. The step is this: the Tables screen draws the room the builder saved, each table says what its open order already knows, and tapping one opens a panel on the right before going on to the order screen that exists today. Everything that depends on reservations or seating waits.
+    <div style={{ marginTop: 16 }}>
+        <ScopeKey />
+    </div>
+</Section>
+
+{GROUPS.map((g) => (
+    <Section key={g.id} id={g.id} title={g.title} intro={g.intro}>
+        <ScopeTable group={g} />
+    </Section>
+))}
+
+<Callout tone="amber" title="To settle with Matt.">
+    The rows marked Confirm with Matt are the open list: the check request, out of service, Pay from the panel, room tabs with counts, the Right now overview, the long-table warning, barriers and labels in the builder, and the two refusals. Each is drawn in this review so it can be answered with a yes or a no against a screen. Nothing here has been posted to Linear.
+</Callout>
+
+</DocPage>

@@ -25,7 +25,7 @@ import { BayWorkspace } from "@/components/concepts/bay-sheet/103026/bay-workspa
  * `#/baysheet/reservation/r-7` and `#/baysheet/reservation/r-7/edit`.
  */
 const meta = {
-    title: "Bay Sheet Oct 30/Edge cases",
+    title: "Reviews/Oct 30 – Bay sheet/Edge cases",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

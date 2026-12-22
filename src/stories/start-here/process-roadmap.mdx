@@ -1,0 +1,90 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Banner, Callout, DocButton, DocLink, DocPage, DocTable, Grid, NavCard, Pill, Section, StatusPill, Steps, Timeline, screen } from "../docs-kit/docs-kit";
+import { LATEST_REVIEW, REVIEWS, reviewTitle } from "./start-parts";
+
+<Meta title="Start Here/Process & roadmap" />
+
+<DocPage>
+
+<Banner
+  eyebrow="Process & roadmap"
+  title="From a replica of the shipping app to a round of reviews every week or two."
+  pills={<><Pill tone="brand">{REVIEWS.length} dated reviews</Pill><Pill>Aug 20 – Nov 12, 2026</Pill><Pill>Updated Dec 22, 2026</Pill></>}
+  actions={<><DocButton to={LATEST_REVIEW.id}>The latest review</DocButton><DocButton variant="secondary" to="start-here-how-to-review--overview">How to review</DocButton></>}
+>
+  Birdie V1 started on Jul 29 as a pixel-faithful replica of the app that ships. Since Aug 20 the work has gone one round at a time: a call or a note from Weston names a problem, the round gets a dated folder in Reviews, options are drawn as working screens, and a decision is made on screen rather than in the abstract.
+</Banner>
+
+<Section title="How a round goes" intro="Four steps, the same every time.">
+<Steps
+  steps={[
+    { label: "Step 1", status: "done", title: "The call", body: "A call or a written note, usually from Weston, sometimes with Cody, Ryan, Austin or Jarrett. Its words are quoted in the round’s Summary.", owner: "Product" },
+    { label: "Step 2", status: "done", title: "A review folder", body: "Reviews › <date> – <what it is>, opening on a Summary: what was asked, what it means on screen, and the options.", owner: "Design" },
+    { label: "Step 3", status: "done", title: "Mockups that work", body: "Two or three options as live stories, each with its screens and an end-to-end run, often built straight into the V2 prototype.", owner: "Design" },
+    { label: "Step 4", status: "done", title: "The decision", body: "Picked on the next call, with the reason written down. The losing options stay as the record of how the choice was made.", owner: "Product, with design" },
+  ]}
+/>
+</Section>
+
+<Section title="Every round, oldest first" intro="One entry per dated folder in Reviews. Each opens on its Summary.">
+<Timeline
+  items={[
+    {
+      date: "Jul 29 – Sep 4",
+      status: "done",
+      title: "The replica, then the handheld",
+      body: "All eighteen shipping screens rebuilt from screenshots, a working prototype, then the same app at 402×797 on Sep 4.",
+      img: screen("prototypes-tablet-pro-shop-register-order--items-in-order"),
+      link: { label: "Tablet screen index", to: "prototypes-tablet-screen-index--overview" },
+    },
+    ...REVIEWS.map((r) => ({
+      date: r.date,
+      status: "done",
+      title: r.name,
+      body: r.body,
+      img: screen(r.shot),
+      link: { label: "Summary", to: r.id },
+    })),
+    {
+      date: "Dec 22",
+      status: "now",
+      title: "This Storybook, regrouped",
+      body: "Five roots like Birdie V2’s: Start Here, Prototypes, Design System, Reviews and Archive. Every old address still opens the right page.",
+      link: { label: "How to review", to: "start-here-how-to-review--overview" },
+    },
+  ]}
+/>
+</Section>
+
+<Section title="Where each thread stands" intro="The rounds come in threads. Read the latest folder in each for where it landed.">
+<DocTable
+  widths={["18%", "34%", "34%", "14%"]}
+  columns={["Thread", "Rounds", "Where it landed", "Status"]}
+  rows={[
+    ["Rainchecks", "Aug 20, Aug 24, Aug 31, Nov 11, Nov 12", "Issue the whole group at once with only the tapped player ticked; Available and History at the tender.", <StatusPill tone="done">Settled Nov 12</StatusPill>],
+    ["Refunds", "Oct 6, Oct 8", "A modal over the order, one pane, with more than one refund against the same order. In V2.", <StatusPill tone="done">Settled Oct 8</StatusPill>],
+    ["Clinics", "Oct 20, Oct 21, Oct 22", "Several players, several clinics, their own dates, one pass. Three versions drawn; A, B or C is not chosen yet.", <StatusPill tone="open">Not chosen yet</StatusPill>],
+    ["Gift cards", "Oct 22", "The five cleanup fixes are decided. Reload is drawn three ways; none is chosen yet.", <StatusPill tone="open">Not chosen yet</StatusPill>],
+    ["Bay sheet", "Oct 30, Nov 2", "Weston’s PRD built in V2; the calendar grid picked on Nov 2, memberships in place of statuses on Nov 3.", <StatusPill tone="now">Building</StatusPill>],
+  ]}
+/>
+<Callout tone="amber" title="Also open, outside Birdie:">
+  Buck’s rain check report can’t find a rain check by its ID (Nov 11 call), and the coaching back end needs scoping (Nov 3 call). Both are on <DocLink to="start-here-buck-and-birdie--overview">Buck and Birdie</DocLink>.
+</Callout>
+</Section>
+
+<Section title="Read more">
+<Grid cols={3}>
+  <NavCard eyebrow="Latest" title={reviewTitle(LATEST_REVIEW)} to={LATEST_REVIEW.id} cta="Open the Summary">
+    {LATEST_REVIEW.body}
+  </NavCard>
+  <NavCard eyebrow="The apps" title="Prototypes" to="start-here-prototypes--overview" cta="V1 and V2">
+    Where a chosen round goes once it’s built: the V2 prototype, beside V1 as it ships.
+  </NavCard>
+  <NavCard eyebrow="Back office" title="Buck and Birdie" to="start-here-buck-and-birdie--overview" cta="Where V1 meets Buck">
+    The rounds that touched Buck, and what is still waiting on an owner there.
+  </NavCard>
+</Grid>
+</Section>
+
+</DocPage>

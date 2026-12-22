@@ -32,8 +32,9 @@ import { fontFamily, touchTarget } from "@/theme/tokens";
  * separation or the operator hits the wrong one.
  */
 const meta = {
-    title: "Components/Layout & Structure/List",
+    title: "Design System/Components/Layout & Structure/List",
     component: List,
+    tags: ["autodocs"],
     parameters: { layout: "padded" },
 } satisfies Meta<typeof List>;
 

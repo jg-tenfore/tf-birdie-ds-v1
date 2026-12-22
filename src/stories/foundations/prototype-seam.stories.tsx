@@ -13,7 +13,7 @@ import { Card, DocPage, DocSection, Token } from "../shared/doc-shell";
  * call, which is the one move that breaks everything else on this page.
  */
 const meta = {
-    title: "Foundations/Prototype Seam",
+    title: "Design System/Prototype seam",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

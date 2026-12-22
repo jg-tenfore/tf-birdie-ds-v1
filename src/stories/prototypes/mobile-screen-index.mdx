@@ -1,0 +1,114 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Banner, Bullets, Callout, DocButton, DocLink, DocPage, DocTable, P, Section, mobilePrototype } from "../docs-kit/docs-kit";
+import { AreaPills, AreaSections, KeyScreens, areaCountOf, countOf } from "./screen-index";
+
+<Meta title="Prototypes/Mobile/Screen index" />
+
+<DocPage>
+
+<Banner
+    eyebrow="Prototypes · Mobile"
+    title="Screen index"
+    pills={<AreaPills app="mobile" />}
+    actions={
+        <>
+            <DocButton href={mobilePrototype("#/proshop")}>Open the phone prototype</DocButton>
+            <DocLink to="prototypes-tablet-screen-index--overview">The same index on the tablet</DocLink>
+        </>
+    }
+>
+    The same Birdie V1 laid out for a 402×797 Android handheld, held in one hand: {countOf("mobile")} in {areaCountOf("mobile")}. It
+    follows the tablet’s areas in the tablet’s order, under the same names. Two things are the phone’s own: Tipping, inside Checkout, and
+    the PIN lock, inside Sign-in. Each card opens its
+    story here, and its route opens the same screen in the V1 handheld prototype.
+</Banner>
+
+<Section title="Key states" intro="The screens most reviews start from. Each opens its story.">
+    <KeyScreens app="mobile" />
+</Section>
+
+<Section
+    title="A re-layout, not a restyle"
+    intro="From the original phone port (references/090426/). Every colour, radius, weight and casing is the tablet’s. What changes is arrangement, and only where 402 wide forces it."
+>
+    <DocTable
+        columns={["On the tablet", "On the phone", "Why"]}
+        widths={["28%", "32%", "40%"]}
+        rows={[
+            ["The order panel beside the content", "Two bottom-nav destinations", "Both stay one tap away; neither is cut to a sliver."],
+            ["A grid of product tiles", "A list: thumbnail, name, price", "Six tiles across would be two, and a tile is mostly padding."],
+            [
+                "Four to six action buttons in a row",
+                "One full-width primary, secondaries stacked above",
+                "Six buttons at 402 wide leaves each one 67 pixels; a long label doesn’t fit.",
+            ],
+            ["A centred dialog", "A full screen, or a bottom sheet for a short menu", "A 640-wide dialog doesn’t fit."],
+        ]}
+    />
+    <div style={{ marginTop: 18 }}>
+        <Bullets
+            items={[
+                ["Anchored menus become bottom sheets.", "A menu anchored to a row covers that row at this width. Same options, same order, same red on the destructive one."],
+                ["The attached customer pins above the nav.", "Whose order it is should never take a tap to check, and the item count rides on it."],
+                [
+                    "The system bars are drawn on purpose.",
+                    "The Android status bar and three-button bar take 72 of the 797, so every screen is built against the height that is left.",
+                ],
+            ]}
+        />
+    </div>
+    <P style={{ marginTop: 18 }}>
+        The references covered six of the eighteen areas, around the register. The other twelve follow the four moves above, and each
+        story says what it traded.
+    </P>
+</Section>
+
+<Section
+    title="What the phone gives up"
+    intro="Six screens lose something at 402 wide. Spatial and multi-axis views don’t narrow: they survive one axis at a time behind a switcher, which keeps every fact and loses the comparison."
+>
+    <DocTable
+        columns={["Screen", "Lost", "Why it can’t come back at this width"]}
+        widths={["20%", "30%", "50%"]}
+        rows={[
+            [
+                "Tee Sheet: multi and back 9",
+                "Comparing courses, or the two nines, at a glance",
+                "Three columns of four players is 32 pixels a player. The data survives behind a switcher; the side-by-side read does not.",
+            ],
+            [
+                "Court Sheet",
+                "Seeing what is free at one time across six facilities, in one row",
+                "Six columns are 67 pixels each, so the question costs up to six taps. If that is the phone’s main job, it needs a different screen keyed by time.",
+            ],
+            [
+                "Bay Sheet",
+                "Duration as shape: a 90-minute block becomes the words 90 min",
+                "A list has one row height. The All bays tab keeps how many bays are open per half hour; which ones still costs a tap.",
+            ],
+            ["Tables", "Choosing which table you are serving", "A floor plan is spatial. The phone assumes you arrive with a table in mind."],
+            ["Table Chart", "Placing tables in a room", "The phone lists a room’s tables and can add one; positioning stays a job for the counter terminal."],
+            [
+                "Customer Search: profile",
+                "Awarded and Spent on a raincheck row",
+                "The credit table is seven columns. Balance survives, the other two don’t, so a part-spent credit looks like a small one.",
+            ],
+        ]}
+    />
+    <Callout tone="amber" title="Two worth arguing with">
+        Court Sheet: if the phone’s job on a court sheet is what is free right now, a facility switcher answers the wrong question well. Customer
+        Search: dropping Awarded and Spent is the one place where a fact disappears rather than a view, and it deserves a second look before
+        anyone builds it.
+    </Callout>
+</Section>
+
+<Section title="Opening a route">
+    <Callout title="A deep link starts at the PIN pad">
+        A route opened in a fresh tab lands on sign-in first: type any four digits (1234 works). After sign-in the app goes to Pro Shop, not
+        to the link, so click the route again in that same tab. Tipping has no route of its own: it runs inside payment.
+    </Callout>
+</Section>
+
+<AreaSections app="mobile" />
+
+</DocPage>

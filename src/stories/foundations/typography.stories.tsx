@@ -4,7 +4,7 @@ import Typography from "@mui/material/Typography";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { fontFamily } from "@/theme/tokens";
-import { Card, DocPage, DocSection, Token } from "../shared/doc-shell";
+import { Card, DocSection, Sheet, Token } from "../shared/doc-shell";
 
 /**
  * The type scale, sized for a tablet read at arm's length while standing.
@@ -12,7 +12,8 @@ import { Card, DocPage, DocSection, Token } from "../shared/doc-shell";
  * genuinely hard to read at counter distance under pro-shop lighting.
  */
 const meta = {
-    title: "Foundations/Typography",
+    title: "Design System/Styles/Typography",
+    tags: ["autodocs"],
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -41,10 +42,7 @@ const scale = [
 
 export const Scale: Story = {
     render: () => (
-        <DocPage
-            title="Typography"
-            intro="Roboto — the Android system face — at sizes tuned for reading a tablet while standing, at speed."
-        >
+        <Sheet>
             <DocSection
                 title="Scale"
                 note="Every step is at least 15px. Button text is 16px and sentence case: ALL CAPS costs word-shape recognition, and POS buttons are scanned, not read."
@@ -117,6 +115,6 @@ export const Scale: Story = {
                     </Stack>
                 </Card>
             </DocSection>
-        </DocPage>
+        </Sheet>
     ),
 };

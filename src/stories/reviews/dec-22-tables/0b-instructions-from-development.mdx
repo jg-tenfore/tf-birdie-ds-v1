@@ -1,0 +1,54 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { Banner, Callout, DocButton, DocLink, DocPage, Pill, Section } from "../../docs-kit/docs-kit";
+import { AtAGlance, INSTRUCTIONS, Instructions, OtherLines, countKind } from "./dev-instructions";
+
+<Meta title="Reviews/Dec 22 – Tables for Birdie V1/Instructions from development" />
+
+export const G = "reviews-dec-22-tables-for-birdie-v1";
+
+<DocPage>
+
+<Banner
+    eyebrow="Review · Dec 22, 2026"
+    title="Instructions from development"
+    pills={
+        <>
+            <Pill tone="brand">{INSTRUCTIONS.length} instructions</Pill>
+            <Pill>{countKind("limit")} limits</Pill>
+            <Pill>{countKind("direction")} directions</Pill>
+            <Pill>{countKind("can")} can be built now</Pill>
+            <Pill>Dec 22 call · Matt</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton href="https://notes.granola.ai/t/452992c8-9b31-418c-8331-9b6a0ec56e5c-008umkv4">Open the call notes</DocButton>
+            <DocLink to={`${G}-v2-and-v1-scope--overview`}>V2 and V1 scope</DocLink>
+            <DocLink to={`${G}-summary--overview`}>Summary</DocLink>
+        </>
+    }
+>
+    What development and engineering told us to build, and not to build, for tables in Birdie V1. Matt speaks for development; these are the instructions in what he said on the Dec 22 call, written as rules the design has to follow. Each one says what it means, where this review follows it, and keeps his own words underneath.
+</Banner>
+
+<Section title="At a glance" intro="A limit is a line not to cross. A direction is how to build it. Can be built now is what development offered with what V1 already has.">
+    <AtAGlance />
+</Section>
+
+<Section title="The instructions">
+    <Instructions />
+</Section>
+
+<Section title="No instruction yet">
+    Nothing was said either way about moving an order to another table, the check request, taking a table out of service, paying from the floor, merging tables, a warning for a table that has been open a long time, or barriers, regions and labels in the builder. Those are marked <b>Confirm with Matt</b> on <DocLink to={`${G}-v2-and-v1-scope--overview`}>V2 and V1 scope</DocLink>.
+    <div style={{ marginTop: 14 }}>
+        <OtherLines />
+    </div>
+</Section>
+
+<Callout tone="amber" title="About the words.">
+    The instructions and what they mean are our summary. The lines under each one are the recorder's and are not tidied. Matt and Weston came through the same audio channel and the recorder mixes their names up in places, so a line is here only where the conversation makes it Matt's; the ones marked Speaker unsure could be either of them. Greetings, one-word replies and the small talk at the end are left out.
+</Callout>
+
+</DocPage>

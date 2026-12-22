@@ -5,15 +5,16 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { neutral } from "@/theme/tokens";
 import { assetUrl } from "@/utils/asset-url";
-import { DocPage, DocSection, Grid, Token } from "../shared/doc-shell";
+import { DocSection, Grid, Sheet, Token } from "../shared/doc-shell";
 
 /**
  * The Tenfore marks, served from /logos at a stable URL in both dev and the
  * static build. The square mark does most of the work in this product — it is
- * what fits in an 88px nav rail and on a launcher icon.
+ * what fits in the drawer header and on a launcher icon.
  */
 const meta = {
-    title: "Foundations/Logos",
+    title: "Design System/Styles/Logos",
+    tags: ["autodocs"],
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -45,7 +46,7 @@ const LogoTile = ({ src, name, bg, note }: { src: string; name: string; bg: stri
 
 export const Marks: Story = {
     render: () => (
-        <DocPage title="Logos" intro="The Tenfore wordmark and square mark, in the three finishes the POS actually needs.">
+        <Sheet>
             <DocSection
                 title="Wordmark — 200×54"
                 note="Used where there is horizontal room and the brand needs to be named: the login screen, printed receipts, the register close-out summary. Not used in the app bar, where the square mark and the course name do the job in less space."
@@ -74,14 +75,14 @@ export const Marks: Story = {
 
             <DocSection
                 title="Square mark — 64×60"
-                note="The workhorse. It is what fits the 88px nav rail, the Android launcher icon, the tab favicon, and any place the wordmark would be illegible below ~120px wide."
+                note="The workhorse. It is what fits the drawer header, the Android launcher icon, the tab favicon, and any place the wordmark would be illegible below ~120px wide."
             >
                 <Grid min={260}>
                     <LogoTile
                         src={assetUrl("logos/tf-square-color.svg")}
                         name="Tenfore mark, color"
                         bg={neutral[50]}
-                        note="Default. Nav rail, launcher, favicon."
+                        note="Default. Drawer header, launcher, favicon."
                     />
                     <LogoTile
                         src={assetUrl("logos/tf-square-black.svg")}
@@ -174,6 +175,6 @@ export const Marks: Story = {
                     ))}
                 </Grid>
             </DocSection>
-        </DocPage>
+        </Sheet>
     ),
 };

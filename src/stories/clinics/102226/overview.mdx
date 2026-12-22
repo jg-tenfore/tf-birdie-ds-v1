@@ -1,107 +1,296 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 
-<Meta title="Flows/Clinics/102226/Overview" />
+import { Banner, Callout, DocButton, DocLink, DocPage, DocTable, Pill, Prose, Quote, Section, StatusPill } from "../../docs-kit/docs-kit";
+import { ShotGrid } from "../../reviews/review-parts";
 
-# Oct 22 — one registration, not one booking
+<Meta title="Reviews/Oct 22 – Clinics, one registration/Summary" />
 
-[102126](?path=/docs/flows-clinics-102126-overview--docs) asked *how many
-players* and sold them all the same dates in one clinic. Weston came back with
-the whole job.
+export const A = "reviews-oct-22-clinics-one-registration-option-a-clinic-by-clinic";
+export const B = "reviews-oct-22-clinics-one-registration-option-b-one-page-per-player";
+export const C = "reviews-oct-22-clinics-one-registration-option-c-confirm-first";
 
-## The flow he described
+<DocPage>
 
-> *"Click on clinics and you'd first be asked how many players. Right off the
-> get-go… and then you collect their information. We figure out who they are…
-> and then you step through it for each person you're registering for."*
+<Banner
+    eyebrow="Review · Oct 22, 2026"
+    title="Clinics, one registration"
+    pills={
+        <>
+            <Pill tone="brand">3 options</Pill>
+            <Pill>3 things settled</Pill>
+            <Pill tone="amber">A, B or C: not chosen yet</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to={`${A}-end-to-end--register-a-family`}>Run A, clinic by clinic</DocButton>
+            <DocLink to={`${B}-end-to-end--register-a-family`}>Run B</DocLink>
+            <DocLink to={`${C}-end-to-end--register-a-family`}>Run C</DocLink>
+            <DocLink to="reviews-oct-21-clinics-the-party-question-summary--overview">Oct 21, the party question</DocLink>
+            <DocLink to="reviews-oct-22-gift-cards-cleanup-and-reload-summary--overview">Gift cards, same call</DocLink>
+        </>
+    }
+>
+    <b>One registration, not one booking.</b> Oct 21 asked how many players and sold them all the same dates in one clinic. Weston came
+    back with the whole job: <b>several players, each in several clinics, each on their own dates</b>, assembled in one pass. All three
+    versions do all of that, and they are identical until the dates. The one question he handed back — each clinic by itself, or all on one
+    page — is the only thing A, B and C disagree about, and it is still open.
+</Banner>
 
-> *"What if I want to do the putting lab and the junior golf academy? I want
-> them to do both. So if you could select both — it's more of like a
-> multi-select."*
+<Section title="What we heard" intro="From the Oct 22 call with Weston.">
+    <DocTable
+        columns={["Theme", "What was said", "Signal"]}
+        widths={["20%", "60%", "20%"]}
+        rows={[
+            [
+                "Players first",
+                <>
+                    “Click on clinics and you’d first be asked how many players. Right off the get-go… and then you collect their
+                    information.”
+                </>,
+                <StatusPill tone="done">Built, all three</StatusPill>,
+            ],
+            [
+                "Several clinics each",
+                <>“What if I want to do the putting lab and the junior golf academy? I want them to do both.”</>,
+                <StatusPill tone="done">Built, all three</StatusPill>,
+            ],
+            [
+                "Same as another player",
+                <>“And then maybe we add a ‘same as Justin’ and it just selects it and skips those steps…”</>,
+                <StatusPill tone="next">Option C’s shortcut</StatusPill>,
+            ],
+            [
+                "A confirmation screen",
+                <>“…you’re registering Justin for these, Weston for these, for this amount. Hit add to cart. And maybe there’s edit buttons.”</>,
+                <StatusPill tone="done">Built, all three</StatusPill>,
+            ],
+            [
+                "The rail comes back",
+                <>“I was wrong. If you do have something in the cart, it will show there in the rail… let’s add the rail back then.”</>,
+                <StatusPill tone="done">Settled</StatusPill>,
+            ],
+            [
+                "It ends at the cart",
+                <>“Adding it to the cart and not skipping gives us the most flexibility…”</>,
+                <StatusPill tone="done">Settled</StatusPill>,
+            ],
+            [
+                "Quantity discounts",
+                <>“On this confirmation screen we may want to just call that out — hey, add one more and get 25% off.”</>,
+                <StatusPill tone="done">Settled</StatusPill>,
+            ],
+            [
+                "Each clinic by itself, or all on one page",
+                <>Handed back: “I would leave this open to you, because there could be a list this long.”</>,
+                <StatusPill tone="open">Open</StatusPill>,
+            ],
+        ]}
+    />
+</Section>
 
-> *"And then maybe we add a 'same as Justin' and it just selects it and skips
-> those steps… but then he actually can't do Tuesdays because he has baseball,
-> so I'm going to put him on Wednesday."*
+<Section title="Options and decisions" intro="The question Weston handed back. Not chosen yet.">
+    <DocTable
+        columns={["Option", "After the multi-select", "Pages for 2 players × 2 clinics", "Status"]}
+        widths={["20%", "44%", "16%", "20%"]}
+        rows={[
+            [
+                <b>A — Clinic by clinic</b>,
+                <>A dates page per clinic; players 2 onward step through the same pages. His literal description.</>,
+                <b>10</b>,
+                <>
+                    <StatusPill tone="open">Not chosen yet</StatusPill>{" "}
+                    <DocLink to={`${A}-end-to-end--register-a-family`}>Run it</DocLink>
+                </>,
+            ],
+            [
+                <b>B — One page per player</b>,
+                <>Every clinic stacked on one page; players 2 onward step through the same pages. The other answer to his question.</>,
+                <b>6</b>,
+                <>
+                    <StatusPill tone="open">Not chosen yet</StatusPill>{" "}
+                    <DocLink to={`${B}-end-to-end--register-a-family`}>Run it</DocLink>
+                </>,
+            ],
+            [
+                <b>C — Confirm first</b>,
+                <>
+                    Same as B for the first player only; players 2 onward are rows on the summary, copied or opened in place. His own
+                    shortcut — “it just skips those steps” — for everybody after the first.
+                </>,
+                <b>5</b>,
+                <>
+                    <StatusPill tone="open">Not chosen yet</StatusPill>{" "}
+                    <DocLink to={`${C}-end-to-end--register-a-family`}>Run it</DocLink>
+                </>,
+            ],
+        ]}
+    />
+</Section>
 
-> *"Then we could have this confirmation screen — you're registering Justin for
-> these, Weston for these, for this amount. Hit add to cart. And maybe there's
-> edit buttons."*
+<Section title="The screens" intro="Click one to open the story. Steps 1–3 are the same in all three.">
+    <ShotGrid
+        cols={4}
+        shots={[
+            { id: `${A}-screens--count`, eyebrow: "All three", title: "How many players" },
+            { id: `${A}-screens--info`, eyebrow: "All three", title: "Who they are" },
+            { id: `${A}-screens--clinics`, eyebrow: "All three", title: "Pick the clinics", caption: "A multi-select." },
+            { id: `${A}-screens--dates`, eyebrow: "Option A", title: "One clinic’s dates", caption: "A dates page per clinic." },
+            { id: `${A}-screens--review`, eyebrow: "Option A", title: "Review and add to cart" },
+            { id: `${B}-screens--dates`, eyebrow: "Option B", title: "All the dates, one page", caption: "Every clinic stacked." },
+            { id: `${B}-screens--review`, eyebrow: "Option B", title: "Review and add to cart" },
+            { id: `${C}-screens--clinics`, eyebrow: "Option C", title: "First player’s clinics" },
+            { id: `${C}-screens--summary`, eyebrow: "Option C", title: "The working summary", caption: "Players 2 onward are rows here." },
+            { id: `${C}-screens--booked`, eyebrow: "Option C", title: "Both players booked" },
+        ]}
+    />
+</Section>
 
-So: **several players, each in several clinics, each on their own dates**,
-assembled in one pass. All three versions do all of that, and they are
-identical until the dates.
+<Section title="What to do next">
+    <Prose>
 
-## Three other things he settled
+1. **Run all three the same way.** Register **two players**, give the first one two clinics, then watch what each version asks you to do for the second.
+2. **Take the A, B or C question back to Weston** — he left it open, and it is the only thing they disagree about.
+3. **Correct where the discount lives** before it matters: on the instance, not the clinic (below).
 
-| | |
-| :-- | :-- |
-| **The rail comes back** | *"I was wrong. If you do have something in the cart, it will show there in the rail… let's add the rail back then. To keep it consistent."* It is on every screen here, and has been restored in 102126 |
-| **It ends at the cart, not the card** | *"Adding it to the cart and not skipping gives us the most flexibility… is there that 10% where the course comes and complains because they needed to add a dozen golf balls and now it's two transactions?"* |
-| **Quantity discounts get called out** | *"You can set up a discount… if you buy 4, you get them 25% off. All 4 of them."* → *"On this confirmation screen we may want to just call that out — hey, add one more and get 25% off."* |
+</Prose>
+</Section>
 
-## The one question he handed back
+<Section title="Still open">
+    <Callout tone="amber" title="To decide">
+        <Prose>
 
-> *"And then it would take you to selecting the dates. That's one question, and
-> I would leave this open to you, because there could be a list this long. So
-> maybe it says, this is for Justin — and then **do we do each clinic by
-> itself, or is it like all on this page?**"*
+- **A, B or C?** Each clinic by itself, or all on one page, or confirm first. Not chosen yet.
+- **Does a player ever need two different clinics on the same date?** Nothing stops it here, and nothing warns about it either.
+- **Reload for gift cards** was the other half of the same call, and lives in <DocLink to="reviews-oct-22-gift-cards-cleanup-and-reload-summary--overview">Gift Cards 102226</DocLink>.
 
-That is the only thing A, B and C disagree about.
+</Prose>
+    </Callout>
+</Section>
 
-| | **A — Clinic by clinic** | **B — One page per player** | **C — Confirm first** |
-| :-- | :-- | :-- | :-- |
-| After the multi-select | A dates page per clinic | Every clinic stacked on one page | Same as B, for the first player only |
-| Players 2 onward | Step through the same pages | Step through the same pages | **Rows on the summary** — copy, or open in place |
-| Pages for 2 players × 2 clinics | **10** | **6** | **5** |
-| Reads well when | Long date lists, one clinic at a time | Two or three clinics each | The second player is mostly the same as the first |
-| The cost | Step fatigue | A long scroll, totals below the fold | The summary does two jobs at once |
+<Section title="In their words">
+    <Quote cite="Weston">
+        Click on clinics and you’d first be asked how many players. Right off the get-go… and then you collect their information. We figure
+        out who they are… and then you step through it for each person you’re registering for.
+    </Quote>
+    <Quote cite="Weston">
+        What if I want to do the putting lab and the junior golf academy? I want them to do both. So if you could select both — it’s more of
+        like a multi-select.
+    </Quote>
+    <Quote cite="Weston">
+        And then maybe we add a ‘same as Justin’ and it just selects it and skips those steps… but then he actually can’t do Tuesdays
+        because he has baseball, so I’m going to put him on Wednesday.
+    </Quote>
+    <Quote cite="Weston">
+        Then we could have this confirmation screen — you’re registering Justin for these, Weston for these, for this amount. Hit add to
+        cart. And maybe there’s edit buttons.
+    </Quote>
+    <Quote cite="Weston, the question he handed back">
+        And then it would take you to selecting the dates. That’s one question, and I would leave this open to you, because there could be
+        a list this long. So maybe it says, this is for Justin — and then <b>do we do each clinic by itself, or is it like all on this page?</b>
+    </Quote>
+</Section>
 
-**A** is his literal description. **B** is the other answer to his question.
-**C** takes his own shortcut — *"it just skips those steps"* — and removes the
-steps for everybody after the first player.
+<Section title="Three other things he settled">
+    <DocTable
+        columns={["What", "What he said, and what it does here"]}
+        widths={["24%", "76%"]}
+        rows={[
+            [
+                <b>The rail comes back</b>,
+                <>
+                    “I was wrong. If you do have something in the cart, it will show there in the rail… let’s add the rail back then. To keep
+                    it consistent.” It is on every screen here, and has been restored in 102126.
+                </>,
+            ],
+            [
+                <b>It ends at the cart, not the card</b>,
+                <>
+                    “Adding it to the cart and not skipping gives us the most flexibility… is there that 10% where the course comes and
+                    complains because they needed to add a dozen golf balls and now it’s two transactions?”
+                </>,
+            ],
+            [
+                <b>Quantity discounts get called out</b>,
+                <>
+                    “You can set up a discount… if you buy 4, you get them 25% off. All 4 of them.” → “On this confirmation screen we may want
+                    to just call that out — hey, add one more and get 25% off.”
+                </>,
+            ],
+        ]}
+    />
+</Section>
 
-## Run them, don't read them
+<Section title="The three, side by side">
+    <DocTable
+        columns={["", "A — Clinic by clinic", "B — One page per player", "C — Confirm first"]}
+        widths={["19%", "27%", "27%", "27%"]}
+        rows={[
+            [<b>After the multi-select</b>, "A dates page per clinic", "Every clinic stacked on one page", "Same as B, for the first player only"],
+            [
+                <b>Players 2 onward</b>,
+                "Step through the same pages",
+                "Step through the same pages",
+                <>
+                    <b>Rows on the summary</b> — copy, or open in place
+                </>,
+            ],
+            [<b>Pages for 2 players × 2 clinics</b>, <b>10</b>, <b>6</b>, <b>5</b>],
+            [
+                <b>Reads well when</b>,
+                "Long date lists, one clinic at a time",
+                "Two or three clinics each",
+                "The second player is mostly the same as the first",
+            ],
+            [<b>The cost</b>, "Step fatigue", "A long scroll, totals below the fold", "The summary does two jobs at once"],
+        ]}
+    />
+    <div style={{ height: 14 }} />
+    <Prose>
 
-Register **two players**, give the first one two clinics, then watch what each
-version asks you to do for the second:
+**A** is his literal description. **B** is the other answer to his question. **C** takes his own shortcut — _“it just skips those steps”_ — and removes the steps for everybody after the first player.
 
-- **[A — End to end](?path=/story/flows-clinics-102226-option-a-clinic-by-clinic-end-to-end--register-a-family)**
-- **[B — End to end](?path=/story/flows-clinics-102226-option-b-one-page-per-player-end-to-end--register-a-family)**
-- **[C — End to end](?path=/story/flows-clinics-102226-option-c-confirm-first-end-to-end--register-a-family)**
+</Prose>
+</Section>
 
-## Availability is now per player
+<Section title="Run them, don’t read them">
+    <Prose>
 
-102126 asked the party size and greyed any date that could not seat all of
-them. That rule cannot survive a flow where players take *different* dates, so
-it is replaced: **each date's count comes down as players are assigned to it**,
-inside this registration, before anyone reaches the till. Put two of a family
-on a date with two places and the row reads none left.
+Register **two players**, give the first one two clinics, then watch what each version asks you to do for the second:
 
-It is the Oct 20 complaint, kept honest: *"users can fill out full registration
-and only hit the limit at the very end."*
+- **<DocLink to={`${A}-end-to-end--register-a-family`}>A — End to end</DocLink>**
+- **<DocLink to={`${B}-end-to-end--register-a-family`}>B — End to end</DocLink>**
+- **<DocLink to={`${C}-end-to-end--register-a-family`}>C — End to end</DocLink>**
 
-## The cart
+</Prose>
+</Section>
 
-**One line per player per date**, named and dated —
-`Justin — Junior Golf Academy — 10/7/26 10:30 AM`. A discount earned on a
-clinic is spread evenly across that clinic's lines, so every line shows what it
-actually cost. The shipping flow drops three lines reading *Come learn the
-game!* with no dates and no guest on them.
+<Section title="Availability is now per player">
+    <Prose>
 
-## About the numbers
+<DocLink to="reviews-oct-21-clinics-the-party-question-summary--overview">102126</DocLink> asked the party size and greyed any date that could not seat all of them. That rule cannot survive a flow where players take _different_ dates, so it is replaced: **each date’s count comes down as players are assigned to it**, inside this registration, before anyone reaches the till. Put two of a family on a date with two places and the row reads none left.
 
-The availability counts and the twenty-clinic catalogue carry over from
-[102126](?path=/docs/flows-clinics-102126-overview--docs) and are invented
-there. The **discounts are invented too** — three clinics carry a rule, at 4 or
-5 dates for 15–25% off.
+It is the Oct 20 complaint, kept honest: _“users can fill out full registration and only hit the limit at the very end.”_
 
-One thing to correct when it matters: the device configures a discount on the
-**instance**, not the clinic — *"I think you said it on the clinic level. Oh,
-that was the instance."* These versions hang it on the clinic, which is enough
-to show the arithmetic and the nudge but is not where it really lives.
+</Prose>
+</Section>
 
-## Still open
+<Section title="The cart">
+    <Prose>
 
-- **Reload for gift cards** was the other half of the same call, and lives in
-  [Gift Cards 102226](?path=/docs/flows-gift-cards-102226-overview--docs).
-- **Does a player ever need two different clinics on the same date?** Nothing
-  stops it here, and nothing warns about it either.
+**One line per player per date**, named and dated — `Justin — Junior Golf Academy — 10/7/26 10:30 AM`. A discount earned on a clinic is spread evenly across that clinic’s lines, so every line shows what it actually cost. The shipping flow drops three lines reading _Come learn the game!_ with no dates and no guest on them.
+
+</Prose>
+</Section>
+
+<Section title="About the numbers">
+    <Prose>
+
+The availability counts and the twenty-clinic catalogue carry over from <DocLink to="reviews-oct-21-clinics-the-party-question-summary--overview">102126</DocLink> and are invented there. The **discounts are invented too** — three clinics carry a rule, at 4 or 5 dates for 15–25% off.
+
+One thing to correct when it matters: the device configures a discount on the **instance**, not the clinic — _“I think you said it on the clinic level. Oh, that was the instance.”_ These versions hang it on the clinic, which is enough to show the arithmetic and the nudge but is not where it really lives.
+
+</Prose>
+</Section>
+
+</DocPage>

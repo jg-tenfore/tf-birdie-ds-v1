@@ -24,11 +24,12 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * Note on **Menubar**: MUI documents one, but it is a Base UI recipe rather than
  * a component in `@mui/material`, and a desktop-style menubar is the wrong shape
  * for a POS anyway — it hides everything behind a two-level hover interaction
- * that a finger can't perform. Birdie uses the nav rail for destinations and
+ * that a finger can't perform. Birdie uses the flyout drawer for destinations and
  * this overflow Menu for secondary actions instead.
  */
 const meta = {
-    title: "Components/Navigation/Menu",
+    title: "Design System/Components/Navigation/Menu",
+    tags: ["autodocs"],
     component: Menu,
     parameters: { layout: "padded" },
     args: { open: false },

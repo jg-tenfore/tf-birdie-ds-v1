@@ -19,7 +19,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * place on long or unbounded lists (staff roster, tax class, discount reason).
  */
 const meta = {
-    title: "Components/Forms/Select",
+    title: "Design System/Components/Forms/Select",
+    tags: ["autodocs"],
     component: Select,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Select>;

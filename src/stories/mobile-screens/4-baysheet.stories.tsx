@@ -21,7 +21,7 @@ import { MobileBaySheet, MobileNewReservation } from "@/components/mobile/screen
  * to do with.
  */
 const meta = {
-    title: "Mobile Screens/4-baysheet",
+    title: "Prototypes/Mobile/Bay Sheet/Bay bookings",
     parameters: { layout: "fullscreen", replica: true },
     /**
      * Portrait, only here.

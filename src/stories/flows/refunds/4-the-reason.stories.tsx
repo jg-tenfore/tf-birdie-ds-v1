@@ -30,7 +30,7 @@ import { proShopOrder } from "@/components/concepts/refunds/refund-data";
  * type.
  */
 const meta = {
-    title: "Flows/Refunds/4 — The reason",
+    title: "Prototypes/Flows/Refunds/4 — The reason",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

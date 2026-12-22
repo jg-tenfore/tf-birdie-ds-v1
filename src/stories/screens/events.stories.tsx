@@ -20,7 +20,7 @@ import { EventCategoryGrid, EventOrderLineRow, eventOrderLines } from "@/compone
  * only app-bar affordance is the overflow menu.
  */
 const meta = {
-    title: "App Screens/15-events",
+    title: "Prototypes/Tablet/Events/Events & charges",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -32,6 +32,7 @@ type Story = StoryObj<typeof meta>;
  * at all — the list scrolls to the bottom edge of the screen.
  */
 export const EventList: Story = {
+    name: "Event list",
     render: () => (
         <AppShell title="Events" active="events" accountLabel="" showLogOut={false} showOverflow>
             <EventsList rows={eventRows} />
@@ -48,6 +49,7 @@ export const EventList: Story = {
  * rather than PAY, because an event tab is settled in instalments.
  */
 export const EventOrder: Story = {
+    name: "Event order",
     render: () => (
         <AppShell
             title="1 Trevor Event Test"

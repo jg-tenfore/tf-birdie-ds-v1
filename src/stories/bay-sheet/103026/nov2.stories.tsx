@@ -18,7 +18,7 @@ import ReplayIcon from "@mui/icons-material/Replay";
  * which are waiting on an answer.
  */
 const meta = {
-    title: "Cody to Review/Nov 2 — Bay Sheet",
+    title: "Reviews/Nov 2 – Bay sheet for Cody/Screens",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

@@ -10,7 +10,7 @@ import { MobileProShop } from "@/components/mobile/screens/mobile-pro-shop";
  * bottom-nav destination; POP moves into the overflow, still red.
  */
 const meta = {
-    title: "Mobile Screens/1-proshop",
+    title: "Prototypes/Mobile/Pro Shop/Register & order",
     parameters: { layout: "fullscreen", replica: true },
     /**
      * Portrait, only here.

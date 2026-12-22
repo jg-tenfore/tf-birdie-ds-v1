@@ -39,7 +39,7 @@ import { chickenWingsOrder, proShopOrder, type TransactionOrder } from "@/compon
  * screen responds as the device does.
  */
 const meta = {
-    title: "Flows/Refunds/3 — Create a refund",
+    title: "Prototypes/Flows/Refunds/3 — Create a refund",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

@@ -4,7 +4,7 @@ import Typography from "@mui/material/Typography";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { breakpoints, devices, layout, spacingUnit } from "@/theme/tokens";
-import { Card, DocPage, DocSection, Token } from "../shared/doc-shell";
+import { Card, DocSection, Sheet, Token } from "../shared/doc-shell";
 
 /**
  * Spacing and the landscape frame.
@@ -13,7 +13,8 @@ import { Card, DocPage, DocSection, Token } from "../shared/doc-shell";
  * here exists to keep chrome cheap and give the working canvas the rest.
  */
 const meta = {
-    title: "Foundations/Spacing & Layout",
+    title: "Design System/Styles/Spacing",
+    tags: ["autodocs"],
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -24,7 +25,7 @@ const steps = [0.5, 1, 1.5, 2, 3, 4, 5, 6, 8];
 
 export const Spacing: Story = {
     render: () => (
-        <DocPage title="Spacing & Layout" intro="An 8px grid, a fixed landscape frame, and a hard rule that the page itself never scrolls.">
+        <Sheet>
             <DocSection
                 title="The 8px grid"
                 note={`theme.spacing(n) multiplies ${spacingUnit}px. Staying on the grid is what makes tiles line up across the product grid, the cart panel, and the action bar — three panels authored by three different people.`}
@@ -46,7 +47,7 @@ export const Spacing: Story = {
 
             <DocSection
                 title="The landscape frame"
-                note={`App bar (${layout.appBarHeight}) + action bar (${layout.actionBarHeight}) = ${layout.appBarHeight + layout.actionBarHeight}px of chrome, leaving ${800 - layout.appBarHeight - layout.actionBarHeight}px of canvas on a 1280×800 device. Every pixel of chrome is taken from the work.`}
+                note={`App bar (${layout.appBarHeight}) + action bar (${layout.actionBarHeight}) = ${layout.appBarHeight + layout.actionBarHeight}px of chrome, leaving ${800 - layout.appBarHeight - layout.actionBarHeight}px of canvas on a 1280×800 device. Every pixel of chrome is taken from the work. As in the shipping app (app-shell.tsx): the order panel sits on the left and the menu is a flyout drawer from the app bar, not a rail. layout.navRailWidth is left over from the removed rail layout.`}
             >
                 <Box
                     sx={{
@@ -77,27 +78,14 @@ export const Spacing: Story = {
                     <Box
                         sx={{
                             display: "grid",
-                            gridTemplateColumns: `${(layout.navRailWidth / 1280) * 100}% 1fr ${(layout.orderPanelWidth / 1280) * 100}%`,
+                            gridTemplateColumns: `${(layout.orderPanelWidth / 1280) * 100}% 1fr`,
                             minHeight: 0,
                         }}
                     >
                         <Box
                             sx={{
-                                bgcolor: "action.selected",
-                                display: "grid",
-                                placeItems: "center",
-                                fontSize: 10,
-                                textAlign: "center",
-                                p: 0.5,
-                            }}
-                        >
-                            Nav rail {layout.navRailWidth}
-                        </Box>
-                        <Box sx={{ display: "grid", placeItems: "center", fontSize: 12, color: "text.secondary" }}>Working canvas</Box>
-                        <Box
-                            sx={{
                                 bgcolor: "action.hover",
-                                borderLeft: "1px solid",
+                                borderRight: "1px solid",
                                 borderColor: "divider",
                                 display: "grid",
                                 placeItems: "center",
@@ -108,6 +96,7 @@ export const Spacing: Story = {
                         >
                             Order panel {layout.orderPanelWidth}
                         </Box>
+                        <Box sx={{ display: "grid", placeItems: "center", fontSize: 12, color: "text.secondary" }}>Working canvas</Box>
                     </Box>
                     <Box
                         sx={{
@@ -185,6 +174,6 @@ export const Spacing: Story = {
                     ))}
                 </Stack>
             </DocSection>
-        </DocPage>
+        </Sheet>
     ),
 };

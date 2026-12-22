@@ -26,7 +26,7 @@ import { detailFoursome } from "@/components/screens/tee-sheet/tee-sheet-data";
  * Tapping Raincheck opens **Create raincheck**.
  */
 const meta = {
-    title: "Flows/Rainchecks/1 — Booking with a raincheck",
+    title: "Prototypes/Flows/Rainchecks/1 — Booking with a raincheck",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -34,5 +34,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    name: "The paid player’s row",
     render: () => <TeeTimeDetailScreen detail={detailFoursome} />,
 };

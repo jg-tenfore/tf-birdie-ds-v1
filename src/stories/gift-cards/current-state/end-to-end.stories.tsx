@@ -31,7 +31,7 @@ import { GiftCardJourney } from "@/components/concepts/gift-cards/gift-card-jour
  * no recipient on it, SubTotal and Grand Total both $200.00.
  */
 const meta = {
-    title: "Flows/Gift Cards/Current state/End to end",
+    title: "Prototypes/Flows/Gift Cards/End to end",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

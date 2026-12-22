@@ -36,7 +36,7 @@ import { OptionA, canAdvanceA, nextLabelA, stepCountA, titleA } from "@/componen
  * comes and complains because they needed to add a dozen golf balls?"*
  */
 const meta = {
-    title: "Flows/Clinics/102226/Option A — Clinic by clinic/End to end",
+    title: "Reviews/Oct 22 – Clinics, one registration/Option A — Clinic by clinic/End to end",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

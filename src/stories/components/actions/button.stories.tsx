@@ -16,8 +16,9 @@ import { touchTarget } from "@/theme/tokens";
  * is 56dp rather than 36px.
  */
 const meta = {
-    title: "Components/Actions/Button",
+    title: "Design System/Components/Actions/Button",
     component: Button,
+    tags: ["autodocs"],
     parameters: { layout: "centered" },
     argTypes: {
         variant: { control: "inline-radio", options: ["contained", "outlined", "text"] },

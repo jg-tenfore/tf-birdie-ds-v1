@@ -33,7 +33,7 @@ import { rainchecks, searchRainchecks } from "@/data/rainchecks";
  * they chose, with nothing to say which one wins.
  */
 const meta = {
-    title: "Flows/Rainchecks/4 — Redeem at the register",
+    title: "Prototypes/Flows/Rainchecks/4 — Redeem at the register",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

@@ -1,19 +1,25 @@
 import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
 import Paper from "@mui/material/Paper";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { motion, radius } from "@/theme/tokens";
-import { DocPage, DocSection, Grid, Token } from "../shared/doc-shell";
+import { radius } from "@/theme/tokens";
+import { DocSection, Grid, Sheet, Token } from "../shared/doc-shell";
 
 /**
- * Shape and depth. Radii run larger than a desktop system because at arm's
- * length a 4px corner reads as a hard edge; depth runs shallower because the
- * POS is a flat, panel-based layout where heavy shadows just add noise.
+ * Design System › Styles › Radius.
+ *
+ * Radii run larger than a desktop system because at arm's length a 4px corner reads as a hard
+ * edge, and a softer tile reads as one thing to press. Elevation and motion moved to Effect
+ * Styles (effect-styles.stories.tsx) on Dec 22. The write-up is
+ * `src/stories/design-system/ds-docs/content/design-system-styles-radius.tsx`.
  */
 const meta = {
-    title: "Foundations/Radius & Elevation",
+    title: "Design System/Styles/Radius",
+    tags: ["autodocs"],
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -22,24 +28,21 @@ type Story = StoryObj<typeof meta>;
 
 const radiusUsage: Record<keyof typeof radius, string> = {
     none: "Full-bleed panels, table cells",
-    sm: "Chips, badges, inline tags",
-    md: "Buttons, inputs, menu items",
+    sm: "Chips, badges, tooltips",
+    md: "Buttons, inputs, menu items, alerts",
     lg: "Cards, product tiles",
     xl: "Dialogs, bottom sheets",
-    pill: "Filter pills, status pills, avatars",
+    pill: "Filter pills, status dots, avatars",
 };
 
 export const Shape: Story = {
     render: () => (
-        <DocPage
-            title="Radius & Elevation"
-            intro="Softer corners than a desktop system, flatter surfaces, and motion fast enough to disappear."
-        >
+        <Sheet>
             <DocSection
-                title="Radius"
-                note="Larger radii read as discrete, tappable objects at arm's length — which is exactly what a POS tile needs to be."
+                title="The scale"
+                note="Six steps. Larger radii read as discrete, tappable objects at arm's length, which is exactly what a POS tile needs to be. theme.shape.borderRadius is radius.md (10)."
             >
-                <Grid min={180}>
+                <Grid min={160}>
                     {(Object.keys(radius) as (keyof typeof radius)[]).map((key) => (
                         <Stack key={key} spacing={1}>
                             <Box
@@ -65,57 +68,43 @@ export const Shape: Story = {
             </DocSection>
 
             <DocSection
-                title="Elevation"
-                note="Cards default to elevation 0 with a 1px border — on a dense POS screen, a dozen drop shadows read as visual static. Reserve real elevation for things that genuinely float above the canvas: menus, dialogs, snackbars."
+                title="On the things that carry it"
+                note="The theme sets each of these, so a screen gets the right corner by using the component. Nested corners step down: a 14px card holds 10px buttons."
             >
-                <Grid min={200}>
-                    {[0, 1, 2, 4, 8, 16].map((level) => (
-                        <Stack key={level} spacing={1}>
-                            <Paper
-                                elevation={level}
-                                sx={{
-                                    height: 88,
-                                    display: "grid",
-                                    placeItems: "center",
-                                    borderRadius: 2,
-                                    border: level === 0 ? "1px solid" : "none",
-                                    borderColor: "divider",
-                                }}
-                            >
-                                <Typography variant="subtitle2">{level}</Typography>
-                            </Paper>
-                            <Typography variant="caption" sx={{ color: "text.secondary" }}>
-                                {level === 0
-                                    ? "Cards, panels (default)"
-                                    : level <= 2
-                                      ? "Raised rows, sticky headers"
-                                      : level <= 8
-                                        ? "Menus, popovers"
-                                        : "Dialogs, sheets"}
+                <Grid min={220}>
+                    <Stack spacing={1.5}>
+                        <Box sx={{ display: "flex", gap: 1, alignItems: "center", minHeight: 72 }}>
+                            <Chip label="Paid" color="success" />
+                            <Chip label="Held" variant="outlined" />
+                        </Box>
+                        <Token>radius.sm · 6 · MuiChip, MuiTooltip</Token>
+                    </Stack>
+                    <Stack spacing={1.5}>
+                        <Box sx={{ display: "flex", gap: 1, alignItems: "center", minHeight: 72 }}>
+                            <Button>Charge $48.00</Button>
+                        </Box>
+                        <Token>radius.md · 10 · MuiButton, MuiOutlinedInput, MuiAlert</Token>
+                    </Stack>
+                    <Stack spacing={1.5}>
+                        <Paper variant="outlined" sx={{ borderRadius: `${radius.lg}px`, p: 2, minHeight: 72 }}>
+                            <Typography variant="subtitle2">Range bucket, large</Typography>
+                            <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                                $12.00
                             </Typography>
-                        </Stack>
-                    ))}
+                        </Paper>
+                        <Token>radius.lg · 14 · MuiCard</Token>
+                    </Stack>
+                    <Stack spacing={1.5}>
+                        <Paper elevation={8} sx={{ borderRadius: `${radius.xl}px`, p: 2, minHeight: 72 }}>
+                            <Typography variant="subtitle2">Void this ticket?</Typography>
+                            <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                                4 items, $86.50
+                            </Typography>
+                        </Paper>
+                        <Token>radius.xl · 20 · MuiDialog paper</Token>
+                    </Stack>
                 </Grid>
             </DocSection>
-
-            <DocSection
-                title="Motion"
-                note="An operator repeats the same interaction hundreds of times a shift. Above roughly 200ms, a transition stops reading as polish and starts reading as lag."
-            >
-                <Stack spacing={1}>
-                    {Object.entries(motion).map(([key, ms]) => (
-                        <Stack key={key} direction="row" spacing={2} sx={{ alignItems: "center" }}>
-                            <Box sx={{ minWidth: 160 }}>
-                                <Token>motion.{key}</Token>
-                            </Box>
-                            <Box sx={{ width: ms, height: 12, bgcolor: "primary.main", borderRadius: 999 }} />
-                            <Typography variant="caption" sx={{ color: "text.secondary" }}>
-                                {ms}ms
-                            </Typography>
-                        </Stack>
-                    ))}
-                </Stack>
-            </DocSection>
-        </DocPage>
+        </Sheet>
     ),
 };

@@ -16,7 +16,7 @@ import { customers } from "@/data/crm";
  * screen that can actually be read.
  */
 const meta = {
-    title: "Mobile Screens/11-customerSearch",
+    title: "Prototypes/Mobile/Customer Search/Search & profile",
     parameters: { layout: "fullscreen", replica: true },
     /**
      * Portrait, only here.
@@ -89,11 +89,14 @@ export const CustomerProfile: Story = { name: "Customer profile", render: () => 
  * This matters more on a phone than on the tablet — a closed section is most of
  * what you ever see, so the summary on the bar is doing nearly all the work.
  */
-export const Collapsed: Story = { name: "Sections collapsed", render: () => <MobileCustomerProfile startCollapsed /> };
+export const Collapsed: Story = { name: "Customer profile — sections collapsed", render: () => <MobileCustomerProfile startCollapsed /> };
 
 /**
  * A customer who is actually playing. Rounds on the sheet lead the section with
  * their live status — Paid, Checked in, Booked — and carry the same reservation
  * ids the tee sheet prints.
  */
-export const OnTheSheet: Story = { name: "On the sheet today", render: () => <MobileCustomerProfile customer={randy} /> };
+export const OnTheSheet: Story = {
+    name: "Customer profile — on the sheet today",
+    render: () => <MobileCustomerProfile customer={randy} />,
+};

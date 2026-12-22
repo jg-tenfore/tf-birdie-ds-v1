@@ -18,7 +18,7 @@ import { CounterMomentFlow } from "@/components/concepts/rainchecks/counter-mome
  * line that costs the money, and it belongs next to the pane that produces it.
  */
 const meta = {
-    title: "Flows/Rainchecks/Aug 24/4 — Start to finish",
+    title: "Reviews/Aug 24 – The raincheck nobody can find/4 — Start to finish",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

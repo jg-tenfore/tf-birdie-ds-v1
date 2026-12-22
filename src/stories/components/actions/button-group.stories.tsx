@@ -13,7 +13,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * anything destructive — Void and Refund never share a group.
  */
 const meta = {
-    title: "Components/Actions/Button Group",
+    title: "Design System/Components/Actions/Button Group",
+    tags: ["autodocs"],
     component: ButtonGroup,
     parameters: { layout: "padded" },
 } satisfies Meta<typeof ButtonGroup>;

@@ -1,0 +1,130 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { Banner, Callout, DocButton, DocLink, DocPage, Grid, NavCard, Pill, ScreenCard, Section, screen } from "../docs-kit/docs-kit";
+
+<Meta title="Archive/About the archive" />
+
+export const R3 = "archive-rainchecks-record-and-register-3-the-credit-on-the-record";
+export const R4 = "archive-rainchecks-record-and-register-4-redeem-at-the-register";
+export const TENDER = "reviews-aug-31-rainchecks-the-chosen-solution-1-the-rain-tender";
+
+<DocPage>
+
+<Banner
+    eyebrow="Archive"
+    title="What Birdie has moved on from, kept so the history stays readable."
+    pills={
+        <>
+            <Pill>2 folders</Pill>
+            <Pill>10 stories, 1 docs page</Pill>
+            <Pill>Starts collapsed</Pill>
+            <Pill tone="amber">Not the current design</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to="start-here-overview--overview">Back to the Overview</DocButton>
+            <DocButton variant="secondary" to="reviews-aug-31-rainchecks-the-chosen-solution-summary--overview">
+                What replaced it
+            </DocButton>
+        </>
+    }
+>
+    Work a later round replaced, and one page that is a tool rather than a design. Nothing here needs a review, and nothing here should be
+    built from: for the current design, see <strong>Prototypes</strong> and the dated folders under <strong>Reviews</strong>. It stays so
+    the reasoning behind today’s screens is one click away, and so links shared at the time still open.
+</Banner>
+
+<Section title="What’s in it" intro="Two folders, each with what it was and what replaced it.">
+    <Grid cols={2}>
+        <NavCard eyebrow="Aug 14–21, 2026 · 10 stories" title="Rainchecks, record and register" to={`${R3}--default`} cta="Open it">
+            The first concept pass at rainchecks outside the issue screen. <b>3 — The credit on the record</b>: the customer profile, with
+            credit rows that open to the round, the money, every draw against it and a void. <b>4 — Redeem at the register</b>: a RAIN pane
+            that opens on the cart’s customer, keeps used credits on screen under Already used, and searches other accounts full screen.
+            <span style={{ display: "block", marginTop: 8 }}>
+                Replaced by the Aug 24 options and the <DocLink to="reviews-aug-31-rainchecks-the-chosen-solution-summary--overview">Aug 31
+                chosen solution</DocLink>: the RAIN tender with Available and History tabs.
+            </span>
+        </NavCard>
+        <NavCard eyebrow="Docs kit · 1 docs page" title="Docs kit gallery" to="archive-docs-kit-gallery--overview" cta="Open it">
+            Every block of the docs kit once — banners, heroes, tables, callouts, timelines, screen thumbnails and prototype links. A smoke
+            page for <b>src/stories/docs-kit</b>: if a block there looks wrong, every page built on the kit looks wrong.
+            <span style={{ display: "block", marginTop: 8 }}>Not a page to send anyone to. It lives here so it stays out of the way of the design.</span>
+        </NavCard>
+    </Grid>
+</Section>
+
+<Section title="Then and now" intro="The archived register beside the tender that replaced it, and the record that is still the reference.">
+    <Grid cols={2}>
+        <ScreenCard
+            src={screen(`${R4}--default`)}
+            eyebrow="Archive · Aug 2026"
+            title="4 — Redeem at the register"
+            lookAt="it opens on the cart’s customer and lists used credits under Already used — ideas the chosen tender kept."
+            links={[
+                { label: "Open the story", to: `${R4}--default` },
+                { label: "Every credit already used", to: `${R4}--all-spent` },
+            ]}
+        >
+            The tender already knows whose ticket this is, and says whether a credit clears it before you commit.
+        </ScreenCard>
+        <ScreenCard
+            src={screen(`${TENDER}--available-empty`)}
+            eyebrow="Reviews · Aug 31, 2026"
+            title="1 — The RAIN tender, chosen"
+            lookAt="Available is never an empty pane: it says what happened to the credits and hands off to History."
+            links={[
+                { label: "Open the story", to: `${TENDER}--available-empty` },
+                { label: "Aug 31 Summary", to: "reviews-aug-31-rainchecks-the-chosen-solution-summary--overview" },
+            ]}
+        >
+            Option B from Aug 24: Available and History as sibling tabs, with a count badge.
+        </ScreenCard>
+        <ScreenCard
+            src={screen(`${R3}--default`)}
+            eyebrow="Archive · Aug 2026"
+            title="3 — The credit on the record"
+            lookAt="tap a credit: it opens in full, with the void two taps away."
+            links={[
+                { label: "Open the story", to: `${R3}--default` },
+                { label: "Details only, no void", to: `${R3}--read-only` },
+            ]}
+        >
+            Still the reference for <i>what does this person have?</i> — the Aug 24 and Aug 31 Summaries both point here for the customer
+            record.
+        </ScreenCard>
+        <NavCard
+            eyebrow="Why the record stays linked"
+            title="Weston’s first proposal already existed"
+            to="reviews-aug-24-the-raincheck-nobody-can-find-summary--overview"
+            cta="Read the Aug 24 Summary"
+        >
+            Aug 24 noted that rainchecks on Customer Lookup, current plus expired, were already built here — the record splits money owed from
+            money lapsed and opens a credit with every redemption on it. The listing and the record are not duplicates: the record assumes
+            you have identified the customer.
+        </NavCard>
+    </Grid>
+</Section>
+
+<Section title="Why keep it">
+    <Grid cols={3}>
+        <NavCard eyebrow="1" title="The reasoning stays visible">
+            When someone asks why the RAIN tender works the way it does, the version before it is one click away, still clickable.
+        </NavCard>
+        <NavCard eyebrow="2" title="Old links still open">
+            The Dec 22 regroup moved these stories here from Flows › Rainchecks › Record & register; old links redirect, so a link pasted
+            into Slack or Linear at the time opens the same thing.
+        </NavCard>
+        <NavCard eyebrow="3" title="It stays out of the way">
+            The folder sits last in the sidebar and starts collapsed. Superseded work moves here rather than being deleted.
+        </NavCard>
+    </Grid>
+    <div style={{ height: 16 }} />
+    <Callout title="Not to be confused with:">
+        <b>Prototypes › Flows › Rainchecks</b>, which has its own 3 — The credit on the record and 4 — Redeem at the register. Those walk
+        the shipping screens as a journey. <DocLink to="prototypes-flows-rainchecks-1-booking-with-a-raincheck--default">Open the
+        flow</DocLink>
+    </Callout>
+</Section>
+
+</DocPage>

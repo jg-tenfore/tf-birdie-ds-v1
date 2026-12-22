@@ -28,7 +28,7 @@ import {
  * authorisation; ask later and the sale has to be voided and re-run.
  */
 const meta = {
-    title: "Mobile Screens/Tipping",
+    title: "Prototypes/Mobile/Checkout/Tipping",
     parameters: { layout: "fullscreen", replica: true },
     globals: { viewport: { value: "mobile", isRotated: false } },
 } satisfies Meta;

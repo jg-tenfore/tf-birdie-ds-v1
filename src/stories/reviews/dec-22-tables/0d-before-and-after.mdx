@@ -1,0 +1,117 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { Banner, Callout, DocButton, DocLink, DocPage, DocTable, Pill, Section, StatusPill } from "../../docs-kit/docs-kit";
+import { ChangeCards } from "../change-cards";
+import { ShotGrid } from "../review-parts";
+import { AREAS, CHANGES, STATUS, count } from "./changes";
+
+<Meta title="Reviews/Dec 22 – Tables for Birdie V1/Before and after" />
+
+export const G = "reviews-dec-22-tables-for-birdie-v1";
+export const CHART = "prototypes-tablet-table-chart-floor-plan-editor";
+
+<DocPage>
+
+<Banner
+    eyebrow="Review · Dec 22, 2026"
+    title="Before and after"
+    pills={
+        <>
+            <Pill tone="brand">{CHANGES.length} changes</Pill>
+            <Pill>{AREAS.length} areas</Pill>
+            <Pill>{count("in")} in scope for Jan 22</Pill>
+            <Pill tone="amber">{count("confirm")} need confirming with Matt</Pill>
+            <Pill>Dec 22 call · Matt</Pill>
+            <Pill>Dec 22 call · Weston</Pill>
+            <Pill>Justin · Dec 22</Pill>
+            <Pill>Design proposal</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to={`${G}-summary--overview`}>Summary</DocButton>
+            <DocLink to={`${G}-v2-and-v1-scope--overview`}>V2 and V1 scope</DocLink>
+            <DocLink to={`${G}-checklist-for-matt--overview`}>Checklist for Matt</DocLink>
+        </>
+    }
+>
+    <b>From a pile of boxes to a laid-out room, one change at a time.</b> Each card puts Birdie V1 as it is today beside what is proposed, and says where the change came from, why, and who decided what. The before screens are the prototype stories as they stand. None of them is changed by this review. The after screens are mockups on V1’s own header and bottom row.
+</Banner>
+
+<Section title="The move, in three screens" intro="Where V1 is, what it already has, and where the live floor goes.">
+    <ShotGrid
+        shots={[
+            {
+                id: `${CHART}--detached-tables`,
+                eyebrow: "Today",
+                title: "[Detached Tables]",
+                caption: "Orders as boxes, dropped where they landed. The Tables screen shows the same pile.",
+            },
+            {
+                id: `${CHART}--laid-out`,
+                eyebrow: "Already in Table Chart",
+                title: "Laid out",
+                caption: "A room on a grid, with shapes, seats and a panel on the right. The starting point for everything here.",
+            },
+            {
+                id: `${G}-1-tables-that-say-something--step-two`,
+                eyebrow: "Proposed",
+                title: "The live floor",
+                caption: "The same room on the Tables screen, with each table saying what its open order knows.",
+                badge: "After",
+            },
+        ]}
+    />
+</Section>
+
+<Section title="How to read a card">
+    <DocTable
+        columns={["On the card", "What it means"]}
+        widths={["30%", "70%"]}
+        rows={[
+            [
+                "The source, beside the number",
+                "Who the change came from. Matt and Weston are named only for what they said on the Dec 22 call. Justin’s notes are from the same day. Everything else says Design proposal.",
+            ],
+            [
+                <StatusPill key="in" tone={STATUS.in.tone}>
+                    {STATUS.in.label}
+                </StatusPill>,
+                "Uses only what an open order or a saved room already carries, and was asked for or agreed on the call.",
+            ],
+            [
+                <StatusPill key="c" tone={STATUS.confirm.tone}>
+                    {STATUS.confirm.label}
+                </StatusPill>,
+                "Looks reachable with one flag or one field, but did not come up on the call. Drawn so it can get a yes or a no.",
+            ],
+            [
+                <StatusPill key="d" tone={STATUS.data.tone}>
+                    {STATUS.data.label}
+                </StatusPill>,
+                "Leans on reservation or seating data. Matt said V1 does not have it, so it is not in the Jan 22 set.",
+            ],
+            [
+                <StatusPill key="l" tone={STATUS.later.tone}>
+                    {STATUS.later.label}
+                </StatusPill>,
+                "A flow of its own. Drawn to show where the path goes next.",
+            ],
+            [
+                "Decisions, and the line under each",
+                "What was decided and by whom. Where nobody has decided, the line says Open and names who it is for.",
+            ],
+        ]}
+    />
+</Section>
+
+<Section title="The changes" intro="Grouped by area. Click a screen to open its story.">
+    <ChangeCards changes={CHANGES} areas={AREAS} />
+</Section>
+
+<Callout tone="amber" title="Not yet reviewed.">
+    Matt has not seen these screens. The status on each card is the design’s reading of the Dec 22 call, and it is his to correct. The short
+    version for him is the <DocLink to={`${G}-checklist-for-matt--overview`}>checklist</DocLink>. Nothing here has been posted to Linear.
+</Callout>
+
+</DocPage>

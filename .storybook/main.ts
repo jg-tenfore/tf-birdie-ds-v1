@@ -31,9 +31,29 @@ const config: StorybookConfig = {
         { from: "../store/images", to: "/store-images" },
         // Profile photos for the attached-customer chip on the mobile screens.
         { from: "../avatars", to: "/avatars" },
+        // The sidebar's TenFore logo, `legacy-redirects.js` (old ids from before
+        // the Dec 22 regroup → their new pages, loaded by manager-head.html and
+        // preview-head.html), and `docs/`: the docs pages' art and screenshots,
+        // served at `/docs` so MDX can use relative `docs/x.webp` URLs that hold
+        // locally and under the Pages base. Same layout as tf-birdie-ds-v2.
+        "./static",
     ],
 
+    // The autodocs tab reads "Overview", not "Docs" (matches tf-birdie-ds-v2).
+    docs: { defaultName: "Overview" },
+
+    // Storybook's onboarding checklist and "what's new" toasts push the docs
+    // down the sidebar; this Storybook is for reviewing Birdie.
+    core: { disableWhatsNewNotifications: true },
+    features: { sidebarOnboardingChecklist: false, menuOnboardingChecklist: false },
+
     viteFinal: async (viteConfig, { configType }) => {
+        // Agent worktrees (.claude/) and the assembled site (dist/) would
+        // otherwise be watched, and every agent save reloads the docs.
+        viteConfig.server = {
+            ...viteConfig.server,
+            watch: { ...viteConfig.server?.watch, ignored: ["**/.claude/**", "**/dist/**"] },
+        };
         viteConfig.resolve = {
             ...viteConfig.resolve,
             alias: { ...viteConfig.resolve?.alias, "@": resolve(here, "../src") },

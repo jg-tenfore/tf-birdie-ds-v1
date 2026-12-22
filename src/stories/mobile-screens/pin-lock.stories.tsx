@@ -20,7 +20,7 @@ import { MobilePin } from "@/components/mobile/screens/mobile-pin";
  * should not look like two different products.
  */
 const meta = {
-    title: "Mobile Screens/PIN lock",
+    title: "Prototypes/Mobile/Sign-in/PIN lock",
     parameters: { layout: "fullscreen", replica: true },
     globals: { viewport: { value: "mobile", isRotated: false } },
 } satisfies Meta;

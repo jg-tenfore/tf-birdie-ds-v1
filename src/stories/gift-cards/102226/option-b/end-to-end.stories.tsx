@@ -27,7 +27,7 @@ import { OptionBFlow, saveLabelB, titleB } from "@/components/concepts/gift-card
  * the thing nobody knows yet, because the feature does not exist.
  */
 const meta = {
-    title: "Flows/Gift Cards/102226/Option B — Two paths/End to end",
+    title: "Reviews/Oct 22 – Gift cards, cleanup and reload/Option B — Two paths/End to end",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

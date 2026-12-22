@@ -21,8 +21,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * action bar — visible without covering the Charge button.
  */
 const meta = {
-    title: "Components/Feedback & Status/Snackbar",
+    title: "Design System/Components/Feedback & Status/Snackbar",
     component: Snackbar,
+    tags: ["autodocs"],
     parameters: { layout: "padded" },
     args: { open: true },
 } satisfies Meta<typeof Snackbar>;
@@ -32,6 +33,8 @@ type Story = StoryObj<typeof meta>;
 
 export const WithUndo: Story = {
     name: "With undo",
+    // Opens on load and portals to the bottom of the window: keep it in its own frame on the docs page.
+    parameters: { docs: { story: { inline: false, iframeHeight: 280 } } },
     render: function Render() {
         const [open, setOpen] = useState(true);
 
@@ -88,6 +91,7 @@ export const Severities: Story = {
 };
 
 export const Persistent: Story = {
+    parameters: { docs: { story: { inline: false, iframeHeight: 280 } } },
     render: function Render() {
         const [open, setOpen] = useState(true);
 

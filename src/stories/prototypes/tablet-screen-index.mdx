@@ -1,0 +1,39 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { Banner, Callout, DocButton, DocLink, DocPage, Section, tabletPrototype } from "../docs-kit/docs-kit";
+import { AreaPills, AreaSections, KeyScreens, areaCountOf, countOf } from "./screen-index";
+
+<Meta title="Prototypes/Tablet/Screen index" />
+
+<DocPage>
+
+<Banner
+    eyebrow="Prototypes · Tablet"
+    title="Screen index"
+    pills={<AreaPills app="tablet" />}
+    actions={
+        <>
+            <DocButton href={tabletPrototype("#/proshop")}>Open the tablet prototype</DocButton>
+            <DocLink to="prototypes-mobile-screen-index--overview">The same index on the phone</DocLink>
+        </>
+    }
+>
+    Birdie V1 on the 1280×800 counter terminal, as it ships today: {countOf("tablet")} in {areaCountOf("tablet")}, in the order of the app’s
+    own drawer, with Checkout and Sign-in last. These are replicas of the shipping app, drawn in its own theme and not improved. Each card
+    opens its story here, and its route opens the same screen in the V1 tablet prototype.
+</Banner>
+
+<Section title="Key states" intro="The screens most reviews start from. Each opens its story.">
+    <KeyScreens app="tablet" />
+</Section>
+
+<Section title="Opening a route">
+    <Callout title="A deep link starts at the PIN pad">
+        A route opened in a fresh tab lands on sign-in first: type any four digits (1234 works). After sign-in the app goes to Pro Shop, not
+        to the link, so click the route again in that same tab. Sign-in’s other screens (log in, sign up, forgot password, verification) are
+        not in the prototype; the prototype starts at the PIN pad.
+    </Callout>
+</Section>
+
+<AreaSections app="tablet" />
+
+</DocPage>

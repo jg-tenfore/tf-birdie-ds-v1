@@ -12,7 +12,7 @@ import { MobileCreateReservation, MobileReservationsDay, reservationsDay } from 
  * survives both, because *which day* is the one thing this screen is about.
  */
 const meta = {
-    title: "Mobile Screens/8-reservations",
+    title: "Prototypes/Mobile/Reservations/Table reservations",
     parameters: { layout: "fullscreen", replica: true },
     globals: { viewport: { value: "mobile", isRotated: false } },
 } satisfies Meta;
@@ -41,6 +41,7 @@ type Story = StoryObj<typeof meta>;
  * would be a quarter of the 725dp available.
  */
 export const DayList: Story = {
+    name: "Day list",
     render: () => <MobileReservationsDay />,
 };
 
@@ -80,5 +81,6 @@ export const DayListBooked: Story = {
  * `SAVE RESERVATION` takes the full width; `BACK` is the app bar's arrow.
  */
 export const CreateReservation: Story = {
+    name: "Create reservation",
     render: () => <MobileCreateReservation />,
 };

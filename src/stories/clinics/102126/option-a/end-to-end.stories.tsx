@@ -35,7 +35,7 @@ import { ClinicBookingA, openLabelsA } from "@/components/concepts/clinics/10212
  * were picked; a counter reading that order cannot tell what was sold.
  */
 const meta = {
-    title: "Flows/Clinics/102126/Option A — One at a time/End to end",
+    title: "Reviews/Oct 21 – Clinics, the party question/Option A — One at a time/End to end",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

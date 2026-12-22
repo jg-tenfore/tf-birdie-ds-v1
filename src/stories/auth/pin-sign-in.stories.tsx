@@ -17,7 +17,7 @@ import { appColors, appRadius } from "@/theme/app-replica-tokens";
  * on the Android soft keyboard.
  */
 const meta = {
-    title: "Sign in ∕ Sign up/PIN Sign In",
+    title: "Prototypes/Tablet/Sign-in/PIN Sign In",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

@@ -17,7 +17,7 @@ import { ClinicBookingA, openLabelsA } from "@/components/concepts/clinics/10212
  * Every story here is live: type in the search, tap the rows, tap the steps.
  */
 const meta = {
-    title: "Flows/Clinics/102126/Option A — One at a time/Screens",
+    title: "Reviews/Oct 21 – Clinics, the party question/Option A — One at a time/Screens",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

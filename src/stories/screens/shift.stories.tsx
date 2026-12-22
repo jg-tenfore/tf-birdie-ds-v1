@@ -20,7 +20,7 @@ import { ShiftCloseOutForm, ShiftHistoryTable, shiftHistoryRows } from "@/compon
  * is a red destructive action that is live even with the cash total left blank.
  */
 const meta = {
-    title: "App Screens/17-shift",
+    title: "Prototypes/Tablet/Shift/Drawer & close-out",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -33,6 +33,7 @@ type Story = StoryObj<typeof meta>;
  * with 0.
  */
 export const OpenShift: Story = {
+    name: "Open shift",
     render: () => (
         <AppShell
             title="Shift"

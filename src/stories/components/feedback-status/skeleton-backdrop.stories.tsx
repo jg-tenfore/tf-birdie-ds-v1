@@ -21,8 +21,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * interrupted. Rare, and always paired with an explanation.
  */
 const meta = {
-    title: "Components/Feedback & Status/Skeleton & Backdrop",
+    title: "Design System/Components/Feedback & Status/Skeleton & Backdrop",
     component: Skeleton,
+    tags: ["autodocs"],
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Skeleton>;
 
@@ -87,6 +88,8 @@ export const TicketGridLoading: Story = {
 
 export const BackdropBlocking: Story = {
     name: "Backdrop — blocking",
+    // The backdrop covers the whole window once opened: keep it in its own frame on the docs page.
+    parameters: { docs: { story: { inline: false, iframeHeight: 360 } } },
     render: function Render() {
         const [open, setOpen] = useState(false);
 

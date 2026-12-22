@@ -19,7 +19,7 @@ import type { Registration } from "@/components/concepts/clinics/102226/registra
  * Every story is live — tap the rows, change the count, open a date.
  */
 const meta = {
-    title: "Flows/Clinics/102226/Option A — Clinic by clinic/Screens",
+    title: "Reviews/Oct 22 – Clinics, one registration/Option A — Clinic by clinic/Screens",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 

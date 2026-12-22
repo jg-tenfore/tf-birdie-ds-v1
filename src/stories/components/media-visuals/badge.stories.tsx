@@ -16,8 +16,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
  * exists nowhere else, because it is small enough to miss in a busy pro shop.
  */
 const meta = {
-    title: "Components/Media & Visuals/Badge",
+    title: "Design System/Components/Media & Visuals/Badge",
     component: Badge,
+    tags: ["autodocs"],
     parameters: { layout: "padded" },
 } satisfies Meta<typeof Badge>;
 

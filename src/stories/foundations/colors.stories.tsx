@@ -4,7 +4,7 @@ import Typography from "@mui/material/Typography";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
 import { brand, neutral, status } from "@/theme/tokens";
-import { Card, DocPage, DocSection, Grid, Token } from "../shared/doc-shell";
+import { Card, DocSection, Grid, Sheet, Token } from "../shared/doc-shell";
 
 /**
  * The Birdie palette. Brand green is Tenfore's, shared with the Fox and Buck
@@ -14,7 +14,8 @@ import { Card, DocPage, DocSection, Grid, Token } from "../shared/doc-shell";
  * counterpart — the POS runs dark in low-light pro shops and bar stations.
  */
 const meta = {
-    title: "Foundations/Colors",
+    title: "Design System/Styles/Colors",
+    tags: ["autodocs"],
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -46,10 +47,7 @@ const Ramp = ({ ramp, highlight }: { ramp: Record<string, string>; highlight?: s
 
 export const Palette: Story = {
     render: () => (
-        <DocPage
-            title="Colors"
-            intro="Brand green marks the action to take. Status colors mark what happened. Nothing else on a POS screen earns saturation."
-        >
+        <Sheet>
             <DocSection
                 title="Brand"
                 note="Tenfore green. brand-600 is the primary interactive color — the Charge button, the active nav item, the selected tile. Because it is reserved for action, avoid it for decoration."
@@ -120,6 +118,6 @@ export const Palette: Story = {
                     ))}
                 </Grid>
             </DocSection>
-        </DocPage>
+        </Sheet>
     ),
 };

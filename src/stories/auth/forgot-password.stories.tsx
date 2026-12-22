@@ -23,7 +23,7 @@ import { FeatureMark } from "@/components/auth/feature-mark";
  * locked out mid-rush cannot wait on an email round-trip.
  */
 const meta = {
-    title: "Sign in ∕ Sign up/Forgot password",
+    title: "Prototypes/Tablet/Sign-in/Forgot password",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

@@ -31,7 +31,7 @@ import { MembershipJourney } from "@/components/concepts/memberships/membership-
  * live from the first frame.
  */
 const meta = {
-    title: "Flows/Memberships/Current state/End to end",
+    title: "Prototypes/Flows/Memberships/End to end",
     parameters: { layout: "fullscreen", replica: true },
 } satisfies Meta;
 
