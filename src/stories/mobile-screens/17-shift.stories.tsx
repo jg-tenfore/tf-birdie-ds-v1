@@ -15,7 +15,7 @@ import { MobileShift } from "@/components/mobile/screens/mobile-shift";
  * independent things at once.
  */
 const meta = {
-    title: "Prototypes/Mobile/Shift",
+    title: "Prototypes/Mobile/Shift/Drawer & close-out",
     parameters: { layout: "fullscreen", replica: true },
     globals: { viewport: { value: "mobile", isRotated: false } },
 } satisfies Meta;
@@ -54,6 +54,6 @@ type Story = StoryObj<typeof meta>;
  * defect is preserved rather than quietly fixed.
  */
 export const OpenShift: Story = {
-    name: "Shift",
+    name: "Open shift",
     render: () => <MobileShift />,
 };

@@ -184,6 +184,6 @@ const EndToEnd = () => {
  * afterwards — open it to see what the record kept and what it did not.
  */
 export const RefundAnOrder: Story = {
-    name: "6 — End to end",
+    name: "Refund an order",
     render: () => <EndToEnd />,
 };

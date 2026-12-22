@@ -12,7 +12,7 @@ import { MobileOrderLookup } from "@/components/mobile/screens/mobile-order-look
  * to stop sitting beside something.
  */
 const meta = {
-    title: "Prototypes/Mobile/Order Lookup",
+    title: "Prototypes/Mobile/Order Lookup/Order search",
     parameters: { layout: "fullscreen", replica: true },
     globals: { viewport: { value: "mobile", isRotated: false } },
 } satisfies Meta;
@@ -59,6 +59,5 @@ type Story = StoryObj<typeof meta>;
  * tidy up a background.
  */
 export const Search: Story = {
-    name: "Order Lookup",
     render: () => <MobileOrderLookup />,
 };

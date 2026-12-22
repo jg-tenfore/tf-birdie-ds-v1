@@ -62,7 +62,7 @@ export const missing = screen("tablet-not-captured");
             <DocButton variant="secondary" href={mobilePrototype("#/teesheet", "v2")}>
                 V2 handheld tee sheet
             </DocButton>
-            <DocLink to="prototypes-tablet-tee-sheet-grid-view--default">A story, in place</DocLink>
+            <DocLink to="prototypes-tablet-tee-sheet-sheet-views--grid-view">A story, in place</DocLink>
         </>
     }
 >
@@ -73,7 +73,7 @@ export const missing = screen("tablet-not-captured");
     eyebrow="Hero"
     title="The landing hero"
     pills={<Pill>With screens</Pill>}
-    actions={<DocButton to="start-here-overview-old--overview">A docs page, in place</DocButton>}
+    actions={<DocButton to="start-here-overview--overview">A docs page, in place</DocButton>}
     screens={
         <>
             <HeroScreen src={photo} label="Terminal, real image" href={tabletPrototype()} />
@@ -88,7 +88,7 @@ export const missing = screen("tablet-not-captured");
 
 <Section title="Cards" intro="NavCard, Choice and ScreenCard in a Grid.">
     <Grid cols={3}>
-        <NavCard eyebrow="Nav card" title="Into Storybook" cta="Open the grid view" to="prototypes-tablet-tee-sheet-grid-view--default">
+        <NavCard eyebrow="Nav card" title="Into Storybook" cta="Open the grid view" to="prototypes-tablet-tee-sheet-sheet-views--grid-view">
             Switches in place over the preview channel.
         </NavCard>
         <NavCard eyebrow="Nav card" title="Into a prototype" cta="Open the tee sheet" href={tabletPrototype("#/teesheet")}>
@@ -107,7 +107,7 @@ export const missing = screen("tablet-not-captured");
             lookAt="the bezel, chin and stand."
             links={[
                 { label: "Open", href: tabletPrototype("#/teesheet") },
-                { label: "Story", to: "prototypes-tablet-tee-sheet-grid-view--default" },
+                { label: "Story", to: "prototypes-tablet-tee-sheet-sheet-views--grid-view" },
             ]}
         >
             1280×800, from the tokens.

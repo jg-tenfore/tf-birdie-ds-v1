@@ -138,6 +138,7 @@ export const MUI_USAGE: Record<string, DsUsage> = {
             "src/components/concepts/refunds/order-lookup-results.tsx",
             "src/components/concepts/refunds/refund-reason-dialog.tsx",
             "src/components/concepts/refunds/transaction-details.tsx",
+            "src/components/concepts/tables-dec-22/table-token.tsx",
         ],
     },
     Button: {

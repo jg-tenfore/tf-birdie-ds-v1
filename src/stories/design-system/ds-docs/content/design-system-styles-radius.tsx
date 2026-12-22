@@ -52,8 +52,8 @@ const doc: DsDoc = {
         {
             label: "Order notes dialog, as shipped",
             caption: <>The shipping app&rsquo;s 4px corners on a dialog. This is the replica, kept as-is; the design system uses 20px.</>,
-            shot: "prototypes-tablet-quick-order-order-notes-dialog--default",
-            storyId: "prototypes-tablet-quick-order-order-notes-dialog--default",
+            shot: "prototypes-tablet-quick-order-counter-orders--order-notes-dialog",
+            storyId: "prototypes-tablet-quick-order-counter-orders--order-notes-dialog",
         },
     ],
     tokens: [

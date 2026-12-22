@@ -1,0 +1,722 @@
+[
+    {
+        "from": "./src/stories/screens/1-proshop/empty-order.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/1-proshop/01-empty-order.stories.tsx",
+        "toExport": "EmptyOrder"
+    },
+    {
+        "from": "./src/stories/screens/1-proshop/empty-order.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/1-proshop/01-empty-order.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/1-proshop/scan-mode.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/1-proshop/02-scan-mode.stories.tsx",
+        "toExport": "ScanMode"
+    },
+    {
+        "from": "./src/stories/screens/1-proshop/scan-mode.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/1-proshop/02-scan-mode.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/1-proshop/items-in-order.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/1-proshop/03-items-in-order.stories.tsx",
+        "toExport": "ItemsInOrder"
+    },
+    {
+        "from": "./src/stories/screens/1-proshop/items-in-order.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/1-proshop/03-items-in-order.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/1-proshop/overflow-menu.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/1-proshop/04-overflow-menu.stories.tsx",
+        "toExport": "OverflowMenu"
+    },
+    {
+        "from": "./src/stories/screens/1-proshop/overflow-menu.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/1-proshop/04-overflow-menu.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/list-view.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/01-list-view.stories.tsx",
+        "toExport": "ListView"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/list-view.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/01-list-view.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/list-view-tee-time-menu.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/02-list-view-tee-time-menu.stories.tsx",
+        "toExport": "TeeTimeMenu"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/list-view-tee-time-menu.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/02-list-view-tee-time-menu.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/list-view-course-picker.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/03-list-view-course-picker.stories.tsx",
+        "toExport": "CoursePicker"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/list-view-course-picker.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/03-list-view-course-picker.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/grid-view.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/04-grid-view.stories.tsx",
+        "toExport": "GridView"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/grid-view.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/04-grid-view.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/multi-view.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/05-multi-view.stories.tsx",
+        "toExport": "MultiView"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/multi-view.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/05-multi-view.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/back-nine-view.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/06-back-nine-view.stories.tsx",
+        "toExport": "BackNineView"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/back-nine-view.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/06-back-nine-view.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/detail-foursome.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/01-detail-foursome.stories.tsx",
+        "toExport": "Foursome"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/detail-foursome.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/01-detail-foursome.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/detail-paid-pair.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/02-detail-paid-pair.stories.tsx",
+        "toExport": "PaidPair"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/detail-paid-pair.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/02-detail-paid-pair.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/detail-open-time.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/03-detail-open-time.stories.tsx",
+        "toExport": "OpenTime"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/detail-open-time.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/03-detail-open-time.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/dialog-reservation-history.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/01-dialog-reservation-history.stories.tsx",
+        "toExport": "ReservationHistory"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/dialog-reservation-history.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/01-dialog-reservation-history.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/dialog-customer-notes.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/02-dialog-customer-notes.stories.tsx",
+        "toExport": "CustomerNotes"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/dialog-customer-notes.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/02-dialog-customer-notes.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/dialog-group-notes.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/03-dialog-group-notes.stories.tsx",
+        "toExport": "GroupNotes"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/dialog-group-notes.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/03-dialog-group-notes.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/dialog-tee-time-notes.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/04-dialog-tee-time-notes.stories.tsx",
+        "toExport": "TeeTimeNotes"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/dialog-tee-time-notes.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/04-dialog-tee-time-notes.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/edit-reservation-fees.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/01-edit-reservation-fees.stories.tsx",
+        "toExport": "EditReservationFees"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/edit-reservation-fees.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/01-edit-reservation-fees.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/cart-sign-out.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/02-cart-sign-out.stories.tsx",
+        "toExport": "CartSignOut"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/cart-sign-out.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/02-cart-sign-out.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/create-raincheck.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/2-teesheet/03-create-raincheck.stories.tsx",
+        "toExport": "CreateRaincheck"
+    },
+    {
+        "from": "./src/stories/screens/2-teesheet/create-raincheck.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/2-teesheet/03-create-raincheck.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/5-quickorder/empty-order.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/5-quickorder/01-empty-order.stories.tsx",
+        "toExport": "EmptyOrder"
+    },
+    {
+        "from": "./src/stories/screens/5-quickorder/empty-order.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/5-quickorder/01-empty-order.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/5-quickorder/category-products.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/5-quickorder/02-category-products.stories.tsx",
+        "toExport": "CategoryProducts"
+    },
+    {
+        "from": "./src/stories/screens/5-quickorder/category-products.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/5-quickorder/02-category-products.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/5-quickorder/line-item-menu.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/5-quickorder/03-line-item-menu.stories.tsx",
+        "toExport": "LineItemMenu"
+    },
+    {
+        "from": "./src/stories/screens/5-quickorder/line-item-menu.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/5-quickorder/03-line-item-menu.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/5-quickorder/item-modifiers-cheeses.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/5-quickorder/04-item-modifiers-cheeses.stories.tsx",
+        "toExport": "ItemModifiers"
+    },
+    {
+        "from": "./src/stories/screens/5-quickorder/item-modifiers-cheeses.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/5-quickorder/04-item-modifiers-cheeses.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/5-quickorder/item-modifiers-toppings.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/5-quickorder/05-item-modifiers-toppings.stories.tsx",
+        "toExport": "ItemModifiersToppings"
+    },
+    {
+        "from": "./src/stories/screens/5-quickorder/item-modifiers-toppings.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/5-quickorder/05-item-modifiers-toppings.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/5-quickorder/order-notes-dialog.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/5-quickorder/06-order-notes-dialog.stories.tsx",
+        "toExport": "OrderNotesDialog"
+    },
+    {
+        "from": "./src/stories/screens/5-quickorder/order-notes-dialog.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/5-quickorder/06-order-notes-dialog.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/5-quickorder/screen-overflow-menu.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/5-quickorder/07-screen-overflow-menu.stories.tsx",
+        "toExport": "OverflowMenu"
+    },
+    {
+        "from": "./src/stories/screens/5-quickorder/screen-overflow-menu.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/5-quickorder/07-screen-overflow-menu.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/6-tabs/tab-listing.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/6-tabs/01-tab-listing.stories.tsx",
+        "toExport": "TabListing"
+    },
+    {
+        "from": "./src/stories/screens/6-tabs/tab-listing.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/6-tabs/01-tab-listing.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/6-tabs/tab-detail.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/6-tabs/02-tab-detail.stories.tsx",
+        "toExport": "TabDetail"
+    },
+    {
+        "from": "./src/stories/screens/6-tabs/tab-detail.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/6-tabs/02-tab-detail.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/6-tabs/tab-detail-line-menu.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/6-tabs/03-tab-detail-line-menu.stories.tsx",
+        "toExport": "TabDetailLineMenu"
+    },
+    {
+        "from": "./src/stories/screens/6-tabs/tab-detail-line-menu.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/6-tabs/03-tab-detail-line-menu.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/6-tabs/tab-detail-combos.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/6-tabs/04-tab-detail-combos.stories.tsx",
+        "toExport": "TabDetailCombos"
+    },
+    {
+        "from": "./src/stories/screens/6-tabs/tab-detail-combos.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/6-tabs/04-tab-detail-combos.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/6-tabs/tab-detail-open-food.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/6-tabs/05-tab-detail-open-food.stories.tsx",
+        "toExport": "TabDetailOpenFood"
+    },
+    {
+        "from": "./src/stories/screens/6-tabs/tab-detail-open-food.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/6-tabs/05-tab-detail-open-food.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/10-tablechart/detached-tables.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/10-tablechart/01-detached-tables.stories.tsx",
+        "toExport": "DetachedTables"
+    },
+    {
+        "from": "./src/stories/screens/10-tablechart/detached-tables.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/10-tablechart/01-detached-tables.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/10-tablechart/room-picker.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/10-tablechart/02-room-picker.stories.tsx",
+        "toExport": "RoomPicker"
+    },
+    {
+        "from": "./src/stories/screens/10-tablechart/room-picker.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/10-tablechart/02-room-picker.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/10-tablechart/empty-room.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/10-tablechart/03-empty-room.stories.tsx",
+        "toExport": "EmptyRoom"
+    },
+    {
+        "from": "./src/stories/screens/10-tablechart/empty-room.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/10-tablechart/03-empty-room.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/10-tablechart/create-table.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/10-tablechart/04-create-table.stories.tsx",
+        "toExport": "CreateTable"
+    },
+    {
+        "from": "./src/stories/screens/10-tablechart/create-table.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/10-tablechart/04-create-table.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/10-tablechart/layout-saved.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/10-tablechart/05-layout-saved.stories.tsx",
+        "toExport": "LayoutSaved"
+    },
+    {
+        "from": "./src/stories/screens/10-tablechart/layout-saved.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/10-tablechart/05-layout-saved.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/10-tablechart/laid-out.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/10-tablechart/06-laid-out.stories.tsx",
+        "toExport": "LaidOut"
+    },
+    {
+        "from": "./src/stories/screens/10-tablechart/laid-out.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/10-tablechart/06-laid-out.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/11-customerSearch/empty-search.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/11-customerSearch/01-empty-search.stories.tsx",
+        "toExport": "EmptySearch"
+    },
+    {
+        "from": "./src/stories/screens/11-customerSearch/empty-search.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/11-customerSearch/01-empty-search.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/11-customerSearch/search-results.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/11-customerSearch/02-search-results.stories.tsx",
+        "toExport": "SearchResults"
+    },
+    {
+        "from": "./src/stories/screens/11-customerSearch/search-results.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/11-customerSearch/02-search-results.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/11-customerSearch/customer-record.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/11-customerSearch/03-customer-record.stories.tsx",
+        "toExport": "CustomerRecord"
+    },
+    {
+        "from": "./src/stories/screens/11-customerSearch/customer-record.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/11-customerSearch/03-customer-record.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/11-customerSearch/customer-record-expanded.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/11-customerSearch/04-customer-record-expanded.stories.tsx",
+        "toExport": "CustomerRecordExpanded"
+    },
+    {
+        "from": "./src/stories/screens/11-customerSearch/customer-record-expanded.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/11-customerSearch/04-customer-record-expanded.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/11-customerSearch/customer-profile.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/11-customerSearch/05-customer-profile.stories.tsx",
+        "toExport": "CustomerProfile"
+    },
+    {
+        "from": "./src/stories/screens/11-customerSearch/customer-profile.stories.tsx",
+        "export": "Collapsed",
+        "to": "./src/stories/screens/11-customerSearch/05-customer-profile.stories.tsx",
+        "toExport": "Collapsed"
+    },
+    {
+        "from": "./src/stories/screens/11-customerSearch/customer-profile.stories.tsx",
+        "export": "OnTheSheet",
+        "to": "./src/stories/screens/11-customerSearch/05-customer-profile.stories.tsx",
+        "toExport": "OnTheSheet"
+    },
+    {
+        "from": "./src/stories/screens/11-customerSearch/customer-profile.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/11-customerSearch/05-customer-profile.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/16-inventory/count-list.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/16-inventory/01-count-list.stories.tsx",
+        "toExport": "CountList"
+    },
+    {
+        "from": "./src/stories/screens/16-inventory/count-list.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/16-inventory/01-count-list.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/16-inventory/count-detail.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/16-inventory/02-count-detail.stories.tsx",
+        "toExport": "CountDetail"
+    },
+    {
+        "from": "./src/stories/screens/16-inventory/count-detail.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/16-inventory/02-count-detail.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/16-inventory/new-count.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/16-inventory/03-new-count.stories.tsx",
+        "toExport": "NewCount"
+    },
+    {
+        "from": "./src/stories/screens/16-inventory/new-count.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/16-inventory/03-new-count.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/16-inventory/category-picker-open.stories.tsx",
+        "export": "Default",
+        "to": "./src/stories/screens/16-inventory/04-category-picker-open.stories.tsx",
+        "toExport": "CategoryPickerOpen"
+    },
+    {
+        "from": "./src/stories/screens/16-inventory/category-picker-open.stories.tsx",
+        "export": "*",
+        "to": "./src/stories/screens/16-inventory/04-category-picker-open.stories.tsx",
+        "toExport": "*"
+    },
+    {
+        "from": "./src/stories/screens/court-sheet.stories.tsx",
+        "export": "CourtSheet",
+        "to": "./src/stories/screens/court-sheet.stories.tsx",
+        "toExport": "CourtSheet"
+    },
+    {
+        "from": "./src/stories/screens/orders-tips.stories.tsx",
+        "export": "NoTippablePayments",
+        "to": "./src/stories/screens/orders-tips.stories.tsx",
+        "toExport": "NoTippablePayments"
+    },
+    {
+        "from": "./src/stories/screens/order-lookup.stories.tsx",
+        "export": "Search",
+        "to": "./src/stories/screens/order-lookup.stories.tsx",
+        "toExport": "Search"
+    },
+    {
+        "from": "./src/stories/screens/shift.stories.tsx",
+        "export": "OpenShift",
+        "to": "./src/stories/screens/shift.stories.tsx",
+        "toExport": "OpenShift"
+    },
+    {
+        "from": "./src/stories/mobile-screens/3-coursheet.stories.tsx",
+        "export": "CourtSheet",
+        "to": "./src/stories/mobile-screens/3-coursheet.stories.tsx",
+        "toExport": "CourtSheet"
+    },
+    {
+        "from": "./src/stories/mobile-screens/8-reservations.stories.tsx",
+        "export": "DayList",
+        "to": "./src/stories/mobile-screens/8-reservations.stories.tsx",
+        "toExport": "DayList"
+    },
+    {
+        "from": "./src/stories/mobile-screens/8-reservations.stories.tsx",
+        "export": "CreateReservation",
+        "to": "./src/stories/mobile-screens/8-reservations.stories.tsx",
+        "toExport": "CreateReservation"
+    },
+    {
+        "from": "./src/stories/mobile-screens/9-ordersTips.stories.tsx",
+        "export": "NoTippablePayments",
+        "to": "./src/stories/mobile-screens/9-ordersTips.stories.tsx",
+        "toExport": "NoTippablePayments"
+    },
+    {
+        "from": "./src/stories/mobile-screens/11-customerSearch.stories.tsx",
+        "export": "Collapsed",
+        "to": "./src/stories/mobile-screens/11-customerSearch.stories.tsx",
+        "toExport": "Collapsed"
+    },
+    {
+        "from": "./src/stories/mobile-screens/11-customerSearch.stories.tsx",
+        "export": "OnTheSheet",
+        "to": "./src/stories/mobile-screens/11-customerSearch.stories.tsx",
+        "toExport": "OnTheSheet"
+    },
+    {
+        "from": "./src/stories/mobile-screens/12-orderlookup.stories.tsx",
+        "export": "Search",
+        "to": "./src/stories/mobile-screens/12-orderlookup.stories.tsx",
+        "toExport": "Search"
+    },
+    {
+        "from": "./src/stories/mobile-screens/17-shift.stories.tsx",
+        "export": "OpenShift",
+        "to": "./src/stories/mobile-screens/17-shift.stories.tsx",
+        "toExport": "OpenShift"
+    },
+    {
+        "from": "./src/stories/mobile-screens/2-teesheet.stories.tsx",
+        "export": "DetailFoursome",
+        "to": "./src/stories/mobile-screens/2-teesheet-detail.stories.tsx",
+        "toExport": "Foursome"
+    },
+    {
+        "from": "./src/stories/mobile-screens/2-teesheet.stories.tsx",
+        "export": "DetailActions",
+        "to": "./src/stories/mobile-screens/2-teesheet-detail.stories.tsx",
+        "toExport": "PlayerActions"
+    },
+    {
+        "from": "./src/stories/mobile-screens/2-teesheet.stories.tsx",
+        "export": "DetailPaidPair",
+        "to": "./src/stories/mobile-screens/2-teesheet-detail.stories.tsx",
+        "toExport": "PaidPair"
+    },
+    {
+        "from": "./src/stories/mobile-screens/2-teesheet.stories.tsx",
+        "export": "DetailOpenTime",
+        "to": "./src/stories/mobile-screens/2-teesheet-detail.stories.tsx",
+        "toExport": "OpenTime"
+    },
+    {
+        "from": "./src/stories/mobile-screens/2-teesheet.stories.tsx",
+        "export": "DialogHistory",
+        "to": "./src/stories/mobile-screens/2-teesheet-dialogs.stories.tsx",
+        "toExport": "ReservationHistory"
+    },
+    {
+        "from": "./src/stories/mobile-screens/2-teesheet.stories.tsx",
+        "export": "DialogCustomerNotes",
+        "to": "./src/stories/mobile-screens/2-teesheet-dialogs.stories.tsx",
+        "toExport": "CustomerNotes"
+    },
+    {
+        "from": "./src/stories/mobile-screens/2-teesheet.stories.tsx",
+        "export": "DialogGroupNotes",
+        "to": "./src/stories/mobile-screens/2-teesheet-dialogs.stories.tsx",
+        "toExport": "GroupNotes"
+    },
+    {
+        "from": "./src/stories/mobile-screens/2-teesheet.stories.tsx",
+        "export": "DialogTeeTimeNotes",
+        "to": "./src/stories/mobile-screens/2-teesheet-dialogs.stories.tsx",
+        "toExport": "TeeTimeNotes"
+    },
+    {
+        "from": "./src/stories/mobile-screens/2-teesheet.stories.tsx",
+        "export": "EditReservationFees",
+        "to": "./src/stories/mobile-screens/2-teesheet-actions.stories.tsx",
+        "toExport": "EditReservationFees"
+    },
+    {
+        "from": "./src/stories/mobile-screens/2-teesheet.stories.tsx",
+        "export": "CartSignOut",
+        "to": "./src/stories/mobile-screens/2-teesheet-actions.stories.tsx",
+        "toExport": "CartSignOut"
+    },
+    {
+        "from": "./src/stories/mobile-screens/2-teesheet.stories.tsx",
+        "export": "CartSignOutComplete",
+        "to": "./src/stories/mobile-screens/2-teesheet-actions.stories.tsx",
+        "toExport": "CartSignOutComplete"
+    },
+    {
+        "from": "./src/stories/mobile-screens/2-teesheet.stories.tsx",
+        "export": "CreateRaincheck",
+        "to": "./src/stories/mobile-screens/2-teesheet-actions.stories.tsx",
+        "toExport": "CreateRaincheck"
+    }
+]

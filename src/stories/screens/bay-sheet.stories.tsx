@@ -23,7 +23,7 @@ import { NewReservationDialog } from "@/components/screens/pro-shop/new-reservat
  * Reproduced from `references/072926/4-baysheet/`.
  */
 const meta = {
-    title: "Prototypes/Tablet/Bay Sheet",
+    title: "Prototypes/Tablet/Bay Sheet/Bay bookings",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

@@ -33,7 +33,7 @@ import { detachedTokens } from "@/components/screens/restaurant/table-chart-chro
  * it the full width.
  */
 const meta = {
-    title: "Prototypes/Mobile/Table Chart",
+    title: "Prototypes/Mobile/Table Chart/Floor plan editor",
     parameters: { layout: "fullscreen", replica: true },
     /**
      * Portrait, only here.

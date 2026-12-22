@@ -47,8 +47,8 @@ const doc: DsDoc = {
                     right. Kept as-is in the replica.
                 </>
             ),
-            shot: "prototypes-mobile-customer-search--customer-profile",
-            storyId: "prototypes-mobile-customer-search--customer-profile",
+            shot: "prototypes-mobile-customer-search-search-profile--customer-profile",
+            storyId: "prototypes-mobile-customer-search-search-profile--customer-profile",
             frame: "handheld",
         },
     ],

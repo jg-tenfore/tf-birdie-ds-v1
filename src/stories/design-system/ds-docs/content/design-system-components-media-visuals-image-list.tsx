@@ -34,8 +34,8 @@ const doc: DsDoc = {
                     where there is not. Every tile has its name under the picture. Kept as-is in the replica.
                 </>
             ),
-            shot: "prototypes-tablet-pro-shop-empty-order--default",
-            storyId: "prototypes-tablet-pro-shop-empty-order--default",
+            shot: "prototypes-tablet-pro-shop-register-order--empty-order",
+            storyId: "prototypes-tablet-pro-shop-register-order--empty-order",
             tabletHash: "#/proshop",
         },
     ],

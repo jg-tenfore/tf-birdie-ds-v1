@@ -1,14 +1,21 @@
 #!/usr/bin/env node
 /**
- * Builds .storybook/static/legacy-redirects.js: every Storybook id from before the Dec 22, 2026
- * regroup (five roots: Start Here, Prototypes, Design System, Reviews, Archive) mapped to the id
- * that page has now, matched by source file + story name. Run against a before/after pair of
- * Storybook index.json files:
+ * Builds .storybook/static/legacy-redirects.js: every Storybook id that has ever been shared from
+ * this Storybook, mapped to the id that page has now. Run against a before/after pair of
+ * Storybook index.json files, after any regroup that changes titles, export names or file names:
  *
- *   node scripts/gen-legacy-redirects.mjs <before-index.json> <after-index.json | http://localhost:6025/index.json>
+ *   node scripts/gen-legacy-redirects.mjs <before-index.json> <after-index.json | http://localhost:6025/index.json> [manifest.json]
  *
- * Entries already in the file are kept (so later regroups append), and a page whose file was
+ * A page is matched by source file + export name (docs pages by source file). When a regroup also
+ * renamed files or exports, pass its manifest: rows of { from, export, to, toExport }, where
+ * export "*" stands for every export of a renamed file.
+ *
+ * Entries already in the file are kept, so each regroup appends, and an old entry that pointed at
+ * an id which has moved again is followed to where that page is today. A page whose file was
  * deleted can be pointed somewhere by hand in EXTRA below.
+ *
+ * History: Dec 22, 2026 regroup into five roots (scripts/regroup-122226.mjs), then Prototypes into
+ * area → feature → screen (scripts/regroup-prototypes-122226.mjs).
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -22,24 +29,53 @@ const EXTRA = {
 
 const load = async (src) => (src.startsWith("http") ? (await fetch(src)).json() : JSON.parse(readFileSync(src, "utf8")));
 const [before, after] = await Promise.all(process.argv.slice(2, 4).map(load));
-const key = (e) => `${e.importPath}::${e.type === "docs" ? `docs:${e.name === "Docs" ? "Overview" : e.name}` : e.name}`;
-const now = new Map(Object.values(after.entries).map((e) => [key(e), e]));
+const manifest = process.argv[4] ? JSON.parse(readFileSync(process.argv[4], "utf8")) : [];
+
+const key = (file, e) => `${file}::${e.type === "docs" ? "docs" : (e.exportName ?? e.name)}`;
+const now = new Map(Object.values(after.entries).map((e) => [key(e.importPath, e), e]));
 const ids = new Set(Object.keys(after.entries));
+const target = (e) => `${e.type === "docs" ? "docs" : "story"}/${e.id}`;
+
+/** Where a "before" entry lives now: the same file and export, or what the manifest renamed them to. */
+const find = (e) => {
+    const same = now.get(key(e.importPath, e));
+    if (same) return same;
+    const row =
+        manifest.find((r) => r.from === e.importPath && r.export === e.exportName) ??
+        manifest.find((r) => r.from === e.importPath && r.export === "*");
+    if (!row) return null;
+    return now.get(key(row.to, row.toExport === "*" ? e : { ...e, exportName: row.toExport }));
+};
 
 const moved = {};
 if (existsSync(OUT)) {
-    for (const [, k, v] of readFileSync(OUT, "utf8").matchAll(/^\s*"([^"]+)": "([^"]+)",$/gm)) moved[k] = v;
+    for (const [, k, v] of readFileSync(OUT, "utf8").matchAll(/"([^"]+)":\s*"((?:docs|story)\/[^"]+)",/g)) moved[k] = v;
 }
 let missing = 0;
 for (const e of Object.values(before.entries)) {
     if (ids.has(e.id)) continue;
-    const hit = now.get(key(e));
-    if (hit) moved[e.id] = `${hit.type === "docs" ? "docs" : "story"}/${hit.id}`;
+    const hit = find(e);
+    if (hit) moved[e.id] = target(hit);
     else if (EXTRA[e.id]) moved[e.id] = EXTRA[e.id];
     else {
         missing++;
         console.warn(`no new home: ${e.id} (${e.importPath})`);
     }
+}
+// Follow an older entry through any later move, and drop one whose old id is a live page again.
+for (const old of Object.keys(moved)) {
+    if (ids.has(old)) {
+        delete moved[old];
+        continue;
+    }
+    let to = moved[old];
+    for (let hops = 0; hops < 5 && !ids.has(to.split("/")[1]) && moved[to.split("/")[1]]; hops++) to = moved[to.split("/")[1]];
+    if (!ids.has(to.split("/")[1]) && EXTRA[old]) to = EXTRA[old];
+    if (!ids.has(to.split("/")[1])) {
+        missing++;
+        console.warn(`dead target: ${old} → ${to}`);
+    }
+    moved[old] = to;
 }
 const body = Object.entries(moved)
     .sort(([a], [b]) => a.localeCompare(b))
@@ -52,8 +88,9 @@ writeFileSync(
 // scripts/gen-legacy-redirects.mjs — edit EXTRA there, not this file.
 //
 // On Dec 22, 2026 the sidebar was regrouped into tf-birdie-ds-v2's five roots (Start Here,
-// Prototypes, Design System, Reviews, Archive), which changed every story and docs id. A link
-// shared before then (Linear, Slack, email) still opens the right page: this runs on every page
+// Prototypes, Design System, Reviews, Archive), and Prototypes into area, feature, screen. Both
+// changed story and docs ids. A link shared before then (Linear, Slack, email) still opens the
+// right page: this runs on every page
 // (manager-head.html and preview-head.html), before Storybook reads the address, and does nothing
 // unless the address asks for an id below. Pattern from tf-birdie-ds-v2 and TF Crane.
 /* global window, URL */

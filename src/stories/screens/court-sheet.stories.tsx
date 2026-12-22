@@ -25,7 +25,7 @@ import { DateNavBar } from "@/components/screens/pro-shop/date-nav-bar";
  * Reproduced from `references/072926/3-coursheet/`.
  */
 const meta = {
-    title: "Prototypes/Tablet/Court Sheet",
+    title: "Prototypes/Tablet/Court Sheet/Court bookings",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -37,6 +37,7 @@ type Story = StoryObj<typeof meta>;
  * 6:00 AM open. Both pager arrows are greyed because there is only one page.
  */
 export const CourtSheet: Story = {
+    name: "Court sheet",
     render: () => (
         <AppShell
             title="Court Sheet"

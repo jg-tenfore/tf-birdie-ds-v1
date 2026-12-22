@@ -83,7 +83,6 @@ const TABLET_COPY: Record<string, ReactNode> = {
 };
 
 const MOBILE_COPY: Record<string, ReactNode> = {
-    "PIN lock": "The phone’s lock screen: an on-screen keypad, dots that fill, and what a wrong PIN does.",
     "Pro Shop": "The register at phone width: the category grid becomes a list, the order panel a bottom-nav destination.",
     "Tee Sheet":
         "The tablet’s tee sheet re-laid for one hand: the transposed agenda, the other views behind switchers, and every dialog as a screen.",
@@ -102,8 +101,9 @@ const MOBILE_COPY: Record<string, ReactNode> = {
     Events: "The events list, and an event’s order.",
     Inventory: "Count lists, a count’s detail, a new count and its category picker.",
     Shift: "The open shift and its drawer.",
-    Checkout: "The ticket, then one screen per tender, then Order complete.",
-    Tipping: "The phone’s own flow: authorise the card, hand the phone over, the customer tips, then it comes back with a receipt.",
+    Checkout:
+        "The ticket, one screen per tender and Order complete; then Tipping, the phone’s own flow: authorise the card, hand the phone over, the customer tips, and it comes back with a receipt.",
+    "Sign-in": "The phone’s lock screen: an on-screen keypad, dots that fill, and what a wrong PIN does.",
 };
 
 const COPY: Record<App, Record<string, ReactNode>> = { tablet: TABLET_COPY, mobile: MOBILE_COPY };
@@ -181,22 +181,22 @@ export const AreaSections = ({ app }: { app: App }) => (
 /** The states worth opening first. Ids that stop existing drop out rather than break the page. */
 const KEY_IDS: Record<App, { id: string; label: string }[]> = {
     tablet: [
-        { id: "prototypes-tablet-tee-sheet-list-view--default", label: "The tee sheet, list view" },
-        { id: "prototypes-tablet-tee-sheet-tee-time-detail-foursome--default", label: "A tee time’s detail" },
-        { id: "prototypes-tablet-pro-shop-items-in-order--default", label: "An order on the register" },
-        { id: "prototypes-tablet-checkout--credit", label: "Checkout" },
-        { id: "prototypes-tablet-tabs-tab-detail--default", label: "A tab by seat" },
-        { id: "prototypes-tablet-customer-search-customer-record--default", label: "The customer record" },
+        { id: "prototypes-tablet-tee-sheet-sheet-views--list-view", label: "The tee sheet, list view" },
+        { id: "prototypes-tablet-tee-sheet-tee-time-detail--foursome", label: "A tee time’s detail" },
+        { id: "prototypes-tablet-pro-shop-register-order--items-in-order", label: "An order on the register" },
+        { id: "prototypes-tablet-checkout-payment--credit", label: "Checkout" },
+        { id: "prototypes-tablet-tabs-bar-tabs--tab-detail", label: "A tab by seat" },
+        { id: "prototypes-tablet-customer-search-search-profile--customer-record", label: "The customer record" },
     ],
     mobile: [
-        { id: "prototypes-mobile-pin-lock--default", label: "The PIN lock" },
-        { id: "prototypes-mobile-tee-sheet--list-view", label: "The tee sheet" },
-        { id: "prototypes-mobile-tee-sheet--detail-foursome", label: "A tee time’s detail" },
-        { id: "prototypes-mobile-pro-shop--items-in-order", label: "An order" },
-        { id: "prototypes-mobile-checkout--ticket", label: "The ticket" },
-        { id: "prototypes-mobile-tabs--tab-detail", label: "A tab by seat" },
-        { id: "prototypes-mobile-customer-search--customer-record", label: "The customer record" },
-        { id: "prototypes-mobile-tipping--select", label: "Choosing a tip" },
+        { id: "prototypes-mobile-sign-in-pin-lock--default", label: "The PIN lock" },
+        { id: "prototypes-mobile-tee-sheet-sheet-views--list-view", label: "The tee sheet" },
+        { id: "prototypes-mobile-tee-sheet-tee-time-detail--foursome", label: "A tee time’s detail" },
+        { id: "prototypes-mobile-pro-shop-register-order--items-in-order", label: "An order" },
+        { id: "prototypes-mobile-checkout-payment--ticket", label: "The ticket" },
+        { id: "prototypes-mobile-tabs-bar-tabs--tab-detail", label: "A tab by seat" },
+        { id: "prototypes-mobile-customer-search-search-profile--customer-record", label: "The customer record" },
+        { id: "prototypes-mobile-checkout-tipping--select", label: "Choosing a tip" },
     ],
 };
 

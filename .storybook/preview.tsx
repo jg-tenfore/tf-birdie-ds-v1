@@ -75,11 +75,11 @@ const preview: Preview = {
              * password's Request → Check email → Set new password → Password
              * reset.
              *
-             * **Story order within a component comes from export order in the
-             * file.** To reorder stories, move the exports. Arrays of story
-             * names here are inert and only mislead the next person, so they
-             * were removed rather than left as documentation of an intent the
-             * sidebar does not honour.
+             * **Story order within a component comes from file order, then export
+             * order in the file.** To reorder stories, move the exports. Where several
+             * files share one title (the tablet's Prototypes areas), the files are
+             * numbered 01-, 02-, … and that number is the order. Arrays of story names
+             * here are inert and only mislead the next person, so there are none.
              */
             storySort: {
                 method: "alphabetical",
@@ -98,63 +98,24 @@ const preview: Preview = {
                     ],
                     "Prototypes",
                     [
+                        // Tablet and Mobile share one rule: area (folder) → feature (component) →
+                        // screen or state (story), with the same area and feature names on both.
                         "Tablet",
                         [
                             "Screen index",
                             "Global Nav",
-                            ["Navigation drawer", "*"],
                             "Pro Shop",
-                            ["Empty order", "Scan Mode on", "Items in order", "Overflow menu", "*"],
                             "Tee Sheet",
-                            [
-                                "List view",
-                                "List view — tee time menu",
-                                "List view — course picker",
-                                "Grid view",
-                                "Multi view — three courses",
-                                "Back 9 view — front and back",
-                                "Tee time detail — foursome",
-                                "Tee time detail — paid pair",
-                                "Tee time detail — open time",
-                                "Dialog — reservation history",
-                                "Dialog — customer notes",
-                                "Dialog — group notes",
-                                "Dialog — tee time notes",
-                                "Edit reservation — fees",
-                                "Cart sign out",
-                                "Create raincheck",
-                                "*",
-                            ],
+                            ["Sheet views", "Tee time detail", "Dialogs", "Reservation actions", "*"],
                             "Court Sheet",
                             "Bay Sheet",
                             "Quick Order",
-                            [
-                                "Empty order",
-                                "Category products",
-                                "Line item menu",
-                                "Item modifiers — cheeses",
-                                "Item modifiers — toppings",
-                                "Order notes dialog",
-                                "Screen overflow menu",
-                                "*",
-                            ],
                             "Tabs",
-                            ["Tab listing", "Tab detail", "Tab detail — line menu", "Tab detail — combos", "Tab detail — open food", "*"],
                             "Tables",
                             "Reservations",
                             "Orders & Tips",
                             "Table Chart",
-                            ["Detached tables", "Room picker", "Empty room", "Create table", "Layout saved", "*"],
                             "Customer Search",
-                            [
-                                "Empty search",
-                                "Search results",
-                                "Customer record",
-                                "Customer record — sections expanded",
-                                "Customer profile",
-                                ["Default", "Sections collapsed", "On the sheet today", "*"],
-                                "*",
-                            ],
                             "Order Lookup",
                             "Time Clock",
                             "Gift Cards",
@@ -162,16 +123,18 @@ const preview: Preview = {
                             "Inventory",
                             "Shift",
                             "Checkout",
+                            ["Payment", "Tipping", "*"],
                             "Sign-in",
-                            ["PIN Sign In", "Log in", "Sign up", "Forgot password", "Verification", "*"],
+                            ["PIN Sign In", "PIN lock", "Log in", "Sign up", "Forgot password", "Verification", "*"],
                             "*",
                         ],
                         "Mobile",
                         [
                             "Screen index",
-                            "PIN lock",
+                            "Global Nav",
                             "Pro Shop",
                             "Tee Sheet",
+                            ["Sheet views", "Tee time detail", "Dialogs", "Reservation actions", "*"],
                             "Court Sheet",
                             "Bay Sheet",
                             "Quick Order",
@@ -188,7 +151,9 @@ const preview: Preview = {
                             "Inventory",
                             "Shift",
                             "Checkout",
-                            "Tipping",
+                            ["Payment", "Tipping", "*"],
+                            "Sign-in",
+                            ["PIN Sign In", "PIN lock", "Log in", "Sign up", "Forgot password", "Verification", "*"],
                             "*",
                         ],
                         "Flows",

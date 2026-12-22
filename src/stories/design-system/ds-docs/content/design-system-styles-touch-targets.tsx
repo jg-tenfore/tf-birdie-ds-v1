@@ -55,8 +55,8 @@ const doc: DsDoc = {
                     48dp, which is what this rule fixes.
                 </>
             ),
-            shot: "prototypes-tablet-checkout--cash",
-            storyId: "prototypes-tablet-checkout--cash",
+            shot: "prototypes-tablet-checkout-payment--cash",
+            storyId: "prototypes-tablet-checkout-payment--cash",
             tabletHash: "#/checkout",
         },
     ],

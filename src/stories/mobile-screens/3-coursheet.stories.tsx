@@ -22,7 +22,7 @@ import { MobileCourtSheet } from "@/components/mobile/screens/mobile-court-sheet
  * one. The pager goes with it, because one facility at a time has no pages.
  */
 const meta = {
-    title: "Prototypes/Mobile/Court Sheet",
+    title: "Prototypes/Mobile/Court Sheet/Court bookings",
     parameters: { layout: "fullscreen", replica: true },
     /**
      * Portrait, only here.
@@ -43,4 +43,7 @@ type Story = StoryObj<typeof meta>;
  * overflow sheet — four date buttons on one row leaves the date 180px and puts
  * the two chevrons a mis-tap apart.
  */
-export const CourtSheet: Story = { render: () => <MobileCourtSheet /> };
+export const CourtSheet: Story = {
+    name: "Court sheet",
+    render: () => <MobileCourtSheet />,
+};

@@ -50,7 +50,7 @@ type Story = StoryObj<typeof meta>;
  * explain the $0.00 line, so it is reproduced rather than tidied.
  */
 export const SellAClinic: Story = {
-    name: "End to end",
+    name: "Sell a clinic",
     render: () => (
         <ClinicJourney
             showOrderPanel

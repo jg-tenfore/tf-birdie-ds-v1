@@ -70,8 +70,8 @@ const doc: DsDoc = {
                     as-is; the design system replaces it with sentence-case buttons sized by the cost of a mis-tap.
                 </>
             ),
-            shot: "prototypes-tablet-checkout--credit",
-            storyId: "prototypes-tablet-checkout--credit",
+            shot: "prototypes-tablet-checkout-payment--credit",
+            storyId: "prototypes-tablet-checkout-payment--credit",
             tabletHash: "#/checkout",
         },
     ],

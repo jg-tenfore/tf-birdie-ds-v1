@@ -18,7 +18,7 @@ import { westonGiftCards } from "@/components/screens/operations/gift-cards-tabl
  * the right of the fold would hide the one value the screen exists to show.
  */
 const meta = {
-    title: "Prototypes/Mobile/Gift Cards",
+    title: "Prototypes/Mobile/Gift Cards/Card lookup",
     parameters: { layout: "fullscreen", replica: true },
     globals: { viewport: { value: "mobile", isRotated: false } },
 } satisfies Meta;

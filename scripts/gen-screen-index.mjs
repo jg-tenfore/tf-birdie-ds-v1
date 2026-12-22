@@ -78,8 +78,8 @@ const TABLET_AREAS = [
     "Checkout",
     "Sign-in",
 ];
-/** The phone opens on its PIN lock and ends on the tip flow it adds. */
-const MOBILE_AREAS = ["PIN lock", ...TABLET_AREAS.filter((a) => a !== "Global Nav" && a !== "Sign-in"), "Tipping"];
+/** The phone has the same areas under the same names, less the drawer; its PIN lock sits in Sign-in and its tip flow in Checkout. */
+const MOBILE_AREAS = TABLET_AREAS.filter((a) => a !== "Global Nav");
 const AREAS = { tablet: TABLET_AREAS, mobile: MOBILE_AREAS };
 
 /* --------------------------------------------------------------- overrides */
@@ -109,12 +109,13 @@ const DESCRIPTIONS = {
     "prototypes-tablet-sign-in-verification--invalid-code": "The same boxes after a code that doesn’t match.",
     "prototypes-tablet-sign-in-verification--email-verification": "Verifying the terminal by email instead.",
     "prototypes-tablet-sign-in-verification--success": "The tablet is enrolled.",
-    "prototypes-mobile-tee-sheet--dialog-group-notes":
+    "prototypes-mobile-tee-sheet-dialogs--group-notes":
         "The group notes dialog as a full screen, against the whole booking rather than one player.",
-    "prototypes-mobile-tee-sheet--dialog-tee-time-notes": "Notes on the tee time itself, as a full screen.",
-    "prototypes-mobile-tables--drilled": "A table’s menu drilled into Beers: a sub-list replaces the categories.",
-    "prototypes-mobile-order-lookup--search": "The screen as it opens: scoped to today and the signed-in course, nothing filled in.",
-    "prototypes-mobile-orders-tips--no-tippable-payments": "A day with no card payments to tip, so there is nothing to adjust.",
+    "prototypes-mobile-tee-sheet-dialogs--tee-time-notes": "Notes on the tee time itself, as a full screen.",
+    "prototypes-mobile-tables-floor-service--drilled": "A table’s menu drilled into Beers: a sub-list replaces the categories.",
+    "prototypes-mobile-order-lookup-order-search--search":
+        "The screen as it opens: scoped to today and the signed-in course, nothing filled in.",
+    "prototypes-mobile-orders-tips-tips-ledger--no-tippable-payments": "A day with no card payments to tip, so there is nothing to adjust.",
 };
 
 /* ------------------------------------------------------------------- routes */
@@ -141,7 +142,7 @@ const ROUTE_RULES = [
     { area: "Reservations", route: "/reservations" },
     { area: "Orders & Tips", route: "/orderstips" },
     { area: "Table Chart", route: "/tablechart" },
-    { area: "Customer Search", test: /record|profile|collapsed|on the sheet/i, route: "/customersearch/:id" },
+    { area: "Customer Search", test: /customer record|customer profile/i, route: "/customersearch/:id" },
     { area: "Customer Search", route: "/customersearch" },
     { area: "Order Lookup", route: "/orderlookup" },
     { area: "Time Clock", route: "/timeclock" },
@@ -152,13 +153,12 @@ const ROUTE_RULES = [
     { area: "Inventory", test: /count detail/i, route: "/inventory/:title" },
     { area: "Inventory", route: "/inventory" },
     { area: "Shift", route: "/shift" },
+    // The tip flow is a takeover inside payment; the prototype has no address for it.
+    { area: "Checkout", test: /^tipping /i, route: null },
     { area: "Checkout", route: "/pay" },
-    { area: "Sign-in", test: /pin sign in/i, route: "/signin" },
+    { area: "Sign-in", test: /pin sign in|pin lock/i, route: "/signin" },
     // Log in, Sign up, Forgot password and Verification are not in the prototype: it starts at the PIN pad.
     { area: "Sign-in", route: null },
-    { area: "PIN lock", route: "/signin" },
-    // The tip flow is a takeover inside payment; the prototype has no address for it.
-    { area: "Tipping", route: null },
 ];
 
 /** PROTOTYPE_ROUTES from SiteLink.tsx: path → { example, onV1 }. */

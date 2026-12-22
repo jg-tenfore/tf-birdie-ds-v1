@@ -36,7 +36,7 @@ import { rainchecks, searchRainchecks } from "@/data/rainchecks";
  * assuming they are typos here.
  */
 const meta = {
-    title: "Prototypes/Tablet/Checkout",
+    title: "Prototypes/Tablet/Checkout/Payment",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

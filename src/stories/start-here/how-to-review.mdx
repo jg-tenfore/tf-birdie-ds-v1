@@ -41,62 +41,62 @@ import { LATEST_REVIEW, PinNote, REVIEWS, reviewTitle } from "./start-parts";
 <Section title="The screens to know first" intro="If you’re new to Birdie, click through these in the V1 prototype before reading a review. They cover most of a day at the counter.">
 <Grid cols={3}>
   <ScreenCard
-    src={screen("prototypes-tablet-tee-sheet-grid-view--default")}
+    src={screen("prototypes-tablet-tee-sheet-sheet-views--grid-view")}
     badge="1"
     eyebrow="Tablet · Tee Sheet"
     title="The day on the tee sheet"
     lookAt="whether you can tell who is booked, paid and blocked at a glance."
     links={[
       { label: "Open the prototype", href: tabletPrototype("#/teesheet") },
-      { label: "Stories", to: "prototypes-tablet-tee-sheet-grid-view--default" },
+      { label: "Stories", to: "prototypes-tablet-tee-sheet-sheet-views--grid-view" },
     ]}
   />
   <ScreenCard
-    src={screen("prototypes-tablet-tee-sheet-tee-time-detail-foursome--default")}
+    src={screen("prototypes-tablet-tee-sheet-tee-time-detail--foursome")}
     badge="2"
     eyebrow="Tablet · Tee Sheet"
     title="A foursome’s tee time"
     lookAt="the row of actions per player: which ones are red, and which one is green."
     links={[
       { label: "Open the prototype", href: tabletPrototype("/teesheet/7:10 AM") },
-      { label: "Stories", to: "prototypes-tablet-tee-sheet-tee-time-detail-foursome--default" },
+      { label: "Stories", to: "prototypes-tablet-tee-sheet-tee-time-detail--foursome" },
     ]}
   />
   <ScreenCard
-    src={screen("prototypes-tablet-pro-shop-items-in-order--default")}
+    src={screen("prototypes-tablet-pro-shop-register-order--items-in-order")}
     badge="3"
     eyebrow="Tablet · Pro Shop"
     title="An order in the Pro Shop"
     lookAt="the order panel on the left, the tiles, and the bar along the bottom."
     links={[
       { label: "Open the prototype", href: tabletPrototype("#/proshop") },
-      { label: "Stories", to: "prototypes-tablet-pro-shop-items-in-order--default" },
+      { label: "Stories", to: "prototypes-tablet-pro-shop-register-order--items-in-order" },
     ]}
   />
   <ScreenCard
-    src={screen("prototypes-tablet-checkout--credit")}
+    src={screen("prototypes-tablet-checkout-payment--credit")}
     badge="4"
     eyebrow="Tablet · Checkout"
     title="Taking payment"
     lookAt="the tenders, and what the screen says once the money is taken."
     links={[
       { label: "Open the prototype", href: tabletPrototype("#/pay") },
-      { label: "Stories", to: "prototypes-tablet-checkout--credit" },
+      { label: "Stories", to: "prototypes-tablet-checkout-payment--credit" },
     ]}
   />
   <ScreenCard
-    src={screen("prototypes-tablet-customer-search-customer-record--default")}
+    src={screen("prototypes-tablet-customer-search-search-profile--customer-record")}
     badge="5"
     eyebrow="Tablet · Customer Search"
     title="A customer’s record"
     lookAt="what a manager would otherwise go to the back office for."
     links={[
       { label: "Open the prototype", href: tabletPrototype("/customersearch/458336") },
-      { label: "Stories", to: "prototypes-tablet-customer-search-customer-record--default" },
+      { label: "Stories", to: "prototypes-tablet-customer-search-search-profile--customer-record" },
     ]}
   />
   <ScreenCard
-    src={screen("prototypes-mobile-checkout--credit")}
+    src={screen("prototypes-mobile-checkout-payment--credit")}
     frame="handheld"
     badge="6"
     eyebrow="Handheld · Checkout"
@@ -104,7 +104,7 @@ import { LATEST_REVIEW, PinNote, REVIEWS, reviewTitle } from "./start-parts";
     lookAt="what the phone keeps from the tablet, and what it gives up."
     links={[
       { label: "Open the prototype", href: mobilePrototype("#/proshop") },
-      { label: "Stories", to: "prototypes-mobile-checkout--credit" },
+      { label: "Stories", to: "prototypes-mobile-checkout-payment--credit" },
     ]}
   />
 </Grid>

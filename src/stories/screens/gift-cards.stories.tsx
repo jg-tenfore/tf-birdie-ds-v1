@@ -25,7 +25,7 @@ import {
  * are communicated purely by dimming the entire row.
  */
 const meta = {
-    title: "Prototypes/Tablet/Gift Cards",
+    title: "Prototypes/Tablet/Gift Cards/Card lookup",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 

@@ -20,7 +20,7 @@ import { AntlerEmptyState, ColumnHeaderBand, DateBand, EdgeLabel } from "@/compo
  * `references/072926/7-tables/`.
  */
 const meta = {
-    title: "Prototypes/Tablet/Reservations",
+    title: "Prototypes/Tablet/Reservations/Table reservations",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -53,6 +53,7 @@ const listTopBarRight = (
  * RESERVATION, the account and LOG OUT.
  */
 export const DayList: Story = {
+    name: "Day list",
     render: () => (
         <AppShell
             title="Restaurant Reservations"
@@ -84,6 +85,7 @@ export const DayList: Story = {
  * search and why the resolved Golf Course Customer ID is printed above them.
  */
 export const CreateReservation: Story = {
+    name: "Create reservation",
     render: () => (
         <AppShell
             title="Create a Reservation"

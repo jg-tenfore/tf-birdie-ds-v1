@@ -26,15 +26,15 @@ const doc: DsDoc = {
         {
             label: "Pro Shop overflow, as shipped",
             caption: <>The three dots in the app bar open the screen&rsquo;s occasional actions: Refresh, Add Cash Payout, Quick Tab.</>,
-            shot: "prototypes-tablet-pro-shop-overflow-menu--default",
-            storyId: "prototypes-tablet-pro-shop-overflow-menu--default",
+            shot: "prototypes-tablet-pro-shop-register-order--overflow-menu",
+            storyId: "prototypes-tablet-pro-shop-register-order--overflow-menu",
             tabletHash: "#/proshop",
         },
         {
             label: "Tee time menu, as shipped",
             caption: <>A row-level menu: squeeze before or after, clear, clone and move players, all on one tee time.</>,
-            shot: "prototypes-tablet-tee-sheet-list-view-tee-time-menu--default",
-            storyId: "prototypes-tablet-tee-sheet-list-view-tee-time-menu--default",
+            shot: "prototypes-tablet-tee-sheet-sheet-views--tee-time-menu",
+            storyId: "prototypes-tablet-tee-sheet-sheet-views--tee-time-menu",
             tabletHash: "#/teesheet",
         },
         {
@@ -45,9 +45,9 @@ const doc: DsDoc = {
                     first, in red; the Birdie rule puts a destructive item last, after a divider.
                 </>
             ),
-            shot: "prototypes-mobile-pro-shop--overflow-menu",
+            shot: "prototypes-mobile-pro-shop-register-order--overflow-menu",
             frame: "handheld",
-            storyId: "prototypes-mobile-pro-shop--overflow-menu",
+            storyId: "prototypes-mobile-pro-shop-register-order--overflow-menu",
         },
     ],
     birdie: [

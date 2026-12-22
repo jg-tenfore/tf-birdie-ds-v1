@@ -84,8 +84,8 @@ const doc: DsDoc = {
                     <Code>app-replica-tokens.ts</Code>, not these tokens.
                 </>
             ),
-            shot: "prototypes-tablet-checkout--credit",
-            storyId: "prototypes-tablet-checkout--credit",
+            shot: "prototypes-tablet-checkout-payment--credit",
+            storyId: "prototypes-tablet-checkout-payment--credit",
             tabletHash: "#/checkout",
         },
     ],

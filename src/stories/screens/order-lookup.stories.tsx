@@ -18,7 +18,7 @@ import { OrderLookupForm } from "@/components/screens/operations/order-lookup-fo
  * white canvas rather than the grey one every other screen sits on.
  */
 const meta = {
-    title: "Prototypes/Tablet/Order Lookup",
+    title: "Prototypes/Tablet/Order Lookup/Order search",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
@@ -27,7 +27,6 @@ type Story = StoryObj<typeof meta>;
 
 /** The screen as it opens — scope set to today's date and the signed-in course. */
 export const Search: Story = {
-    name: "Order Lookup",
     render: () => (
         <AppShell
             title="Order Lookup"

@@ -36,8 +36,8 @@ const doc: DsDoc = {
                     in the replica. The design system draws the same grid with flat, bordered cards, as in the Product tiles story.
                 </>
             ),
-            shot: "prototypes-tablet-pro-shop-empty-order--default",
-            storyId: "prototypes-tablet-pro-shop-empty-order--default",
+            shot: "prototypes-tablet-pro-shop-register-order--empty-order",
+            storyId: "prototypes-tablet-pro-shop-register-order--empty-order",
             tabletHash: "#/proshop",
         },
     ],

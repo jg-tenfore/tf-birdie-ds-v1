@@ -38,8 +38,8 @@ const doc: DsDoc = {
                     the item count. Kept as-is in the replica.
                 </>
             ),
-            shot: "prototypes-mobile-pro-shop--items-in-order",
-            storyId: "prototypes-mobile-pro-shop--items-in-order",
+            shot: "prototypes-mobile-pro-shop-register-order--items-in-order",
+            storyId: "prototypes-mobile-pro-shop-register-order--items-in-order",
             frame: "handheld",
         },
     ],

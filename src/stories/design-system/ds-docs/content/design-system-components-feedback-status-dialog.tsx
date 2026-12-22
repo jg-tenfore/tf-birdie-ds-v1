@@ -36,8 +36,8 @@ const doc: DsDoc = {
                     in the replica; the design system version is the With form story on this page.
                 </>
             ),
-            shot: "prototypes-tablet-tee-sheet-dialog-customer-notes--default",
-            storyId: "prototypes-tablet-tee-sheet-dialog-customer-notes--default",
+            shot: "prototypes-tablet-tee-sheet-dialogs--customer-notes",
+            storyId: "prototypes-tablet-tee-sheet-dialogs--customer-notes",
             tabletHash: "#/teesheet",
         },
         {

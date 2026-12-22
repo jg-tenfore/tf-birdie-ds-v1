@@ -41,14 +41,14 @@ const doc: DsDoc = {
                     elevation 16 with 20px corners.
                 </>
             ),
-            shot: "prototypes-tablet-quick-order-order-notes-dialog--default",
-            storyId: "prototypes-tablet-quick-order-order-notes-dialog--default",
+            shot: "prototypes-tablet-quick-order-counter-orders--order-notes-dialog",
+            storyId: "prototypes-tablet-quick-order-counter-orders--order-notes-dialog",
         },
         {
             label: "Overflow menu, as shipped",
             caption: <>A menu anchored to the app bar, no scrim: the screen behind stays readable and a tap outside closes it.</>,
-            shot: "prototypes-tablet-quick-order-screen-overflow-menu--default",
-            storyId: "prototypes-tablet-quick-order-screen-overflow-menu--default",
+            shot: "prototypes-tablet-quick-order-counter-orders--overflow-menu",
+            storyId: "prototypes-tablet-quick-order-counter-orders--overflow-menu",
         },
     ],
     tokens: [

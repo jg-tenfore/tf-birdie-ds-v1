@@ -13,9 +13,9 @@ import { LATEST_REVIEW, REVIEWS, reviewTitle } from "./start-parts";
   pills={<><Pill>Counter terminal 1280×800</Pill><Pill>Handheld 402×797</Pill><Pill>{REVIEWS.length} dated reviews</Pill></>}
   actions={<><DocButton href={tabletPrototype("#/teesheet")}>Open the tablet prototype</DocButton><DocButton variant="secondary" to="start-here-how-to-review--overview">How to review</DocButton></>}
   screens={<>
-    <HeroScreen src={screen("prototypes-tablet-tee-sheet-grid-view--default")} label="Tablet · the tee sheet, as it ships" to="prototypes-tablet-tee-sheet-grid-view--default" />
-    <HeroScreen src={screen("prototypes-mobile-pro-shop--items-in-order")} frame="handheld" label="Handheld · an order in the Pro Shop" to="prototypes-mobile-pro-shop--items-in-order" />
-    <HeroScreen src={screen("prototypes-tablet-tee-sheet-tee-time-detail-foursome--default")} label="Tablet · a foursome’s tee time" to="prototypes-tablet-tee-sheet-tee-time-detail-foursome--default" />
+    <HeroScreen src={screen("prototypes-tablet-tee-sheet-sheet-views--grid-view")} label="Tablet · the tee sheet, as it ships" to="prototypes-tablet-tee-sheet-sheet-views--grid-view" />
+    <HeroScreen src={screen("prototypes-mobile-pro-shop-register-order--items-in-order")} frame="handheld" label="Handheld · an order in the Pro Shop" to="prototypes-mobile-pro-shop-register-order--items-in-order" />
+    <HeroScreen src={screen("prototypes-tablet-tee-sheet-tee-time-detail--foursome")} label="Tablet · a foursome’s tee time" to="prototypes-tablet-tee-sheet-tee-time-detail--foursome" />
   </>}
   footnote="Live screens from this Storybook, at the counter terminal’s and the handheld’s own sizes. Every customer, order and price is invented."
 >
@@ -55,55 +55,55 @@ import { LATEST_REVIEW, REVIEWS, reviewTitle } from "./start-parts";
 <Section title="Open the tablet, area by area" intro="Six places to start in the replica. Each card opens the stories here, or the same screen in the prototype.">
 <Grid cols={3}>
   <ScreenCard
-    src={screen("prototypes-tablet-tee-sheet-grid-view--default")}
+    src={screen("prototypes-tablet-tee-sheet-sheet-views--grid-view")}
     eyebrow="Tee Sheet"
     title="The day, as a grid"
     links={[
-      { label: "Stories", to: "prototypes-tablet-tee-sheet-grid-view--default" },
+      { label: "Stories", to: "prototypes-tablet-tee-sheet-sheet-views--grid-view" },
       { label: "Open in the prototype", href: tabletPrototype("#/teesheet") },
     ]}
   >
     Times in a grid, leagues and blocks in their own colours, and the list, multi-course and back-9 views beside it.
   </ScreenCard>
   <ScreenCard
-    src={screen("prototypes-tablet-pro-shop-items-in-order--default")}
+    src={screen("prototypes-tablet-pro-shop-register-order--items-in-order")}
     eyebrow="Pro Shop"
     title="The register"
     links={[
-      { label: "Stories", to: "prototypes-tablet-pro-shop-items-in-order--default" },
+      { label: "Stories", to: "prototypes-tablet-pro-shop-register-order--items-in-order" },
       { label: "Open in the prototype", href: tabletPrototype("#/proshop") },
     ]}
   >
     The order panel on the left, the device’s tile grid on the right, and the slate action bar along the bottom.
   </ScreenCard>
   <ScreenCard
-    src={screen("prototypes-tablet-checkout--credit")}
+    src={screen("prototypes-tablet-checkout-payment--credit")}
     eyebrow="Checkout"
     title="Taking payment"
     links={[
-      { label: "Stories", to: "prototypes-tablet-checkout--credit" },
+      { label: "Stories", to: "prototypes-tablet-checkout-payment--credit" },
       { label: "Open in the prototype", href: tabletPrototype("#/pay") },
     ]}
   >
     Credit, cash, gift card, rain check, check and member charge, one story each.
   </ScreenCard>
   <ScreenCard
-    src={screen("prototypes-tablet-bay-sheet--bay-sheet")}
+    src={screen("prototypes-tablet-bay-sheet-bay-bookings--bay-sheet")}
     eyebrow="Bay Sheet"
     title="Bays through the day"
     links={[
-      { label: "Stories", to: "prototypes-tablet-bay-sheet--bay-sheet" },
+      { label: "Stories", to: "prototypes-tablet-bay-sheet-bay-bookings--bay-sheet" },
       { label: "The V2 rebuild", to: "reviews-oct-30-bay-sheet-summary--overview" },
     ]}
   >
     The shipping bay sheet. Its rebuild against the Oct 30 PRD lives in Reviews and in the V2 prototype.
   </ScreenCard>
   <ScreenCard
-    src={screen("prototypes-tablet-tabs-tab-detail--default")}
+    src={screen("prototypes-tablet-tabs-bar-tabs--tab-detail")}
     eyebrow="Restaurant"
     title="A tab"
     links={[
-      { label: "Stories", to: "prototypes-tablet-tabs-tab-detail--default" },
+      { label: "Stories", to: "prototypes-tablet-tabs-bar-tabs--tab-detail" },
       { label: "Open in the prototype", href: tabletPrototype("/tabs/t-4128") },
     ]}
   >

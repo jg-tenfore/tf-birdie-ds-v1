@@ -62,8 +62,8 @@ const doc: DsDoc = {
                     16px floor is fixing.
                 </>
             ),
-            shot: "prototypes-tablet-quick-order-empty-order--default",
-            storyId: "prototypes-tablet-quick-order-empty-order--default",
+            shot: "prototypes-tablet-quick-order-counter-orders--empty-order",
+            storyId: "prototypes-tablet-quick-order-counter-orders--empty-order",
         },
     ],
     tokens: [

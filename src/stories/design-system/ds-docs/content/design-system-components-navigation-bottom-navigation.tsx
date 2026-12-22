@@ -34,9 +34,9 @@ const doc: DsDoc = {
                     action tray sit above it, never beside it.
                 </>
             ),
-            shot: "prototypes-mobile-pro-shop--scan-mode",
+            shot: "prototypes-mobile-pro-shop-register-order--scan-mode",
             frame: "handheld",
-            storyId: "prototypes-mobile-pro-shop--scan-mode",
+            storyId: "prototypes-mobile-pro-shop-register-order--scan-mode",
         },
     ],
     birdie: [

@@ -37,8 +37,8 @@ const doc: DsDoc = {
                     the processor. The text does the work here; at 22px the spinner is under the 40px this page asks for.
                 </>
             ),
-            shot: "prototypes-mobile-tipping--authorising",
-            storyId: "prototypes-mobile-tipping--authorising",
+            shot: "prototypes-mobile-checkout-tipping--authorising",
+            storyId: "prototypes-mobile-checkout-tipping--authorising",
             frame: "handheld",
         },
     ],

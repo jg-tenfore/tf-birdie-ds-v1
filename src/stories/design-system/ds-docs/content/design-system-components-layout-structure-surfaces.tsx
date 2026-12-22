@@ -37,8 +37,8 @@ const doc: DsDoc = {
                     as in the App bar story.
                 </>
             ),
-            shot: "prototypes-tablet-pro-shop-items-in-order--default",
-            storyId: "prototypes-tablet-pro-shop-items-in-order--default",
+            shot: "prototypes-tablet-pro-shop-register-order--items-in-order",
+            storyId: "prototypes-tablet-pro-shop-register-order--items-in-order",
             tabletHash: "#/proshop",
         },
         {

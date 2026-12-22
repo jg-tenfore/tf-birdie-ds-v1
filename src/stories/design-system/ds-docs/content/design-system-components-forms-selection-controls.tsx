@@ -38,9 +38,9 @@ const doc: DsDoc = {
         {
             label: "Scan Mode, handheld as shipped",
             caption: <>A switch, used correctly: turning it on swaps the category list for barcode input at once.</>,
-            shot: "prototypes-mobile-pro-shop--scan-mode",
+            shot: "prototypes-mobile-pro-shop-register-order--scan-mode",
             frame: "handheld",
-            storyId: "prototypes-mobile-pro-shop--scan-mode",
+            storyId: "prototypes-mobile-pro-shop-register-order--scan-mode",
         },
     ],
     anatomy: [

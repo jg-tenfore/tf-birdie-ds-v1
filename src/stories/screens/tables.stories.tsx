@@ -24,7 +24,7 @@ import { appColors } from "@/theme/app-replica-tokens";
  * Replicated as-is from `references/072926/7-tables/`.
  */
 const meta = {
-    title: "Prototypes/Tablet/Tables",
+    title: "Prototypes/Tablet/Tables/Floor service",
     parameters: { layout: "fullscreen" },
 } satisfies Meta;
 
