@@ -1,0 +1,37 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { Banner, DocButton, DocLink, DocPage, Pill, Section } from "../../../docs-kit/docs-kit";
+import { ChangeCards } from "../../../reviews/change-cards";
+import { CHANGES } from "./changes";
+
+<Meta title="Reviews/Nov 12 – Rainchecks, the settled screen/Before and after" />
+
+<DocPage>
+
+<Banner
+    eyebrow="Review · Nov 12, 2026"
+    title="Before and after"
+    pills={
+        <>
+            <Pill tone="brand">{CHANGES.length} changes</Pill>
+            <Pill>Nov 12, with Weston</Pill>
+            <Pill>Back from the build</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to="reviews-nov-12-rainchecks-the-settled-screen-1-the-screen-as-settled--the-screen">The screen, as settled</DocButton>
+            <DocLink to="reviews-nov-12-rainchecks-the-settled-screen-summary--overview">Summary</DocLink>
+            <DocLink to="reviews-nov-11-rainchecks-the-opening-default-summary--overview">Nov 11, the question</DocLink>
+        </>
+    }
+>
+    Both changes on the raincheck issue screen, side by side. <b>Before</b> is the screen as Aug 31 and Nov 11 left it; <b>After</b> is
+    the screen as settled on Nov 12. Everything else on the screen is as Aug 31 settled it. Click a picture to open the story.
+</Banner>
+
+<Section title="Change by change">
+    <ChangeCards changes={CHANGES} />
+</Section>
+
+</DocPage>

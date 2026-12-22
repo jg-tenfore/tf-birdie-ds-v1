@@ -1,134 +1,313 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 
+import {
+    Banner,
+    Callout,
+    Code,
+    DocButton,
+    DocLink,
+    DocPage,
+    DocTable,
+    Pill,
+    Prose,
+    Quote,
+    Section,
+    StatusPill,
+} from "../../../docs-kit/docs-kit";
+import { ShotGrid } from "../../../reviews/review-parts";
+
 <Meta title="Reviews/Oct 6 – Create a refund as a modal/Summary" />
 
-# Oct 6 — Create a Refund, as a modal
+export const A = "reviews-oct-6-create-a-refund-as-a-modal-option-a-one-pane";
+export const B = "reviews-oct-6-create-a-refund-as-a-modal-option-b-stepped";
 
-> **Option A was chosen** on Oct 7 by Weston, Austin and Jarrett. The work
-> continued in **[100826](?path=/docs/reviews-oct-8-the-chosen-refund-summary--overview)**,
-> which carries his notes and multi-refund. This folder stays as the record of
-> the comparison — the two options as they were put side by side.
+<DocPage>
 
-One screen is being redesigned: **Create a Refund**. Everything else in the
-refund path stays as it is. Two options are drawn here so the shape can be
-chosen on screens rather than in the abstract.
+<Banner
+    eyebrow="Review · Oct 6, 2026"
+    title="Create a refund as a modal"
+    pills={
+        <>
+            <Pill>2 options</Pill>
+            <Pill tone="brand">Option A chosen Oct 7</Pill>
+            <Pill tone="amber">5 open questions</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to="reviews-oct-8-the-chosen-refund-summary--overview">The chosen refund, Oct 8</DocButton>
+            <DocLink to={`${A}--end-to-end`}>Option A, end to end</DocLink>
+            <DocLink to={`${B}--end-to-end`}>Option B, end to end</DocLink>
+            <DocLink to="prototypes-flows-refunds-overview--overview">The refund as it ships</DocLink>
+        </>
+    }
+>
+    One screen is being redesigned: <b>Create a Refund</b>. Everything else in the refund path stays as it is. Two options are drawn here
+    so the shape can be chosen on screens rather than in the abstract. <b>Option A was chosen</b> on Oct 7 by Weston, Austin and Jarrett;
+    the work continued in <b>Oct 8 – The chosen refund</b>, which carries his notes and multi-refund. This folder stays as the record of
+    the comparison: the two options as they were put side by side.
+</Banner>
 
-From the Oct 6 call with Weston:
+<Section title="What we heard" intro="From the Oct 6 call with Weston.">
+    <DocTable
+        columns={["Theme", "What was said", "Signal"]}
+        widths={["22%", "58%", "20%"]}
+        rows={[
+            [
+                "Selection is inverted",
+                <>
+                    Weston, on today’s screen: “That doesn’t make sense. So what these are doing is you’re saying what you don’t want to
+                    refund.”
+                </>,
+                <StatusPill tone="open">Fix</StatusPill>,
+            ],
+            [
+                "Stay in the system",
+                <>Weston: “Keep it in the same design system. We don’t need to do anything super crazy, but let’s clean that up.”</>,
+                <StatusPill tone="done">Agreed</StatusPill>,
+            ],
+            [
+                "A refund stays a reversal order",
+                <>Weston: “it’s a lot better that way, reporting-wise.” The design only names the new order instead of leaving it to be found.</>,
+                <StatusPill tone="done">Kept</StatusPill>,
+            ],
+            [
+                "Print receipt",
+                <>The ask from the call. The flow now ends on the refund itself, with <b>Print receipt</b>.</>,
+                <StatusPill tone="now">Ask</StatusPill>,
+            ],
+        ]}
+    />
+</Section>
 
-> *"That doesn't make sense. So what these are doing is you're saying what you
-> don't want to refund."*
+<Section title="Options and decisions" intro="Both options share every part. A decision between them is about sequence and density, not components.">
+    <DocTable
+        columns={["#", "Option", "What it is", "Status"]}
+        widths={["4%", "22%", "52%", "22%"]}
+        rows={[
+            [
+                "A",
+                <b>One pane</b>,
+                <>
+                    Items, tenders and reason on one surface, then a confirmation. The tender split is visible while the basket is being
+                    chosen. Chosen on Oct 7 by Weston, Austin and Jarrett.
+                </>,
+                <>
+                    <StatusPill tone="done">Chosen</StatusPill> <DocLink to={`${A}--whole-order`}>Option A</DocLink>
+                </>,
+            ],
+            [
+                "B",
+                <b>Stepped</b>,
+                <>Items → tenders and reason → done. One question at a time; nothing scrolls.</>,
+                <>
+                    <StatusPill tone="dropped">Not chosen</StatusPill> <DocLink to={`${B}--whole-order`}>Option B</DocLink>
+                </>,
+            ],
+        ]}
+    />
+    <div style={{ height: 16 }} />
+    <DocTable
+        columns={["", "A — One pane", "B — Stepped"]}
+        widths={["22%", "39%", "39%"]}
+        rows={[
+            [<b>Shape</b>, "Items, tenders and reason on one surface, then a confirmation", "Items → tenders + reason → done"],
+            [<b>Whole-order refund</b>, "Select all → reason → review → refund", "Select all → Next → reason → refund"],
+            [<b>Tender split visible</b>, "While the basket is being chosen", "One step later"],
+            [<b>Density</b>, "Scrolls at six lines plus two tenders", "Nothing scrolls"],
+            [
+                <b>Best when</b>,
+                "The operator wants the whole picture before committing",
+                "The counter is busy and one question at a time is easier",
+            ],
+        ]}
+    />
+</Section>
 
-> *"Keep it in the same design system. We don't need to do anything super crazy,
-> but let's clean that up."*
+<Section title="The screens" intro="Click one to open the story.">
+    <ShotGrid
+        shots={[
+            { id: `${A}--opens`, eyebrow: "Option A", title: "Opens", caption: "Nothing selected until it is chosen.", badge: "Chosen" },
+            { id: `${A}--partial`, eyebrow: "Option A", title: "Partial — one of two", caption: "Quantity inside a selected row." },
+            { id: `${A}--shortfall`, eyebrow: "Option A", title: "Shortfall — a tender removed", caption: "The shortfall, in dollars." },
+            { id: `${A}--confirm`, eyebrow: "Option A", title: "Confirm", caption: "The decisions restated, the amount on the button." },
+            { id: `${A}--complete`, eyebrow: "Option A", title: "Refund complete", caption: "The reversal order, and Print receipt." },
+            { id: `${A}--tax-included`, eyebrow: "Option A", title: "Tax has a line", caption: "Prorated tax, as its own row." },
+            { id: `${B}--whole-order`, eyebrow: "Option B", title: "Whole order", caption: "Step 1: the items." },
+            { id: `${B}--destination`, eyebrow: "Option B", title: "Step 2 — where it goes", caption: "Tenders and the reason." },
+            { id: `${B}--complete`, eyebrow: "Option B", title: "Refund complete", caption: "The same completion screen." },
+        ]}
+    />
+</Section>
 
-So: same system, same reversal-order model, one screen replaced — and the
-replacement is a **modal over the transaction**, because a refund is an act
-performed on an order and the full-screen version loses that order the moment it
-opens.
+<Section title="What happened next">
+<Prose>
 
-## The two options
+1. **Option A was chosen** on Oct 7 by Weston, Austin and Jarrett.
+2. The work continued in <DocLink to="reviews-oct-8-the-chosen-refund-summary--overview">Oct 8 – The chosen refund</DocLink>: Option A with Weston’s four notes applied, plus refunding the same order more than once.
+3. This folder is the record of the comparison. Option B is not an alternative any more.
 
-| | **A — One pane** | **B — Stepped** |
-| :-- | :-- | :-- |
-| Shape | Items, tenders and reason on one surface, then a confirmation | Items → tenders + reason → done |
-| Whole-order refund | Select all → reason → review → refund | Select all → Next → reason → refund |
-| Tender split visible | While the basket is being chosen | One step later |
-| Density | Scrolls at six lines plus two tenders | Nothing scrolls |
-| Best when | The operator wants the whole picture before committing | The counter is busy and one question at a time is easier |
+</Prose>
+</Section>
 
-Both share every part — the item row, the split, the reason picker, the totals,
-the completion screen. **There is one item row in this design, not one per
-option**, so a decision between them is a decision about sequence and density,
-not about components.
+<Section title="Still open">
+    <Callout tone="amber" title="Open questions for the ticket">
+<Prose>
 
-## Seeing the whole flow
+1. **Tax per line.** The design prorates it from the order total. If the backend can return tax per line, the summary should use that instead — it matters on mixed-rate baskets.
+2. **Refunding to a tender that was not on the order** (cash back on a card sale). Not drawn: the current app does not allow it, and nobody has said whether it should.
+3. **Permissions.** Nothing here asks who is refunding. If a manager PIN is wanted, the confirmation is where it belongs.
+4. **The reason list.** Four plus <Code>Other</Code> is a starting set, not a decision. What <Code>Other</Code> collects in the first month should decide what gets promoted into the list.
+5. **Already-refunded orders.** The modal does not yet show what a previous refund took off this order, which is the one place a double refund gets caught.
 
-Each option carries two comps of its full journey, after its individual states:
+</Prose>
+    </Callout>
+</Section>
 
-| Story | What it is |
-| :-- | :-- |
-| **End to end** | The flow, clickable: Order Lookup Results → the transaction → the modal → back to the list with the reversal order on it. Run A's, then B's, on the same refund |
-| **Flow storyboard** | The same flow as comps on one sheet — every frame a real screen at 1280×800, scaled, with captions. Made to be screenshotted into a ticket or a deck |
+<Section title="In their words">
+    <Quote cite="Weston, Oct 6 call">That doesn’t make sense. So what these are doing is you’re saying what you don’t want to refund.</Quote>
+    <Quote cite="Weston, Oct 6 call">Keep it in the same design system. We don’t need to do anything super crazy, but let’s clean that up.</Quote>
+    <Quote cite="Weston, on the reversal order">it’s a lot better that way, reporting-wise.</Quote>
+</Section>
 
-The storyboards render the same components as the prototype, so a sheet cannot
-drift away from what it documents. The walkthroughs write a **real reversal
-order** from what was actually refunded: keep one Bubly Lime and the completion
-screen, the list row and the record all say $46.46.
+<Section title="Why a modal" intro="The reasoning from the Oct 6 write-up, kept in full.">
+<Prose>
 
-**Every row in the day's list opens**, and every sale on it can be refunded —
-six lines on two tenders, a $414 driver on one card, two green fees on a single
-line. The reversals in the list open as records with REFUND dead, because a
-refund is not refundable; the device does offer it, which is recorded in the
-as-is folder and left as a question for the ticket rather than quietly fixed
-here. Eight of those orders are reconstructed to fit the row's id, time,
-customer, tender and amount — the baskets are invented, the totals are not.
+So: same system, same reversal-order model, one screen replaced — and the replacement is a **modal over the transaction**, because a refund is an act performed on an order and the full-screen version loses that order the moment it opens.
 
-Against the as-is **6 — End to end** one level up, the comparison the sheets are
-for: today's refund crosses seven surfaces and two full-screen loads; Option A
-crosses five, Option B six.
+Both options share every part — the item row, the split, the reason picker, the totals, the completion screen. **There is one item row in this design, not one per option**, so a decision between them is a decision about sequence and density, not about components.
 
-## What changed, and why
+</Prose>
+</Section>
 
-| Fixed | How |
-| :-- | :-- |
-| Selection was inverted — full quantity pre-filled, you subtracted what the guest kept | Nothing is selected until it is chosen. **Select all items** makes the common case one tap |
-| A kept line was a `0` in a stepper, identical to an included line | The checkbox carries inclusion; quantity is a second control inside a selected row, reading **1 of 2** |
-| The tender split was invisible until after the refund | Each tender prints what it will take, live. Cash first — the rule the backend already applies, now stated |
-| *"Price of selected payments is less than total price to be refunded"*, after a press | A sentence in dollars, inline, as it happens: *"$25.58 short. Add a tender, or refund fewer items."* |
-| Tax had no line to go back on, so an $18.44 charge could only return $15.44 | Tax is prorated to the share being returned and shown as its own row. Refund everything and the whole charge comes back |
-| A reason prompt that confirmed nothing, with no Cancel | Four reasons and a catch-all — short enough to answer honestly, fixed enough to report on — then a confirmation that restates the decisions and carries the amount on the button |
-| The flow ended on a list, with a banner naming no order | It ends on the refund: amount, every destination, the reversal order number, and **Print receipt** — the ask from the call |
+<Section title="Seeing the whole flow" intro="Each option carries two comps of its full journey, after its individual states.">
+    <DocTable
+        columns={["Story", "What it is"]}
+        widths={["28%", "72%"]}
+        rows={[
+            [
+                <>
+                    <b>End to end</b>
+                    <br />
+                    <DocLink to={`${A}--end-to-end`}>Option A</DocLink> <DocLink to={`${B}--end-to-end`}>Option B</DocLink>
+                </>,
+                "The flow, clickable: Order Lookup Results → the transaction → the modal → back to the list with the reversal order on it. Run A’s, then B’s, on the same refund",
+            ],
+            [
+                <>
+                    <b>Flow storyboard</b>
+                    <br />
+                    <DocLink to={`${A}--storyboard`}>Option A</DocLink> <DocLink to={`${B}--storyboard`}>Option B</DocLink>
+                </>,
+                "The same flow as comps on one sheet — every frame a real screen at 1280×800, scaled, with captions. Made to be screenshotted into a ticket or a deck",
+            ],
+        ]}
+    />
+    <div style={{ height: 16 }} />
+<Prose>
 
-## How it is drawn
+The storyboards render the same components as the prototype, so a sheet cannot drift away from what it documents. The walkthroughs write a **real reversal order** from what was actually refunded: keep one Bubly Lime and the completion screen, the list row and the record all say $46.46.
 
-The paint is the app's, not a new one. Weston asked for a cleanup inside the
-existing system, so these screens use what the product already has:
+**Every row in the day’s list opens**, and every sale on it can be refunded — six lines on two tenders, a $414 driver on one card, two green fees on a single line. The reversals in the list open as records with REFUND dead, because a refund is not refundable; the device does offer it, which is recorded in the as-is folder and left as a question for the ticket rather than quietly fixed here. Eight of those orders are reconstructed to fit the row’s id, time, customer, tender and amount — the baskets are invented, the totals are not.
+
+Against the as-is <DocLink to="prototypes-flows-refunds-6-end-to-end--refund-an-order">6 — End to end</DocLink>, the comparison the sheets are for: today’s refund crosses seven surfaces and two full-screen loads; Option A crosses five, Option B six.
+
+</Prose>
+</Section>
+
+<Section title="What changed, and why">
+    <DocTable
+        columns={["Fixed", "How"]}
+        widths={["42%", "58%"]}
+        rows={[
+            [
+                "Selection was inverted — full quantity pre-filled, you subtracted what the guest kept",
+                <>
+                    Nothing is selected until it is chosen. <b>Select all items</b> makes the common case one tap
+                </>,
+            ],
+            [
+                <>
+                    A kept line was a <Code>0</Code> in a stepper, identical to an included line
+                </>,
+                <>
+                    The checkbox carries inclusion; quantity is a second control inside a selected row, reading <b>1 of 2</b>
+                </>,
+            ],
+            [
+                "The tender split was invisible until after the refund",
+                "Each tender prints what it will take, live. Cash first — the rule the backend already applies, now stated",
+            ],
+            [
+                <>
+                    <i>Price of selected payments is less than total price to be refunded</i>, after a press
+                </>,
+                <>
+                    A sentence in dollars, inline, as it happens: <i>$25.58 short. Add a tender, or refund fewer items.</i>
+                </>,
+            ],
+            [
+                "Tax had no line to go back on, so an $18.44 charge could only return $15.44",
+                "Tax is prorated to the share being returned and shown as its own row. Refund everything and the whole charge comes back",
+            ],
+            [
+                "A reason prompt that confirmed nothing, with no Cancel",
+                "Four reasons and a catch-all — short enough to answer honestly, fixed enough to report on — then a confirmation that restates the decisions and carries the amount on the button",
+            ],
+            [
+                "The flow ended on a list, with a banner naming no order",
+                <>
+                    It ends on the refund: amount, every destination, the reversal order number, and <b>Print receipt</b> — the ask from the
+                    call
+                </>,
+            ],
+        ]}
+    />
+</Section>
+
+<Section title="How it is drawn">
+<Prose>
+
+The paint is the app’s, not a new one. Weston asked for a cleanup inside the existing system, so these screens use what the product already has:
 
 - the **navy dialog header** with a centred title, as every dialog in the app has;
-- the **grey section band** that Transaction Details puts over *Order Items* and *Payments*;
+- the **grey section band** that Transaction Details puts over _Order Items_ and _Payments_;
 - **4px corners**, square dark checkboxes, MD2 filled fields;
-- **ALL-CAPS slate / green / red action buttons** — the same `ActionButton` the bottom bar uses, in the same three tones;
+- **ALL-CAPS slate / green / red action buttons** — the same <Code>ActionButton</Code> the bottom bar uses, in the same three tones;
 - the **warning orange** the device already shows a refund shortfall in.
 
-These stories therefore render on the **replica theme**, like the as-is folder,
-rather than the design system's target-state theme. One override: every control
-sits on the **48dp touch floor** instead of the device's 40px, because this is
-the screen that moves money.
+These stories therefore render on the **replica theme**, like the as-is folder, rather than the design system’s target-state theme. One override: every control sits on the **48dp touch floor** instead of the device’s 40px, because this is the screen that moves money.
 
-## What deliberately did not change
+</Prose>
+</Section>
 
-- **A refund is still a reversal order.** Weston: *"it's a lot better that way,
-  reporting-wise."* The design only names the new order instead of leaving it to
-  be found.
-- **Allocation is still cash first**, in the order tenders were taken. The rule
-  is the backend's; this makes it legible.
-- **Order Lookup, the results list and Transaction Details are untouched** in
-  this folder. They are recorded as-is one level up.
+<Section title="What deliberately did not change">
+<Prose>
 
-## Open questions for the ticket
+- **A refund is still a reversal order.** Weston: “it’s a lot better that way, reporting-wise.” The design only names the new order instead of leaving it to be found.
+- **Allocation is still cash first**, in the order tenders were taken. The rule is the backend’s; this makes it legible.
+- **Order Lookup, the results list and Transaction Details are untouched** in this folder. They are recorded as-is in <DocLink to="prototypes-flows-refunds-overview--overview">Prototypes › Flows › Refunds</DocLink>.
 
-1. **Tax per line.** The design prorates it from the order total. If the backend
-   can return tax per line, the summary should use that instead — it matters on
-   mixed-rate baskets.
-2. **Refunding to a tender that was not on the order** (cash back on a card
-   sale). Not drawn: the current app does not allow it, and nobody has said
-   whether it should.
-3. **Permissions.** Nothing here asks who is refunding. If a manager PIN is
-   wanted, the confirmation is where it belongs.
-4. **The reason list.** Four plus `Other` is a starting set, not a decision. What `Other` collects in the first month should decide what gets promoted into the list.
-5. **Already-refunded orders.** The modal does not yet show what a previous
-   refund took off this order, which is the one place a double refund gets
-   caught.
+</Prose>
+</Section>
 
-## Where the code lives
+<Section title="Where the code lives">
+    <DocTable
+        columns={["Piece", "File"]}
+        widths={["42%", "58%"]}
+        rows={[
+            ["Shared parts, tax math, cash-first allocation", <Code>src/components/concepts/refunds/100626/refund-modal-parts.tsx</Code>],
+            ["The refund being composed, shared by both options", <Code>src/components/concepts/refunds/100626/use-refund-draft.ts</Code>],
+            ["Option A", <Code>src/components/concepts/refunds/100626/option-a-one-pane.tsx</Code>],
+            ["Option B", <Code>src/components/concepts/refunds/100626/option-b-stepped.tsx</Code>],
+        ]}
+    />
+    <div style={{ height: 16 }} />
+<Prose>
 
-| Piece | File |
-| :-- | :-- |
-| Shared parts, tax math, cash-first allocation | `src/components/concepts/refunds/100626/refund-modal-parts.tsx` |
-| The refund being composed, shared by both options | `src/components/concepts/refunds/100626/use-refund-draft.ts` |
-| Option A | `src/components/concepts/refunds/100626/option-a-one-pane.tsx` |
-| Option B | `src/components/concepts/refunds/100626/option-b-stepped.tsx` |
+Reference: <Code>references/100626/RefundFlow-new</Code> — nine captures of another tablet POS’s refund flow, used for its patterns (an explicit item/amount choice, a fixed reason list, a completion screen), not its visual design.
 
-Reference: `references/100626/RefundFlow-new` — nine captures of another tablet
-POS's refund flow, used for its patterns (an explicit item/amount choice, a
-fixed reason list, a completion screen), not its visual design.
+</Prose>
+</Section>
+
+</DocPage>

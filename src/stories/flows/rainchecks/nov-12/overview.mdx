@@ -1,109 +1,222 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 
+import {
+    Banner,
+    Callout,
+    Code,
+    DocButton,
+    DocLink,
+    DocPage,
+    DocTable,
+    Pill,
+    Prose,
+    Quote,
+    Section,
+    StatusPill,
+} from "../../../docs-kit/docs-kit";
+import { ShotGrid } from "../../../reviews/review-parts";
+
 <Meta title="Reviews/Nov 12 – Rainchecks, the settled screen/Summary" />
 
-# What changed — Nov 12
+export const S = "reviews-nov-12-rainchecks-the-settled-screen-1-the-screen-as-settled";
+export const NOV11 = "reviews-nov-11-rainchecks-the-opening-default-1-the-opening-default";
 
-**Two changes, and both of them close something.** Nov 11 asked a question and
-drew two answers without choosing. Nov 12 chose, and a second change came back
-from the build in the same conversation.
+<DocPage>
 
-Everything else on the issue screen is as Aug 31 settled it: one hole count for
-the group, rows taken off it by hand, the `SET BY HAND` flag, the cap rule, the
-reassignment dropdown, voiding, the confirmation synopsis. None of it is
-reopened here. **The entire diff is which boxes open ticked, and what shape the
-hole control is.**
+<Banner
+    eyebrow="Review · Nov 12, 2026"
+    title="Rainchecks, the settled screen"
+    pills={
+        <>
+            <Pill tone="brand">2 changes</Pill>
+            <Pill>Option B chosen</Pill>
+            <Pill tone="amber">1 open question</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to="reviews-nov-12-rainchecks-the-settled-screen-before-and-after--overview">Before and after</DocButton>
+            <DocLink to={`${S}--the-screen`}>The screen, as settled</DocLink>
+            <DocLink to={`${S}--the-whole-trip`}>The whole trip</DocLink>
+            <DocLink to="reviews-nov-11-rainchecks-the-opening-default-summary--overview">Nov 11, the question</DocLink>
+        </>
+    }
+>
+    <b>Two changes, and both of them close something.</b> Nov 11 asked a question and drew two answers without choosing. Nov 12 chose,
+    and a second change came back from the build in the same conversation. Everything else on the issue screen is as Aug 31 settled it:
+    one hole count for the group, rows taken off it by hand, the <Code>SET BY HAND</Code> flag, the cap rule, the reassignment dropdown,
+    voiding, the confirmation synopsis. None of it is reopened here. <b>The entire diff is which boxes open ticked, and what shape the
+    hole control is.</b>
+</Banner>
 
----
+<Section title="What we heard" intro="From the Nov 12 conversation with Weston, and the Nov 11 concern it answers.">
+    <DocTable
+        columns={["Theme", "What was said", "Signal"]}
+        widths={["22%", "58%", "20%"]}
+        rows={[
+            [
+                "The opening default",
+                <>
+                    Weston, looking at the Nov 11 comparison on screen, picked Option B: only the player whose RAINCHECK button was pressed
+                    opens ticked.
+                </>,
+                <StatusPill tone="done">Chosen</StatusPill>,
+            ],
+            [
+                "The concern it answers",
+                <>
+                    Ryan, Nov 11, on what Nevo brought back: “Their main concern is that they don’t notice the other ones are checked and
+                    they accidentally just issued four rain checks.”
+                </>,
+                <StatusPill tone="done">Closed</StatusPill>,
+            ],
+            [
+                "The hole control",
+                <>
+                    Weston: the build had already swapped the group slider for buttons, after Cody tried the slider and found it would not
+                    work with the way it is built.
+                </>,
+                <StatusPill tone="done">Built</StatusPill>,
+            ],
+            [
+                "Rain check or raincheck",
+                <>
+                    The screenshot from the build spells it <b>rain check</b>, two words. This design system has said <b>raincheck</b>,
+                    one word, since the first Aug 20 screen.
+                </>,
+                <StatusPill tone="open">Open</StatusPill>,
+            ],
+        ]}
+    />
+</Section>
 
-## 1. Option B is chosen
+<Section title="Options and decisions" intro="What was weighed, what was chosen, and who chose it.">
+    <DocTable
+        columns={["#", "Question", "Decision", "Status"]}
+        widths={["4%", "24%", "52%", "20%"]}
+        rows={[
+            [
+                "1",
+                "Which boxes open ticked",
+                <>
+                    <b>Option B</b>, only the player you tapped. Chosen by Weston on Nov 12. <b>Option A</b>, nobody ticked, is retired,
+                    the same way Aug 20’s Option A went once the hole-count decision was made.
+                </>,
+                <>
+                    <StatusPill tone="done">Chosen</StatusPill> <DocLink to={`${NOV11}--option-b`}>Option B</DocLink>
+                </>,
+            ],
+            [
+                "2",
+                "The shape of the group’s hole control",
+                <>
+                    One key per hole, <b>0 to 17</b>, where the group slider was. Came back from the build (Weston and Cody), and kept on
+                    its merits rather than as a concession.
+                </>,
+                <>
+                    <StatusPill tone="done">Built</StatusPill> <DocLink to={`${S}--the-old-slider`}>The slider it replaced</DocLink>
+                </>,
+            ],
+            [
+                "3",
+                "Buttons on every row too?",
+                <>No. The group control only; the rows keep the stepper. Eighteen keys once is a legible row, eighteen keys four times is a wall.</>,
+                <StatusPill tone="done">Decided</StatusPill>,
+            ],
+            [
+                "4",
+                "The end captions",
+                <>
+                    They stay. <Code>0 — never teed off</Code> and <Code>17 — all but the last</Code> now say what the first and last key
+                    mean.
+                </>,
+                <StatusPill tone="done">Decided</StatusPill>,
+            ],
+            [
+                "5",
+                "Rain check or raincheck",
+                <>Not changed here: a system-wide rename, to decide once and do in one pass.</>,
+                <StatusPill tone="open">Open</StatusPill>,
+            ],
+        ]}
+    />
+</Section>
 
-The screen opens with **only the player whose RAINCHECK button was pressed**
-ticked.
+<Section title="The screens" intro="Click one to open the story.">
+    <ShotGrid
+        shots={[
+            { id: `${S}--the-screen`, title: "The screen, as settled", caption: "Option B and the hole buttons together.", badge: "Settled" },
+            { id: `${S}--the-whole-trip`, title: "The whole trip", caption: "Tee sheet to the credits." },
+            { id: `${S}--never-teed-off`, title: "Nobody teed off", caption: "One player, 0 holes: every dollar back." },
+            { id: `${S}--mixed-holes`, title: "A nine among the eighteens", caption: "The cap rule, unchanged since Sept 3." },
+            { id: `${S}--the-old-slider`, title: "The control that was replaced", caption: "The Aug 31 slider, kept for the record." },
+        ]}
+    />
+</Section>
 
-Weston, looking at the Nov 11 comparison on screen: *"Yeah. This is the one…
-that's the one we go [with]."*
+<Section title="What to do next">
+<Prose>
 
-So Nov 11 stops being an open question. **Option A — nobody ticked — is
-retired**, the same way Aug 20's Option A went once the hole-count decision was
-made. It stays in `Flows → Rainchecks → Nov 11` as the record of how the choice
-was made, and that page should be read as history from here, not as a decision
-waiting on anyone.
+1. **Build Option B and the hole buttons.** Both are settled; nothing here waits on anyone.
+2. **Watch the risk Option B carries.** The tap now means something it did not mean before: an operator who presses whichever RAINCHECK button is nearest has chosen that player. The confirmation synopsis stands behind that, and <Code>Select all</Code> is still in the header for the genuine rained-off foursome.
+3. **Decide the spelling once**, then do it in one pass (below).
 
-What it fixes is still the thing Nevo brought back:
+</Prose>
+</Section>
 
-> *"Their main concern is that they don't notice the other ones are checked and
-> they accidentally just issued four rain checks. They'd rather have to know
-> they're doing it."* — Ryan, Nov 11
+<Section title="Still open">
+    <Callout tone="amber" title="Rain check or raincheck?">
+        The build spells it <b>rain check</b>, two words, in the title and on the action bar. This design system has said <b>raincheck</b>,
+        one word, since the first Aug 20 screen: story titles, the record, the tender, the ticket names. Not changed here, because it is a
+        system-wide rename rather than a screen edit and it would touch every raincheck story in the library. <b>Worth deciding once</b>,
+        and then doing in one pass, rather than letting the comps and the build drift apart a word at a time.
+    </Callout>
+</Section>
 
-**The risk it carries, unchanged and still worth watching:** the tap now means
-something it did not mean before. An operator who presses whichever RAINCHECK
-button is nearest has chosen that player. The confirmation synopsis is what
-stands behind that, and `Select all` is still in the header for the genuine
-rained-off foursome.
+<Section title="In their words">
+    <Quote cite="Weston, looking at the Nov 11 comparison">Yeah. This is the one… that’s the one we go [with].</Quote>
+    <Quote cite="Weston, Nov 12">
+        We did change the slider [to] the buttons. I forgot to tell you that… Cody, he tried the slider, and in the way it’s built with the
+        stuff now, he’s like, oh, that’s just not gonna work.
+    </Quote>
+    <Quote cite="Ryan, Nov 11">
+        Their main concern is that they don’t notice the other ones are checked and they accidentally just issued four rain checks. They’d
+        rather have to know they’re doing it.
+    </Quote>
+</Section>
 
----
+<Section title="Why buttons, not a slider" intro="The reasoning from the Nov 12 write-up, kept in full.">
+    <DocTable
+        columns={["", "Slider (Aug 31)", "Buttons (Nov 12)"]}
+        widths={["22%", "39%", "39%"]}
+        rows={[
+            [<b>Getting to 12</b>, "A drag that lands near it; read the number back to check", "One tap, exactly"],
+            [<b>Seeing the range</b>, "Two end captions; the middle is discovered", "Every answer on screen at once"],
+            [<b>Width</b>, "Narrow", "A full row"],
+            [<b>Repeated per row</b>, "Four imprecise drags — rejected Aug 20", "Four walls of keys — also rejected"],
+        ]}
+    />
+    <div style={{ height: 16 }} />
+<Prose>
 
-## 2. The slider is replaced by buttons
+It is worth saying plainly that it is **not a concession**. The output of this control is money. A value that is **chosen** beats a value that is approximated and then verified, and the cost is width on a landscape tablet that has it.
 
-One key per hole, **0 to 17**, where the group slider was.
+The width is also exactly why this is the **group** control only. The rows keep the stepper. Eighteen keys once is a legible row; eighteen keys four times is a wall, which is the Aug 20 argument against four sliders arriving intact on the other side of the swap.
 
-This one did not come from the design side. It came back from the build:
+**The end captions stay.** <Code>0 — never teed off</Code> and <Code>17 — all but the last</Code> were the slider’s only statement of its range. Under the buttons they do a different job: they say what the first and last key _mean_, which bare numbers do not. A <Code>0</Code> on a row of numbers is ambiguous in a way _never teed off_ is not — and <Code>0</Code> is the one value that hands back every dollar.
 
-> *"We did change the slider [to] the buttons. I forgot to tell you that… Cody,
-> he tried the slider, and in the way it's built with the stuff now, he's like,
-> oh, that's just not gonna work."* — Weston, Nov 12
+</Prose>
+</Section>
 
-It is worth saying plainly that it is **not a concession**:
+<Section title="What this cost in code" intro="Almost nothing, which is the point of having drawn it rather than estimated it.">
+<Prose>
 
-| | **Slider (Aug 31)** | **Buttons (Nov 12)** |
-| :-- | :-- | :-- |
-| **Getting to 12** | A drag that lands near it; read the number back to check | One tap, exactly |
-| **Seeing the range** | Two end captions; the middle is discovered | Every answer on screen at once |
-| **Width** | Narrow | A full row |
-| **Repeated per row** | Four imprecise drags — rejected Aug 20 | Four walls of keys — also rejected |
+- <Code>HoleButtons</Code> in <Code>group-issue.tsx</Code>, beside the stepper it does not replace.
+- <Code>holeControl</Code> threaded through <Code>GroupIssueOneStop</Code>, <Code>GroupIssueScreen</Code> and <Code>GroupIssueFlow</Code>, **defaulting to <Code>slider</Code>** — so every Aug 31 and Nov 11 story renders exactly as it did and stays the record of what was decided then.
+- The row caption reads **with the group** under the buttons, matching the build, where the slider version says _same as the group_.
+- Option B needed no new code at all. Nov 11 already built <Code>preselect</Code>; these stories just pass it.
 
-The output of this control is money. A value that is **chosen** beats a value
-that is approximated and then verified, and the cost is width on a landscape
-tablet that has it.
+</Prose>
+</Section>
 
-The width is also exactly why this is the **group** control only. The rows keep
-the stepper. Eighteen keys once is a legible row; eighteen keys four times is a
-wall, which is the Aug 20 argument against four sliders arriving intact on the
-other side of the swap.
-
-**The end captions stay.** `0 — never teed off` and `17 — all but the last` were
-the slider's only statement of its range. Under the buttons they do a different
-job: they say what the first and last key *mean*, which bare numbers do not. A
-`0` on a row of numbers is ambiguous in a way *"never teed off"* is not — and
-`0` is the one value that hands back every dollar.
-
----
-
-## What this cost in code
-
-Almost nothing, which is the point of having drawn it rather than estimated it.
-
-- `HoleButtons` in `group-issue.tsx`, beside the stepper it does not replace.
-- `holeControl` threaded through `GroupIssueOneStop`, `GroupIssueScreen` and
-  `GroupIssueFlow`, **defaulting to `slider`** — so every Aug 31 and Nov 11
-  story renders exactly as it did and stays the record of what was decided
-  then.
-- The row caption reads **with the group** under the buttons, matching the
-  build, where the slider version says *same as the group*.
-- Option B needed no new code at all. Nov 11 already built `preselect`; these
-  stories just pass it.
-
----
-
-## One open question for the build
-
-The screenshot from the build spells it **rain check**, two words — in the
-title and on the action bar. This design system has said **raincheck**, one
-word, since the first Aug 20 screen: story titles, the record, the tender, the
-ticket names.
-
-Not changed here, because it is a system-wide rename rather than a screen edit
-and it would touch every raincheck story in the library. **Worth deciding
-once**, and then doing in one pass, rather than letting the comps and the build
-drift apart a word at a time.
+</DocPage>

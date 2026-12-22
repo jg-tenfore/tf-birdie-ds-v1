@@ -1,130 +1,309 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 
+import {
+    Banner,
+    Callout,
+    Code,
+    DocButton,
+    DocLink,
+    DocPage,
+    DocTable,
+    Pill,
+    Prose,
+    Quote,
+    Section,
+    StatusPill,
+} from "../../docs-kit/docs-kit";
+import { ShotGrid } from "../../reviews/review-parts";
+
 <Meta title="Reviews/Nov 2 – Bay sheet for Cody/Summary" />
 
-# What changed — Nov 2
+export const N = "reviews-nov-2-bay-sheet-for-cody-screens";
+export const O = "reviews-oct-30-bay-sheet-screens";
+export const NOV3 = "reviews-nov-2-bay-sheet-for-cody-nov-3-follow-up--overview";
 
-> **Part of this page was overtaken on Nov 3.** Weston answered both of the
-> open questions at the foot of it, and one answer replaced the model the
-> ribbon was built on. **Read [What changed — Nov 3](?path=/docs/reviews-nov-2-bay-sheet-for-cody-nov-3-follow-up--overview)
-> first** — this page is kept as the record of what Nov 2 decided, not as a
-> description of the screens as they stand.
+<DocPage>
 
-**Everything on this page came out of the Nov 2 review with Weston and Cody.**
-It exists so there is one short list to read instead of a diff to hunt for.
+<Banner
+    eyebrow="Review · Nov 2, 2026"
+    title="Bay sheet for Cody"
+    pills={
+        <>
+            <Pill tone="brand">5 things</Pill>
+            <Pill>Option A chosen, unanimously</Pill>
+            <Pill tone="mint">3 to build</Pill>
+            <Pill tone="amber">Partly overtaken Nov 3</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to={NOV3}>Read the Nov 3 follow-up first</DocButton>
+            <DocLink to="reviews-nov-2-bay-sheet-for-cody-before-and-after--overview">Before and after</DocLink>
+            <DocLink to={`${N}--ribbon`}>The screens</DocLink>
+            <DocLink to="reviews-oct-30-bay-sheet-summary--overview">Oct 30, the first build</DocLink>
+        </>
+    }
+>
+    <b>Everything on this page came out of the Nov 2 review with Weston and Cody.</b> It exists so there is one short list to read
+    instead of a diff to hunt for. Rather than copy the screens in here, which would drift the first time one of them changes, it links to
+    them where they live: the Oct 30 screens are in <b>Oct 30 – Bay sheet</b>, and the new ones are in <b>Screens</b>, next door.
+</Banner>
 
-Rather than copy the screens in here, which would drift the first time one of
-them changes, this links to them where they live. The screens themselves are in
-**Bay Sheet Oct 30**; the five new ones are in **Nov 2 — Bay Sheet**, next door.
+<Callout tone="amber" title="Part of this page was overtaken on Nov 3.">
+    Weston answered both of the open questions at the foot of it, and one answer replaced the model the ribbon was built on.{" "}
+    <DocLink to={NOV3}>Read the Nov 3 follow-up first</DocLink> — this page is kept as the record of what Nov 2 decided, not as a
+    description of the screens as they stand.
+</Callout>
 
-**How to read the status column.** *Build it* means Justin and Weston are both
-happy and nothing is waiting on an answer — pull it and implement it, no sync
-needed. *Needs an answer* means it is built but one decision in it is a guess,
-and the guess is named. *For spec* means it is deliberately not for this
-release.
+<Section title="What we heard" intro="The Nov 2 review with Weston and Cody, in the order it came up.">
+    <DocTable
+        columns={["Theme", "What was said", "Signal"]}
+        widths={["22%", "58%", "20%"]}
+        rows={[
+            [
+                "The layout",
+                <>
+                    Option A, the calendar grid, picked unanimously. Cody: “I want to get away from that paradigm that B has.” What they were
+                    buying was less visual noise: “I like the flags for the colouring instead of the whole freaking tile being the colour.”
+                </>,
+                <StatusPill tone="done">Chosen</StatusPill>,
+            ],
+            [
+                "Bay sheet against tee sheet",
+                <>
+                    The two will look different for a while, taken on knowingly, with the plan to move the tee sheet’s elements over
+                    gradually: its detail view becoming a slide-over first.
+                </>,
+                <StatusPill tone="done">Accepted</StatusPill>,
+            ],
+            [
+                "The ribbon",
+                <>
+                    Weston named <i>simulator member</i> and <i>public</i> out loud. His whole argument for the ribbon: “that’s the pattern
+                    we’ve adopted on the tee sheet.”
+                </>,
+                <StatusPill tone="now">Rebuilt Nov 3</StatusPill>,
+            ],
+            [
+                "Where settings live",
+                <>Cody: “obviously the question is, where are they going to modify all these settings?”</>,
+                <StatusPill tone="open">Open</StatusPill>,
+            ],
+            [
+                "Several schedules in one day",
+                <>
+                    Today there is one schedule per day. A course cannot say members book 8–12, the public 12–4, members again after 8. Cade
+                    is building that on the backend.
+                </>,
+                <StatusPill tone="parked">Not yet</StatusPill>,
+            ],
+            [
+                "An old/new view toggle",
+                <>Cody’s idea, and his to implement: a button that flips a page between the new design and the old one.</>,
+                <StatusPill tone="parked">Cody’s</StatusPill>,
+            ],
+        ]}
+    />
+</Section>
 
----
+<Section
+    title="Options and decisions"
+    intro={
+        <>
+            <b>Build it</b> means Justin and Weston are both happy and nothing is waiting on an answer: pull it and implement it, no sync
+            needed. <b>Needs an answer</b> means it is built but one decision in it is a guess, and the guess is named. <b>For spec</b>{" "}
+            means it is deliberately not for this release.
+        </>
+    }
+>
+    <DocTable
+        columns={["#", "What", "Status", "Where"]}
+        widths={["5%", "50%", "22%", "23%"]}
+        rows={[
+            [
+                <b>—</b>,
+                <>
+                    <b>The layout: Option A, the calendar grid</b>, with a thin coloured edge on each chip instead of a tile of solid colour.
+                    Picked unanimously by Weston and Cody. Option B is kept, not chosen, as the record of what was weighed.
+                </>,
+                <StatusPill tone="done">Chosen</StatusPill>,
+                <>
+                    <DocLink to={`${O}--sheet`}>1 — The day</DocLink> <DocLink to={`${O}--sheet-rows`}>Option B, not chosen</DocLink>
+                </>,
+            ],
+            [
+                <b>A</b>,
+                <>
+                    <b>The ribbon reports the membership, not the bay.</b> Teal simulator member, violet member, grey public. The legend names
+                    all three.
+                </>,
+                <>
+                    <StatusPill tone="now">Answered Nov 3</StatusPill> and rebuilt: there is no fixed status set; the colour comes off the
+                    membership record
+                </>,
+                <DocLink to={`${N}--ribbon`}>A — Ribbon by membership</DocLink>,
+            ],
+            [
+                <b>B</b>,
+                <>
+                    <b>Full-card colour</b>, for the first course that says it cannot tell 4px ribbons apart. A course-level preference, not a
+                    per-user toggle.
+                </>,
+                <>
+                    <StatusPill tone="parked">For spec</StatusPill> ship A, keep this in a back pocket
+                </>,
+                <DocLink to={`${N}--full-card`}>B — Full-card colour</DocLink>,
+            ],
+            [
+                <b>C</b>,
+                <>
+                    <b>Block several bays at once</b>, with a checkbox per bay in the dropdown that was already there.
+                </>,
+                <StatusPill tone="done">Build it</StatusPill>,
+                <DocLink to={`${N}--block-multi-bay`}>C — Block several bays</DocLink>,
+            ],
+            [
+                <b>D</b>,
+                <>
+                    <b>The edit dialog rebuilt to match the booking dialog</b>: same controls, same order, inline customer picker, occasion on
+                    both.
+                </>,
+                <StatusPill tone="done">Build it</StatusPill>,
+                <DocLink to={`${N}--dialog-edit-aligned`}>D — Edit, aligned with create</DocLink>,
+            ],
+            [
+                <b>E</b>,
+                <>
+                    <b>The slide-over is 560 wide.</b> Three were built to compare; 560 is the default.
+                </>,
+                <>
+                    <StatusPill tone="done">Build it</StatusPill> subject to your keyboard test
+                </>,
+                <>
+                    <DocLink to={`${N}--peek-wide`}>560, chosen</DocLink> <DocLink to={`${N}--peek-snug`}>420</DocLink>{" "}
+                    <DocLink to={`${N}--peek-roomy`}>480</DocLink>
+                </>,
+            ],
+            [
+                <b>—</b>,
+                <>
+                    <s>Three rates, one per status.</s> Asked Weston to fill in a middle row.
+                </>,
+                <StatusPill tone="dropped">Withdrawn Nov 3</StatusPill>,
+                <DocLink to={NOV3}>Nov 3 follow-up</DocLink>,
+            ],
+        ]}
+    />
+</Section>
 
-## The decision that frames the rest
+<Section title="The screens" intro="The seven Nov 2 stories. Click one to open it.">
+    <ShotGrid
+        shots={[
+            { id: `${N}--ribbon`, eyebrow: "A", title: "Ribbon by membership", caption: "Rebuilt Nov 3 on the membership record." },
+            { id: `${N}--full-card`, eyebrow: "B", title: "Full-card colour, the fallback", caption: "For spec." },
+            { id: `${N}--block-multi-bay`, eyebrow: "C", title: "Block several bays", caption: "Build it." },
+            { id: `${N}--dialog-edit-aligned`, eyebrow: "D", title: "Edit, aligned with create", caption: "Build it." },
+            { id: `${N}--peek-snug`, eyebrow: "E", title: "Panel at 420", caption: "Compared, not chosen." },
+            { id: `${N}--peek-roomy`, eyebrow: "F", title: "Panel at 480", caption: "Compared, not chosen." },
+            { id: `${N}--peek-wide`, eyebrow: "G", title: "Panel at 560", caption: "The default.", badge: "Chosen" },
+        ]}
+    />
+</Section>
 
-**Option A was picked, unanimously.** The calendar grid, with a thin coloured
-edge on each chip instead of a tile of solid colour. It is now just
-[1 — The day](?path=/story/reviews-oct-30-bay-sheet-screens--sheet).
+<Section title="What to do next">
+<Prose>
 
-Option B — the same day drawn in the tee sheet's language — is kept as
-[Option B, not chosen](?path=/story/reviews-oct-30-bay-sheet-screens--sheet-rows) so the
-record of what was weighed survives. Nothing from Nov 2 was applied to it.
+1. **Build C, D and E** (multi-bay blocks, the aligned edit dialog, the 560 slide-over). Nothing is waiting on an answer.
+2. **Build A as rebuilt on Nov 3**, not as drawn here: the ribbon reads the membership record. See the <DocLink to={NOV3}>Nov 3 follow-up</DocLink>.
+3. **Keep B for spec.** Ship A, keep full-card in a back pocket.
 
-This leaves the bay sheet and the tee sheet looking different for a while,
-which the review took on knowingly, with the plan to move the tee sheet's
-elements over gradually — its detail view becoming a slide-over first.
+</Prose>
+</Section>
 
----
+<Section title="Still open">
+    <Callout tone="amber" title="Waiting on an answer">
+<Prose>
 
-## The five things
+- **The colours on the ribbon.** _Answered Nov 3:_ there is no fixed set. A course creates unlimited memberships and picks each one’s colour on the plan, and the tee sheet already draws those colours.
+- **Where a course would set the full-card preference.** Cody raised it, and nothing here answers it. _Still open after Nov 3_, now with a second part: with courses choosing their own colours, a filled card cannot assume white text. That half is solved (the ink flips per chip); where the preference lives is still unanswered.
 
-| # | What | Status | Where |
-| :-- | :-- | :-- | :-- |
-| **A** | **The ribbon reports the membership, not the bay.** Teal simulator member, violet member, grey public. The legend names all three. | **Answered Nov 3, and rebuilt** — there is no fixed status set; the colour comes off the membership record | [A — Ribbon by membership](?path=/story/reviews-nov-2-bay-sheet-for-cody-screens--ribbon) |
-| **B** | **Full-card colour**, for the first course that says it cannot tell 4px ribbons apart. A course-level preference, not a per-user toggle. | **For spec** — ship A, keep this in a back pocket | [B — Full-card colour](?path=/story/reviews-nov-2-bay-sheet-for-cody-screens--full-card) |
-| **C** | **Block several bays at once**, with a checkbox per bay in the dropdown that was already there. | **Build it** | [C — Block several bays](?path=/story/reviews-nov-2-bay-sheet-for-cody-screens--block-multi-bay) |
-| **D** | **The edit dialog rebuilt to match the booking dialog** — same controls, same order, inline customer picker, occasion on both. | **Build it** | [D — Edit, aligned with create](?path=/story/reviews-nov-2-bay-sheet-for-cody-screens--dialog-edit-aligned) |
-| **E** | **The slide-over is 560 wide.** Three were built to compare; 560 is the default. | **Build it** — subject to your keyboard test | [560, chosen](?path=/story/reviews-nov-2-bay-sheet-for-cody-screens--peek-wide) · compare [420](?path=/story/reviews-nov-2-bay-sheet-for-cody-screens--peek-snug) · [480](?path=/story/reviews-nov-2-bay-sheet-for-cody-screens--peek-roomy) |
+</Prose>
+    </Callout>
+</Section>
 
----
+<Section title="In their words">
+    <Quote cite="Cody, Nov 2">I want to get away from that paradigm that B has.</Quote>
+    <Quote cite="Nov 2 review">I like the flags for the colouring instead of the whole freaking tile being the colour.</Quote>
+    <Quote cite="Weston, Nov 2">that’s the pattern we’ve adopted on the tee sheet</Quote>
+    <Quote cite="Cody, Nov 2">obviously the question is, where are they going to modify all these settings?</Quote>
+</Section>
 
-## ~~Three rates, one per status~~ — withdrawn Nov 3
+<Section title="The decision that frames the rest">
+<Prose>
 
-This section asked Weston to fill in a middle row. He answered by showing the
-fee screen, and **the table was the wrong shape entirely** — pricing is not
-off-peak and peak, it is a list of named fees each carrying its own window,
-weekdays, memberships and priority. Nothing here survives. See
-[What changed — Nov 3](?path=/docs/reviews-nov-2-bay-sheet-for-cody-nov-3-follow-up--overview).
+**Option A was picked, unanimously.** The calendar grid, with a thin coloured edge on each chip instead of a tile of solid colour. It is now just <DocLink to={`${O}--sheet`}>1 — The day</DocLink>.
 
----
+Option B — the same day drawn in the tee sheet’s language — is kept as <DocLink to={`${O}--sheet-rows`}>Option B, not chosen</DocLink> so the record of what was weighed survives. Nothing from Nov 2 was applied to it.
 
-## The two things waiting on an answer
+This leaves the bay sheet and the tee sheet looking different for a while, which the review took on knowingly, with the plan to move the tee sheet’s elements over gradually — its detail view becoming a slide-over first.
 
-**1. The colours on the ribbon.** Weston named *simulator member* and *public*
-out loud, so the set is Simulator Member / Member / Public, and that part is
-settled. The **colours** are not: they were picked to stay apart at 4px and to
-avoid the green that already means *paid*, not matched to anything. If the tee
-sheet's membership bar already has values for these statuses, those should win
-— Weston's whole argument for the ribbon was *"that's the pattern we've adopted
-on the tee sheet,"* and staff should not have to learn it twice. A screenshot
-of that bar is enough. It is a data change in `bay-data.ts`.
+</Prose>
+</Section>
 
-The list could also be wrong, if a course has more than three types. Same file,
-same shape, no code change.
+<Section title="Three rates, one per status — withdrawn Nov 3">
+<Prose>
 
-> **Answered Nov 3 — and the last paragraph was the right worry.** There is no
-> fixed set at all. A course creates unlimited memberships and picks each
-> one's colour on the plan, and the tee sheet already draws those colours.
-> The three invented colours are gone and the ribbon reads the membership
-> record. Rebuilt, not patched.
+This section asked Weston to fill in a middle row. He answered by showing the fee screen, and **the table was the wrong shape entirely** — pricing is not off-peak and peak, it is a list of named fees each carrying its own window, weekdays, memberships and priority. Nothing here survives. See the <DocLink to={NOV3}>Nov 3 follow-up</DocLink>.
 
-**2. Where a course would set the full-card preference.** Cody raised this
-himself — *"obviously the question is, where are they going to modify all these
-settings?"* — and nothing here answers it. Deliberately left, because
-full-card is a fallback for a complaint nobody has made yet, and the complaint
-would also be the brief for where the switch lives.
+</Prose>
+</Section>
 
-> **Still open after Nov 3**, and now with a second part to it: with courses
-> choosing their own colours, a filled card cannot assume white text. That
-> half is solved — the ink flips per chip — but where the preference lives is
-> still unanswered.
+<Section title="The two things that were waiting on an answer">
+<Prose>
 
-**Settled since the review, for the record:** the slide-over is 560, and
-multi-bay blocking fans out on edit as well as create — ticking extra bays on
-an existing block moves that one and creates the rest, because *"also block
-these"* is what the extra ticks mean.
+**1. The colours on the ribbon.** Weston named _simulator member_ and _public_ out loud, so the set is Simulator Member / Member / Public, and that part is settled. The **colours** are not: they were picked to stay apart at 4px and to avoid the green that already means _paid_, not matched to anything. If the tee sheet’s membership bar already has values for these statuses, those should win — Weston’s whole argument for the ribbon was _that’s the pattern we’ve adopted on the tee sheet_, and staff should not have to learn it twice. A screenshot of that bar is enough. It is a data change in <Code>bay-data.ts</Code>.
 
----
+The list could also be wrong, if a course has more than three types. Same file, same shape, no code change.
 
-## Noted, and deliberately not built yet
+</Prose>
+    <Callout title="Answered Nov 3 — and the last paragraph was the right worry.">
+        There is no fixed set at all. A course creates unlimited memberships and picks each one’s colour on the plan, and the tee sheet
+        already draws those colours. The three invented colours are gone and the ribbon reads the membership record. Rebuilt, not patched.
+    </Callout>
+<Prose>
 
-**Several schedules in one day.** From the top of the review: today there is
-one schedule per day and no way to break a day into parts, so a course cannot
-say members book 8–12, the public books 12–4, and members again after 8. Cade
-is building that on the backend. It will change how the day is drawn — named
-windows down the clock gutter, and probably a rule about which bookings may
-land in which window — and that is a design pass of its own rather than a
-tweak to these screens. Say when it is close and it gets specced.
+**2. Where a course would set the full-card preference.** Cody raised this himself — _obviously the question is, where are they going to modify all these settings?_ — and nothing here answers it. Deliberately left, because full-card is a fallback for a complaint nobody has made yet, and the complaint would also be the brief for where the switch lives.
 
-**The old/new view toggle.** Cody's idea, and his to implement: a button that
-flips a page between the new design and the old one, cached per device until
-the next install. Nothing is needed from design for it.
+</Prose>
+    <Callout tone="amber" title="Still open after Nov 3, and now with a second part to it.">
+        With courses choosing their own colours, a filled card cannot assume white text. That half is solved — the ink flips per chip — but
+        where the preference lives is still unanswered.
+    </Callout>
+<Prose>
 
----
+**Settled since the review, for the record:** the slide-over is 560, and multi-bay blocking fans out on edit as well as create — ticking extra bays on an existing block moves that one and creates the rest, because _also block these_ is what the extra ticks mean.
 
-## How this category will work from here
+</Prose>
+</Section>
 
-Anything new or revised gets a dated page like this one, and the screens it
-touches get linked rather than copied. Items that Justin and Weston have both
-signed off say **build it** — that is the mark to look for, and it means no
-sync is needed first. Anything either of them wants to talk through says
-**needs an answer** and names the question.
+<Section title="Noted, and deliberately not built yet">
+<Prose>
 
-The Linear tickets follow the Rain Checks shape, since that worked: one parent
-project, smaller child tickets per phase, so phase 1 can ship while phase 2
-sits still.
+**Several schedules in one day.** From the top of the review: today there is one schedule per day and no way to break a day into parts, so a course cannot say members book 8–12, the public books 12–4, and members again after 8. Cade is building that on the backend. It will change how the day is drawn — named windows down the clock gutter, and probably a rule about which bookings may land in which window — and that is a design pass of its own rather than a tweak to these screens. Say when it is close and it gets specced.
+
+**The old/new view toggle.** Cody’s idea, and his to implement: a button that flips a page between the new design and the old one, cached per device until the next install. Nothing is needed from design for it.
+
+</Prose>
+</Section>
+
+<Section title="How this category will work from here">
+<Prose>
+
+Anything new or revised gets a dated page like this one, and the screens it touches get linked rather than copied. Items that Justin and Weston have both signed off say **build it** — that is the mark to look for, and it means no sync is needed first. Anything either of them wants to talk through says **needs an answer** and names the question.
+
+The Linear tickets follow the Rain Checks shape, since that worked: one parent project, smaller child tickets per phase, so phase 1 can ship while phase 2 sits still.
+
+</Prose>
+</Section>
+
+</DocPage>

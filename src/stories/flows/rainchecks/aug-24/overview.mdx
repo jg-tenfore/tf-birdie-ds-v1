@@ -1,133 +1,267 @@
 import { Meta } from "@storybook/addon-docs/blocks";
 
+import { Banner, Callout, Code, DocButton, DocLink, DocPage, DocTable, Pill, Prose, Quote, Section, StatusPill } from "../../../docs-kit/docs-kit";
+import { ShotGrid } from "../../../reviews/review-parts";
+
 <Meta title="Reviews/Aug 24 – The raincheck nobody can find/Summary" />
 
-# Aug 24 — the raincheck nobody can find
+export const T = "reviews-aug-24-the-raincheck-nobody-can-find-1-the-counter-moment";
+export const L = "reviews-aug-24-the-raincheck-nobody-can-find-2-the-searchable-listing";
+export const R = "reviews-aug-24-the-raincheck-nobody-can-find-3-the-payment-result";
+export const E2E = "reviews-aug-24-the-raincheck-nobody-can-find-4-start-to-finish";
+export const AUG31 = "reviews-aug-31-rainchecks-the-chosen-solution-summary--overview";
+export const RECORD = "archive-rainchecks-record-and-register-3-the-credit-on-the-record--default";
 
-Concepts, not decisions. Nothing here is wired into the prototype.
+<DocPage>
 
-## The incident
+<Banner
+    eyebrow="Review · Aug 24, 2026"
+    title="The raincheck nobody can find"
+    pills={
+        <>
+            <Pill tone="brand">3 options</Pill>
+            <Pill>4 screens</Pill>
+            <Pill tone="mint">Option B chosen, Aug 24</Pill>
+            <Pill tone="amber">1 blocker</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to={`${T}--nothing-spendable`}>Nothing spendable</DocButton>
+            <DocLink to={`${E2E}--today`}>Today, start to finish</DocLink>
+            <DocLink to={`${E2E}--proposed`}>Proposed, start to finish</DocLink>
+            <DocLink to={AUG31}>Aug 31, the chosen solution</DocLink>
+        </>
+    }
+>
+    A customer says a raincheck covers the sale; the employee searches, <b>nothing comes up</b>, and only a manager in Buck finds that it
+    was used at a different course weeks ago. Concepts, not decisions, and nothing here is wired into the prototype. The common case turns
+    out to be an <b>empty-state</b> problem, not a search problem; three options answer the harder case, where the credit is under another
+    name.
+</Banner>
 
-> *"Employee says that'll be $100. Customer says I have a raincheck that covers
-> this. Employee clicks raincheck payment type and searches customer name.
-> **Nothing comes up.** Employee says 'I don't see it here.' Customer gets mad.
-> Employee has to talk to the manager to look it up in buck and then they find
-> out **customer used it at a different course a few weeks ago**."*
+<Callout title="Outcome:">
+    <b>Option B — Available / History tabs</b> was chosen for the RAIN tender (Aug 24). Options A and C are retired. B did not ship as drawn:
+    Aug 31 closed its two weak spots — the Available tab may never render empty, and a live credit found in History can be spent. See{" "}
+    <DocLink to={AUG31}>Aug 31 – Rainchecks, the chosen solution</DocLink>.
+</Callout>
 
-And the written requirement alongside it:
+<Section title="What we heard" intro="The incident, the written requirement, and the worries that came with them.">
+    <DocTable
+        columns={["Theme", "What was said", "Signal"]}
+        widths={["22%", "58%", "20%"]}
+        rows={[
+            [
+                "The incident",
+                <>
+                    The employee searches the customer’s name at the RAIN tender. <b>Nothing comes up.</b> A manager has to look it up in Buck
+                    and finds the customer <b>used it at a different course a few weeks ago</b>.
+                </>,
+                <StatusPill tone="open">Problem</StatusPill>,
+            ],
+            [
+                "A searchable listing",
+                <>“Add a searchable raincheck listing, including filters like expired.” Issuance date, course and every activity on it.</>,
+                <StatusPill tone="now">Ask</StatusPill>,
+            ],
+            [
+                "The same facts on the receipt",
+                <>“This info should also be available in the raincheck payment result.”</>,
+                <StatusPill tone="now">Ask</StatusPill>,
+            ],
+            [
+                "Not another screen",
+                <>Weston named the tension: staff could be told to go to customer lookup, but it would send them to another screen.</>,
+                <StatusPill tone="next">Tension</StatusPill>,
+            ],
+            [
+                "Performance",
+                <>A worry that including exhausted rainchecks would slow down search for the common case of actually using one.</>,
+                <StatusPill tone="open">Concern</StatusPill>,
+            ],
+        ]}
+    />
+</Section>
 
-> *"Add a searchable raincheck listing, including filters like expired. Ability
-> to see raincheck issuance date/course and any activities on that raincheck.
-> This info should also be available in the raincheck payment result."*
+<Section title="Options and decisions" intro="All three share the same default and the same fix for the common case. They differ only in the search path.">
+    <DocTable
+        columns={["#", "Approach", "Bets that", "Costs", "Status"]}
+        widths={["5%", "29%", "24%", "22%", "20%"]}
+        rows={[
+            [
+                "A",
+                "One list, never empty. Spendable on top, the rest below a divider with a reason",
+                "The operator should never need a second screen or a second question",
+                "The densest results of the three",
+                <>
+                    <StatusPill tone="dropped">Retired</StatusPill> <DocLink to={`${T}--option-a`}>Option A</DocLink>
+                </>,
+            ],
+            [
+                "B",
+                <>
+                    <i>Available</i> / <i>History</i> as sibling tabs, with a count badge
+                </>,
+                "Keep the common path pristine; make the awkward one deliberate",
+                "The badge is the only thing preventing a repeat of the incident",
+                <>
+                    <StatusPill tone="done">Chosen, Aug 24</StatusPill> <DocLink to={`${T}--option-b`}>Option B</DocLink>
+                </>,
+            ],
+            [
+                "C",
+                <>
+                    The customer’s record, opened <b>over</b> the sale
+                </>,
+                "This history already exists and does not want rebuilding in a tender pane",
+                "Still a second surface; discoverability does the work",
+                <>
+                    <StatusPill tone="dropped">Retired</StatusPill> <DocLink to={`${T}--option-c`}>Option C</DocLink>
+                </>,
+            ],
+            [
+                "—",
+                <>The default for all three: say what happened when nothing is spendable, with no search</>,
+                "The incident as told needs no search at all",
+                "None",
+                <>
+                    <StatusPill tone="done">Kept</StatusPill> <DocLink to={`${T}--nothing-spendable`}>Nothing spendable</DocLink>
+                </>,
+            ],
+        ]}
+    />
+</Section>
 
-## What actually goes wrong
+<Section title="The screens" intro="Click one to open the story.">
+    <ShotGrid
+        shots={[
+            { id: `${T}--nothing-spendable`, eyebrow: "1 — The counter moment", title: "Nothing spendable", caption: "The fix for the incident as described." },
+            { id: `${T}--option-a`, eyebrow: "Option A", title: "Never say nothing", caption: "Retired." },
+            { id: `${T}--option-b`, eyebrow: "Option B", title: "Available / History tabs", badge: "Chosen" },
+            { id: `${T}--option-c`, eyebrow: "Option C", title: "The record, over the sale", caption: "Retired." },
+            { id: `${L}--default`, eyebrow: "2 — The listing", title: "Every credit, all courses", caption: "Find me this raincheck." },
+            { id: `${L}--one-credit-open`, eyebrow: "2 — The listing", title: "One credit, every activity" },
+            { id: `${R}--issued-elsewhere`, eyebrow: "3 — The payment result", title: "Issued at another course" },
+            { id: `${E2E}--today`, eyebrow: "4 — Start to finish", title: "Today", caption: "Ends with a manager and Buck." },
+            { id: `${E2E}--proposed`, eyebrow: "4 — Start to finish", title: "Proposed", caption: "Settled at the counter." },
+        ]}
+    />
+</Section>
 
-`searchRainchecks` filters on `isRedeemable`, which excludes spent, voided **and**
-expired credits. So a used raincheck does not rank low — **it does not exist**.
+<Section title="What to do next">
+<Prose>
 
-The operator gets an empty list and reads it as *"this customer has no
-raincheck."* The true answer was *"they had one, they used it, here is where."*
-Two different facts, one answer. That collapse is the whole incident, and the
-manager step exists to undo it.
+1. **Check the device first.** Is search scoped to the current course today? This is the one genuine blocker (below).
+2. **Fix the default before the search.** <DocLink to={`${T}--nothing-spendable`}>Nothing spendable</DocLink> closes the incident as told, with no search at all.
+3. **Choose A, B or C for the harder case** — noting they are not exclusive: A’s never-empty default could ship with C’s overlay for the deep case. _Done: B, Aug 24; carried into Aug 31._
 
-## The fact that had nowhere to live
+</Prose>
+</Section>
+
+<Section title="Still open">
+    <Callout tone="amber" title="Questions this page left open">
+<Prose>
+
+- **Is search scoped to the current course today?** If a customer’s _unspent_ credit from another course is also invisible, that is a worse bug than the used one — a live credit failing at the wrong terminal — and it should lead this work rather than follow it. **Nobody has checked the device.** This is the one genuine blocker. See <DocLink to={`${E2E}--found-elsewhere`}>The near miss</DocLink>.
+- **Can an expired credit be honoured with a manager override?** The listing needs to know whether <Code>expired</Code> means _dead_ or _ask someone_. It also decides whether the expired filter is a report or a worklist.
+- **Should a course see every course’s credits by default,** or its own first? Showing everything is what makes the cross-course case answerable; a shop may reasonably want its own numbers first.
+- **Which of A, B or C** — and it is worth noting they are not exclusive. A’s never-empty default could ship with C’s overlay for the deep case. _Answered: B, Aug 24._
+
+</Prose>
+    </Callout>
+</Section>
+
+<Section title="In their words">
+    <Quote cite="The incident">
+        Employee says that’ll be $100. Customer says I have a raincheck that covers this. Employee clicks raincheck payment type and searches
+        customer name. Nothing comes up. Employee says ‘I don’t see it here.’ Customer gets mad. Employee has to talk to the manager to look
+        it up in buck and then they find out customer used it at a different course a few weeks ago.
+    </Quote>
+    <Quote cite="The written requirement">
+        Add a searchable raincheck listing, including filters like expired. Ability to see raincheck issuance date/course and any activities
+        on that raincheck. This info should also be available in the raincheck payment result.
+    </Quote>
+    <Quote cite="Weston">we could just tell the employee to go to customer look up… but it would send them to another screen.</Quote>
+    <Quote cite="The performance worry">
+        My worry is if we include all exhausted rainchecks it will slow down the search for the more common use case of actually using a
+        raincheck when there is one.
+    </Quote>
+</Section>
+
+<Section title="What actually goes wrong" intro="The reasoning from the Aug 24 write-up, kept in full.">
+<Prose>
+
+<Code>searchRainchecks</Code> filters on <Code>isRedeemable</Code>, which excludes spent, voided **and** expired credits. So a used raincheck does not rank low — **it does not exist**.
+
+The operator gets an empty list and reads it as _“this customer has no raincheck.”_ The true answer was _“they had one, they used it, here is where.”_ Two different facts, one answer. That collapse is the whole incident, and the manager step exists to undo it.
+
+</Prose>
+</Section>
+
+<Section title="The fact that had nowhere to live">
+<Prose>
 
 **The model had no course.** Not on the credit, not on a redemption.
 
-*"Used it at a different course"* is the load-bearing detail of the story, and
-until Aug 24 there was nowhere to record it — so the terminal could say a credit
-was empty but never *where* it went. Everything else in this folder is
-presentation; this part is data, and it gates the rest.
+_Used it at a different course_ is the load-bearing detail of the story, and until Aug 24 there was nowhere to record it — so the terminal could say a credit was empty but never _where_ it went. Everything else in this folder is presentation; this part is data, and it gates the rest.
 
-`Raincheck.course` and `Redemption.course` now exist, because a credit cut at one
-course and spent at another over several visits is the ordinary case in a
-multi-course operation.
+<Code>Raincheck.course</Code> and <Code>Redemption.course</Code> now exist, because a credit cut at one course and spent at another over several visits is the ordinary case in a multi-course operation.
 
-## The reframe
+</Prose>
+</Section>
 
-Weston framed this as a search problem. **The common case is an empty-state
-problem**, and that is a better place to fix it.
+<Section title="The reframe">
+<Prose>
 
-The tender already opens on the cart customer's credits with no search. In the
-incident the employee *searched* — which means the default view had already
-failed them. If the default instead says:
+Weston framed this as a search problem. **The common case is an empty-state problem**, and that is a better place to fix it.
 
-> **No credits available.** Weston Senior has had 3 rainchecks. The most recent
-> activity was 5/02/2026 at Falls Road — Twilight green fee.
+The tender already opens on the cart customer’s credits with no search. In the incident the employee _searched_ — which means the default view had already failed them. If the default instead says:
 
-…nobody types anything, nobody says *"I don't see it here"*, and the customer
-hears a resolution instead of a denial. See **1 — The counter moment → Nothing
-spendable**, which is the fix for the incident as described and involves no
-search at all.
+> **No credits available.** Weston Senior has had 3 rainchecks. The most recent activity was 5/02/2026 at Falls Road — Twilight green fee.
 
-Search options only matter for the harder case: the credit is under another name.
+…nobody types anything, nobody says _I don’t see it here_, and the customer hears a resolution instead of a denial. See <DocLink to={`${T}--nothing-spendable`}>1 — The counter moment → Nothing spendable</DocLink>, which is the fix for the incident as described and involves no search at all.
 
-## Three options for the harder case
+Search options only matter for the harder case: the credit is under another name. The real fork is **where a credit’s history lives when you are mid-sale**.
 
-The real fork is **where a credit's history lives when you are mid-sale**. Weston
-named the tension himself — *"we could just tell the employee to go to customer
-look up… but it would send them to another screen."*
+</Prose>
+</Section>
 
-| | Approach | Bets that | Costs |
-| :-- | :-- | :-- | :-- |
-| **A** | One list, never empty. Spendable on top, the rest below a divider with a reason | The operator should never need a second screen or a second question | The densest results of the three |
-| **B** | *Available* / *History* as sibling tabs, with a count badge | Keep the common path pristine; make the awkward one deliberate | The badge is the only thing preventing a repeat of the incident |
-| **C** | The customer's record, opened **over** the sale | This history already exists and does not want rebuilding in a tender pane | Still a second surface; discoverability does the work |
-
-All three share the same default and the same fix for the common case. They
-differ only in the search path, so switching between them is a sideways move.
-
-## On the performance worry
-
-> *"My worry is if we include all exhausted rainchecks it will slow down the
-> search for the more common use case of actually using a raincheck when there is
-> one."*
+<Section title="On the performance worry">
+<Prose>
 
 Worth pushing back on, gently.
 
-**Search is not the common case.** The tender opens on the cart customer's
-credits without a search at all, so by the time anyone types, the default has
-already failed them — and that is precisely the moment they want everything.
+**Search is not the common case.** The tender opens on the cart customer’s credits without a search at all, so by the time anyone types, the default has already failed them — and that is precisely the moment they want everything.
 
-**The cost is not query time.** It is an indexed lookup on one customer either
-way. The cost is visual noise, and noise is solved by **ranking, not omission**.
-Spendable credits stay first on screen; nothing has to be hidden to keep them
-there. Omission is what produced the empty list in the first place.
+**The cost is not query time.** It is an indexed lookup on one customer either way. The cost is visual noise, and noise is solved by **ranking, not omission**. Spendable credits stay first on screen; nothing has to be hidden to keep them there. Omission is what produced the empty list in the first place.
 
-## What was already built
+</Prose>
+</Section>
 
-Weston's first proposal — rainchecks on Customer Lookup, current plus expired —
-**already exists**: see **Record & register → 3**, which splits money owed from
-money lapsed and opens a credit with every redemption on it. Worth knowing before
-anyone rebuilds it. His second proposal, searching exhausted credits from the
-payment screen, is the genuinely new part and is what **1 — The counter moment**
-explores.
+<Section title="What was already built">
+<Prose>
 
-## What each screen answers
+Weston’s first proposal — rainchecks on Customer Lookup, current plus expired — **already exists**: see <DocLink to={RECORD}>Record & register → 3</DocLink> (now in the Archive), which splits money owed from money lapsed and opens a credit with every redemption on it. Worth knowing before anyone rebuilds it. His second proposal, searching exhausted credits from the payment screen, is the genuinely new part and is what <DocLink to={`${T}--option-a`}>1 — The counter moment</DocLink> explores.
 
-| Screen | Question |
-| :-- | :-- |
-| **1 — The counter moment** | *Can this customer pay with a raincheck, and if not, why not?* |
-| **2 — The searchable listing** | *Find me this raincheck* — when the name is not matching |
-| **3 — The payment result** | *What happened to it* — so next month's question is answered by the receipt |
-| **Record & register → 3** | *What does this person have?* — when you already know who they are |
+</Prose>
+</Section>
 
-The listing and the record are **not** duplicates. The record assumes you have
-identified the customer. The listing is for when you have not: a misspelling, a
-spouse's booking, a company account, or a slip carrying nothing but an id.
+<Section title="What each screen answers">
+    <DocTable
+        columns={["Screen", "Question"]}
+        widths={["34%", "66%"]}
+        rows={[
+            [<DocLink to={`${T}--nothing-spendable`}>1 — The counter moment</DocLink>, <i>Can this customer pay with a raincheck, and if not, why not?</i>],
+            [<DocLink to={`${L}--default`}>2 — The searchable listing</DocLink>, <><i>Find me this raincheck</i> — when the name is not matching</>],
+            [<DocLink to={`${R}--partly-used`}>3 — The payment result</DocLink>, <><i>What happened to it</i> — so next month’s question is answered by the receipt</>],
+            [<DocLink to={RECORD}>Record & register → 3</DocLink>, <><i>What does this person have?</i> — when you already know who they are</>],
+        ]}
+    />
+<Prose>
 
-## Still open
+The listing and the record are **not** duplicates. The record assumes you have identified the customer. The listing is for when you have not: a misspelling, a spouse’s booking, a company account, or a slip carrying nothing but an id.
 
-- **Is search scoped to the current course today?** If a customer's *unspent*
-  credit from another course is also invisible, that is a worse bug than the used
-  one — a live credit failing at the wrong terminal — and it should lead this
-  work rather than follow it. **Nobody has checked the device.** This is the one
-  genuine blocker.
-- **Can an expired credit be honoured with a manager override?** The listing
-  needs to know whether `expired` means *dead* or *ask someone*. It also decides
-  whether the expired filter is a report or a worklist.
-- **Should a course see every course's credits by default,** or its own first?
-  Showing everything is what makes the cross-course case answerable; a shop may
-  reasonably want its own numbers first.
-- **Which of A, B or C** — and it is worth noting they are not exclusive. A's
-  never-empty default could ship with C's overlay for the deep case.
+</Prose>
+</Section>
+
+</DocPage>

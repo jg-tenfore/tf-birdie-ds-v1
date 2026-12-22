@@ -1,0 +1,41 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { Banner, DocButton, DocLink, DocPage, Pill, Section } from "../../docs-kit/docs-kit";
+import { ChangeCards } from "../../reviews/change-cards";
+import { AREAS, CHANGES } from "./nov2-changes";
+
+<Meta title="Reviews/Nov 2 – Bay sheet for Cody/Before and after" />
+
+<DocPage>
+
+<Banner
+    eyebrow="Review · Nov 2 and Nov 3, 2026"
+    title="Before and after"
+    pills={
+        <>
+            <Pill tone="brand">{CHANGES.length} changes</Pill>
+            <Pill>Nov 2 review</Pill>
+            <Pill>Nov 3 check-in</Pill>
+            <Pill>Found while shooting</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to="reviews-nov-2-bay-sheet-for-cody-screens--ribbon">Open the screens</DocButton>
+            <DocLink to="reviews-nov-2-bay-sheet-for-cody-summary--overview">Summary</DocLink>
+            <DocLink to="reviews-nov-2-bay-sheet-for-cody-nov-3-follow-up--overview">Nov 3 follow-up</DocLink>
+            <DocLink to="reviews-oct-30-bay-sheet-summary--overview">Oct 30, the first build</DocLink>
+        </>
+    }
+>
+    Every change to the bay sheet from the Nov 2 review with Weston and Cody and the Nov 3 check-in with Weston, in the order they were
+    made. <b>Before</b> is the Oct 30 build; <b>After</b> is the sheet as it stands. The Oct 30 stories render today’s components, so a
+    before is a picture only where a story was kept for it (Option B, the 420 panel); elsewhere it is a sentence. Click a picture to open
+    the story.
+</Banner>
+
+<Section title="Change by change">
+    <ChangeCards changes={CHANGES} areas={AREAS} />
+</Section>
+
+</DocPage>

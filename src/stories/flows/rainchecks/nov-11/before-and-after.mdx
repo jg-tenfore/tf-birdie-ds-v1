@@ -1,0 +1,38 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+import { Banner, DocButton, DocLink, DocPage, Pill, Section } from "../../../docs-kit/docs-kit";
+import { ChangeCards } from "../../../reviews/change-cards";
+import { CHANGES } from "./changes";
+
+<Meta title="Reviews/Nov 11 – Rainchecks, the opening default/Before and after" />
+
+<DocPage>
+
+<Banner
+    eyebrow="Review · Nov 11, 2026"
+    title="Before and after"
+    pills={
+        <>
+            <Pill tone="brand">{CHANGES.length} options</Pill>
+            <Pill>Nov 11 call</Pill>
+            <Pill tone="mint">Option B chosen Nov 12</Pill>
+        </>
+    }
+    actions={
+        <>
+            <DocButton to="reviews-nov-11-rainchecks-the-opening-default-1-the-opening-default--side-by-side">The three, side by side</DocButton>
+            <DocLink to="reviews-nov-11-rainchecks-the-opening-default-summary--overview">Summary</DocLink>
+            <DocLink to="reviews-nov-12-rainchecks-the-settled-screen-summary--overview">Nov 12, the answer</DocLink>
+        </>
+    }
+>
+    The two answers drawn on Nov 11, each against the screen as it ships. <b>Before</b> is the Aug 31 issue screen, which opens with every
+    player ticked; <b>After</b> is each option. The entire change is which boxes are already ticked when the screen opens. Weston chose
+    Option B on Nov 12. Click a picture to open the story.
+</Banner>
+
+<Section title="Option by option">
+    <ChangeCards changes={CHANGES} />
+</Section>
+
+</DocPage>
