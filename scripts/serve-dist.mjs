@@ -98,8 +98,11 @@ server.listen(PORT, () => {
      * would make a failure hard to attribute.
      */
     const suites = [
-        ["scripts/smoke-test.mjs", `${base}prototype/`],
-        ["scripts/smoke-test-mobile.mjs", `${base}prototype/mobile.html`],
+        // `?embed=1` is the app alone: these two test the app, not the device stage around it.
+        ["scripts/smoke-test.mjs", `${base}prototype/?embed=1`],
+        ["scripts/smoke-test-mobile.mjs", `${base}prototype/mobile.html?embed=1`],
+        // The stage every prototype page opens on: the device frame and the presenter's panel.
+        ["scripts/smoke-test-presenter.mjs", `${base}prototype/`],
     ];
 
     const run = (index) => {

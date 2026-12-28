@@ -1,6 +1,11 @@
 import { chromium } from "playwright";
 
-const BASE = process.env.SMOKE_URL ?? "http://localhost:8098/tf-birdie-ds-v1/prototype/";
+/**
+ * `?embed=1` is the app alone. Without it the page is the device stage, with the app in a frame
+ * (`app/src-presenter/`). This suite tests the app, so it opens the app. The stage has its own
+ * suite in `smoke-test-presenter.mjs`.
+ */
+const BASE = process.env.SMOKE_URL ?? "http://localhost:8098/tf-birdie-ds-v1/prototype/?embed=1";
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
 

@@ -1,11 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import ReplayIcon from "@mui/icons-material/Replay";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import CssBaseline from "@mui/material/CssBaseline";
-import ListSubheader from "@mui/material/ListSubheader";
 import MenuItem from "@mui/material/MenuItem";
 import Select from "@mui/material/Select";
 import { ThemeProvider } from "@mui/material/styles";
@@ -28,12 +27,16 @@ import {
     roomCounts,
 } from "@/components/concepts/tables-dec-22/tables-data";
 import { TablesScreen } from "@/components/concepts/tables-dec-22/tables-screen";
-import { MobileFrameSize } from "@/components/mobile/mobile-shell";
 import { appReplicaTheme } from "@/theme/app-replica-theme";
 import { birdieTheme } from "@/theme/birdie-theme";
 import { brand, neutral } from "@/theme/tokens";
 
-import { type DeviceForm, type DeviceProfile, deviceFor, findDevice, formatSize, groupedDevices } from "./devices";
+import { embedHref, isEmbed } from "../src-presenter/device-choice";
+import { DevicePresenter } from "../src-presenter/device-presenter";
+import { DeviceStage } from "../src-presenter/device-stage";
+import { DEFAULT_DEVICE, type DeviceForm, device } from "../src-presenter/devices";
+import { PhoneFrameFromWindow } from "../src-presenter/phone-frame";
+import { usePrototypeDevice } from "../src-presenter/use-prototype-device";
 
 /**
  * **The tables prototypes.** The new tables experience for Birdie V1 and nothing else, as two
@@ -47,22 +50,20 @@ import { type DeviceForm, type DeviceProfile, deviceFor, findDevice, formatSize,
  * Neither has a PIN, a store or routes. Both mount the components the Dec 22 review stories mount
  * (`src/components/concepts/tables-dec-22/`), so the prototype and the review cannot drift.
  *
- * The bar has two dropdowns at its right end:
+ * The bar's dropdown, at the far right, is the **Scope**. **V1 scope** draws only what an open
+ * order already carries. **V2 scope** is where the path ends: every status Birdie V2's floor has,
+ * and Move, bookings and out of service. Still drawn in V1.
  *
- *  - **Device**, the hardware the screen is laid out on (`devices.ts`, the list Birdie V2 uses).
- *    A device of the other kind opens the other page on it.
- *  - **Scope**, at the far right. **V1 scope** draws only what an open order already carries.
- *    **V2 scope** is where the path ends: every status Birdie V2's floor has, and Move, bookings
- *    and out of service. Still drawn in V1.
+ * The **device** is chosen the way it is on every other prototype here and in Birdie V2: the
+ * presenter's panel, floating in the bottom right corner (`app/src-presenter/`). A device of the
+ * other kind opens the other page on it.
  *
  * Everything on screen is in the address (`?view=`, `?scope=`, `?device=`), so a link opens the
  * same thing.
  *
- * Each page is two things. With no `embed` in the address it is the bar and a device frame. The
- * frame is an iframe on the same page with `embed=1`, which is the screen alone. An iframe rather
- * than a scaled box because the V1 shell is `100vh` tall and its drawers and menus are portals:
- * they need a real viewport the size of the device to stay inside it. It is scaled down to fit
- * the window and never up, so type and touch sizes are never shown bigger than they are.
+ * Each page is two things. With no `embed` in the address it is the bar and the device stage. The
+ * stage's frame is an iframe on the same page with `embed=1`, which is the screen alone (see
+ * `device-stage.tsx` for why an iframe).
  */
 
 type View = "floor" | "builder";
@@ -102,7 +103,6 @@ const isScope = (v: string | null): v is Scope => SCOPES.some((x) => x.id === v)
 interface Address {
     view: View;
     scope: Scope;
-    device: DeviceProfile;
 }
 
 const readAddress = (form: DeviceForm) => {
@@ -110,23 +110,21 @@ const readAddress = (form: DeviceForm) => {
     const view = q.get("view");
     const scope = q.get("scope");
     return {
-        embed: q.get("embed") === "1",
+        embed: isEmbed(window.location.search),
         /** The phone list used to be a third view of the tablet page. Its links go to the handheld page. */
         oldPhoneLink: form === "tablet" && view === "phone",
         view: isView(view) ? view : "floor",
         scope: isScope(scope) ? scope : "v1",
-        device: deviceFor(form, q.get("device")),
     } as const;
 };
 
-/** A page of this prototype, relative to the one that is open, so it holds on the dev server and on Pages. */
-const address = (form: DeviceForm, { view, scope, device }: Address, embed = false) => {
-    const q = new URLSearchParams();
-    if (embed) q.set("embed", "1");
-    if (form === "tablet") q.set("view", view);
-    q.set("scope", scope);
-    q.set("device", device.id);
-    return new URL(`${FILE[form]}?${q.toString()}`, window.location.href).toString();
+/** This page's address with the view and the scope on screen. The device and the rest are kept. */
+const withScreen = (form: DeviceForm, { view, scope }: Address) => {
+    const url = new URL(window.location.href);
+    if (form === "tablet") url.searchParams.set("view", view);
+    else url.searchParams.delete("view");
+    url.searchParams.set("scope", scope);
+    return url.toString();
 };
 
 /** The review this prototype belongs to. Storybook is another server in dev and a sibling folder on Pages. */
@@ -187,13 +185,13 @@ const Phone = ({ scope }: { scope: Scope }) =>
     scope === "v1" ? <PhoneTablesFlow tables={lunch()} scope="jan22" /> : <PhoneTablesFlow tables={v2Tables()} scope="later" />;
 
 /** The screen alone, in the replica theme, filling the frame it is given. */
-const Screen = ({ form, view, scope, device }: Address & { form: DeviceForm }) => (
+const Screen = ({ form, view, scope }: Address & { form: DeviceForm }) => (
     <ThemeProvider theme={appReplicaTheme}>
         <CssBaseline />
         {form === "handheld" ? (
-            <MobileFrameSize.Provider value={device.viewport}>
+            <PhoneFrameFromWindow>
                 <Phone scope={scope} />
-            </MobileFrameSize.Provider>
+            </PhoneFrameFromWindow>
         ) : view === "builder" ? (
             <Builder scope={scope} />
         ) : (
@@ -207,76 +205,25 @@ const Screen = ({ form, view, scope, device }: Address & { form: DeviceForm }) =
 /** Tall enough for the target theme's 56dp field, so the bar's controls keep the touch floor. */
 const BAR = 72;
 
-/** The device, at the size its browser lays out at, scaled down to fit whatever room the window leaves. Never up. */
-const Device = ({ form, at, run, onScale }: { form: DeviceForm; at: Address; run: number; onScale: (scale: number) => void }) => {
-    const { width, height } = at.device.viewport;
-    const room = useRef<HTMLDivElement>(null);
-    const [scale, setScale] = useState(1);
-
-    useLayoutEffect(() => {
-        const el = room.current;
-        if (!el) return;
-        const fit = () => {
-            if (el.clientWidth <= 0 || el.clientHeight <= 0) return;
-            setScale(Math.min(1, el.clientWidth / width, el.clientHeight / height));
-        };
-        fit();
-        const watch = new ResizeObserver(fit);
-        watch.observe(el);
-        return () => watch.disconnect();
-    }, [width, height]);
-
-    useEffect(() => onScale(scale), [scale, onScale]);
-
-    return (
-        <Box ref={room} sx={{ flex: 1, minWidth: 0, minHeight: 0, display: "grid", placeItems: "center", overflow: "hidden" }}>
-            <Box
-                sx={{
-                    width: width * scale,
-                    height: height * scale,
-                    borderRadius: `${Math.round((form === "handheld" ? 24 : 10) * scale)}px`,
-                    overflow: "hidden",
-                    boxShadow: `0 0 0 1px ${neutral[300]}, 0 12px 32px rgba(16, 24, 40, 0.14)`,
-                    bgcolor: "#fff",
-                }}
-            >
-                <iframe
-                    key={`${at.view}-${at.scope}-${at.device.id}-${run}`}
-                    title={`${at.device.label}, ${at.scope === "v1" ? "V1 scope" : "V2 scope"}`}
-                    src={address(form, at, true)}
-                    style={{ width, height, border: 0, display: "block", transform: `scale(${scale})`, transformOrigin: "0 0" }}
-                />
-            </Box>
-        </Box>
-    );
-};
-
 const barButton = { height: 48, px: 1.5, gap: 0.75, borderRadius: "8px", fontSize: 14, flexShrink: 0, whiteSpace: "nowrap" } as const;
 
 const Chrome = ({ form }: { form: DeviceForm }) => {
     const start = readAddress(form);
-    const [at, setAt] = useState<Address>({ view: start.view, scope: start.scope, device: start.device });
+    const [at, setAt] = useState<Address>({ view: start.view, scope: start.scope });
     const [run, setRun] = useState(0);
     const [scale, setScale] = useState(1);
+    const d = usePrototypeDevice(form, FILE);
 
     // The address always says what is on screen, so a link to this page opens the same thing.
     useEffect(() => {
-        window.history.replaceState(null, "", address(form, at));
+        const next = withScreen(form, at);
+        if (next !== window.location.href) window.history.replaceState(window.history.state, "", next);
     }, [form, at]);
 
-    const pickDevice = (id: string) => {
-        const next = findDevice(id);
-        if (!next || next.id === at.device.id) return;
-        // A device of the other kind is the other page, on that device, in the same scope.
-        if (next.form !== form) window.location.assign(address(next.form, { ...at, view: "floor", device: next }));
-        else setAt((was) => ({ ...was, device: next }));
-    };
-
-    const { device, scope } = at;
+    const { scope } = at;
     const caption = form === "handheld" ? HANDHELD_CAPTION[scope] : TABLET_CAPTION[at.view][scope];
-    const hardware = device.physical ? `${device.diagonal} · ${formatSize(device.physical)} px` : "Design canvas, not hardware";
-    const laidOut = `${formatSize(device.viewport)}${device.pixelRatio > 1 ? ` @${device.pixelRatio}×` : ""}`;
-    const shown = scale < 0.999 ? `${Math.round(scale * 100)}%, scaled to fit` : "100%";
+    // A new view, a new scope or Start over reloads the screen. A new device only resizes it.
+    const src = embedHref(withScreen(form, at));
 
     return (
         <ThemeProvider theme={birdieTheme} defaultMode="light">
@@ -339,34 +286,6 @@ const Chrome = ({ form }: { form: DeviceForm }) => {
 
                     <Select
                         size="small"
-                        value={device.id}
-                        onChange={(e) => pickDevice(e.target.value)}
-                        renderValue={() => device.shortLabel}
-                        inputProps={{ "aria-label": "Device" }}
-                        sx={{ width: 184, flexShrink: 0, fontSize: 15, fontWeight: 700 }}
-                    >
-                        {groupedDevices().flatMap((g) => [
-                            <ListSubheader key={g.group} sx={{ fontSize: 12, lineHeight: "32px", letterSpacing: "0.04em" }}>
-                                {g.label.toUpperCase()}
-                            </ListSubheader>,
-                            ...g.devices.map((d) => (
-                                <MenuItem key={d.id} value={d.id} sx={{ display: "block", py: 1, minHeight: 48 }}>
-                                    <Typography sx={{ fontSize: 14, fontWeight: 700 }}>{d.label}</Typography>
-                                    <Typography sx={{ fontSize: 13, color: neutral[500] }}>
-                                        {formatSize(d.viewport)}
-                                        {d.form === form
-                                            ? ""
-                                            : d.form === "handheld"
-                                              ? " · opens the handheld prototype"
-                                              : " · opens the tablet prototype"}
-                                    </Typography>
-                                </MenuItem>
-                            )),
-                        ])}
-                    </Select>
-
-                    <Select
-                        size="small"
                         value={scope}
                         onChange={(e) => setAt((was) => ({ ...was, scope: e.target.value as Scope }))}
                         renderValue={(v) => SCOPES.find((s) => s.id === v)?.label}
@@ -399,15 +318,31 @@ const Chrome = ({ form }: { form: DeviceForm }) => {
                         {scope === "v1" ? "V1 SCOPE" : "V2 SCOPE"}
                     </Box>
                     <Typography sx={{ fontSize: 14, color: neutral[700], flex: 1, minWidth: 0 }}>{caption}</Typography>
-                    <Typography data-device-readout sx={{ fontSize: 13, color: neutral[500], whiteSpace: "nowrap" }}>
-                        {hardware} · laid out at {laidOut} · shown at {shown}
-                    </Typography>
                 </Box>
 
-                <Box sx={{ flex: 1, minHeight: 0, display: "flex", px: 2, pb: 2 }}>
-                    <Device form={form} at={at} run={run} onScale={setScale} />
-                </Box>
+                <DeviceStage
+                    key={`${at.view}-${at.scope}-${run}`}
+                    deviceId={d.deviceId}
+                    fit={d.fit}
+                    src={src}
+                    title={`Tables for Birdie V1 on ${device(d.deviceId).label}, ${scope === "v1" ? "V1 scope" : "V2 scope"}`}
+                    onScale={setScale}
+                    margin={form === "handheld" ? 24 : 16}
+                />
             </Box>
+            {!d.hidden && (
+                <DevicePresenter
+                    form={form}
+                    deviceId={d.deviceId}
+                    onChange={d.setDevice}
+                    onSwitchApp={d.switchApp}
+                    fit={d.fit}
+                    onFit={d.setFit}
+                    scale={scale}
+                    version="Tables for V1"
+                    badge="Tables"
+                />
+            )}
         </ThemeProvider>
     );
 };
@@ -416,9 +351,12 @@ export const TablesPrototype = ({ form }: { form: DeviceForm }) => {
     const at = readAddress(form);
 
     if (at.oldPhoneLink) {
-        window.location.replace(address("handheld", { view: "floor", scope: at.scope, device: deviceFor("handheld", null) }));
+        const url = new URL(FILE.handheld, window.location.href);
+        url.searchParams.set("scope", at.scope);
+        url.searchParams.set("device", DEFAULT_DEVICE.handheld);
+        window.location.replace(url.toString());
         return null;
     }
 
-    return at.embed ? <Screen form={form} view={at.view} scope={at.scope} device={at.device} /> : <Chrome form={form} />;
+    return at.embed ? <Screen form={form} view={at.view} scope={at.scope} /> : <Chrome form={form} />;
 };

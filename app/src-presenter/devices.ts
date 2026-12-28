@@ -1,7 +1,7 @@
 import { devices as canvases } from "@/theme/tokens";
 
 /**
- * The hardware the tables prototype can be shown on.
+ * The hardware the prototypes can be shown on.
  *
  * The list, the sizes and the way a device is simulated come from Birdie V2
  * (`tf-birdie-ds-v2/src/pos/devices.ts`), so the two products are checked
@@ -18,6 +18,7 @@ import { devices as canvases } from "@/theme/tokens";
  * No React in this file.
  */
 
+/** Which app a device runs: the counter terminal, or the phone app on a handheld. */
 export type DeviceForm = "tablet" | "handheld";
 export type DeviceGroup = "terminal" | "handheld" | "canvas";
 
@@ -26,8 +27,14 @@ export interface Size {
     height: number;
 }
 
+export const DEVICE_IDS = ["clover-mini", "large-display", "quest-handheld", "clover-flex", "phone-canvas"] as const;
+
+export type DeviceId = (typeof DEVICE_IDS)[number];
+
+export const isDeviceId = (v: unknown): v is DeviceId => typeof v === "string" && (DEVICE_IDS as readonly string[]).includes(v);
+
 export interface DeviceProfile {
-    id: string;
+    id: DeviceId;
     label: string;
     shortLabel: string;
     form: DeviceForm;
@@ -39,6 +46,8 @@ export interface DeviceProfile {
     /** The viewport the app lays out at. The frame is this size. */
     viewport: Size;
     pixelRatio: number;
+    /** The aspect ratio, written the way people say it. */
+    aspect: string;
     note: string;
 }
 
@@ -59,7 +68,8 @@ export const DEVICES: readonly DeviceProfile[] = [
         physical: { width: 1280, height: 800 },
         viewport: { width: 1280, height: 800 },
         pixelRatio: 1,
-        note: "The counter terminal, and the size every V1 tablet screen was drawn at.",
+        aspect: "16:10",
+        note: "The counter terminal, and the size every V1 tablet screen was drawn at. The tablet prototypes open on it.",
     },
     {
         id: "large-display",
@@ -71,7 +81,8 @@ export const DEVICES: readonly DeviceProfile[] = [
         physical: { width: 1920, height: 1080 },
         viewport: { width: 1920, height: 1080 },
         pixelRatio: 1,
-        note: "An all-in-one counter display. The extra room should go to the room and the panel, not to bigger controls.",
+        aspect: "16:9",
+        note: "An all-in-one counter display. The extra room should go to more rows, more tiles and wider panels, not to bigger controls.",
     },
     {
         id: "quest-handheld",
@@ -83,7 +94,8 @@ export const DEVICES: readonly DeviceProfile[] = [
         physical: { width: 720, height: 1600 },
         viewport: { width: 360, height: 800 },
         pixelRatio: 2,
-        note: "The handheld staff carry. 42px narrower than the canvas the phone screens were drawn on.",
+        aspect: "9:20",
+        note: "The handheld staff carry, and what the phone prototypes open on. 42px narrower than the canvas the phone screens were drawn on.",
     },
     {
         id: "clover-flex",
@@ -95,11 +107,12 @@ export const DEVICES: readonly DeviceProfile[] = [
         physical: { width: 720, height: 1440 },
         viewport: { width: 360, height: 720 },
         pixelRatio: 2,
+        aspect: "1:2",
         note: "The card-reader handheld, and the shortest screen: 80px less height than the Quest. Sheets and pinned buttons break here first.",
     },
     {
         id: "phone-canvas",
-        label: "Phone canvas · 402×797",
+        label: "Design canvas · phone 402×797",
         shortLabel: "Phone canvas",
         form: "handheld",
         group: "canvas",
@@ -107,26 +120,37 @@ export const DEVICES: readonly DeviceProfile[] = [
         physical: null,
         viewport: { width: canvases.mobile.width, height: canvases.mobile.height },
         pixelRatio: 1,
+        aspect: "≈ 1:1.98",
         note: "Not hardware. The frame every V1 phone screen was designed on.",
     },
 ];
 
+const BY_ID = new Map(DEVICES.map((d) => [d.id, d]));
+
+export const device = (id: DeviceId): DeviceProfile => BY_ID.get(id) as DeviceProfile;
+
 /** What each prototype opens on: the terminal V1 was drawn for, and the handheld staff carry. */
-export const DEFAULT_DEVICE: Record<DeviceForm, string> = { tablet: "clover-mini", handheld: "quest-handheld" };
+export const DEFAULT_DEVICE: Record<DeviceForm, DeviceId> = { tablet: "clover-mini", handheld: "quest-handheld" };
 
-export const findDevice = (id: string | null | undefined): DeviceProfile | undefined => DEVICES.find((d) => d.id === id);
-
-/** The device for an app: the one asked for when it is of that app's form, otherwise the app's default. */
-export const deviceFor = (form: DeviceForm, id: string | null | undefined): DeviceProfile => {
-    const asked = findDevice(id);
-    return asked && asked.form === form ? asked : (findDevice(DEFAULT_DEVICE[form]) as DeviceProfile);
-};
-
+/** The devices in dropdown order, grouped. */
 export const groupedDevices = () =>
-    (Object.keys(DEVICE_GROUP_LABELS) as DeviceGroup[]).map((group) => ({
-        group,
-        label: DEVICE_GROUP_LABELS[group],
-        devices: DEVICES.filter((d) => d.group === group),
-    }));
+    (Object.keys(DEVICE_GROUP_LABELS) as DeviceGroup[])
+        .map((group) => ({ group, label: DEVICE_GROUP_LABELS[group], devices: DEVICES.filter((d) => d.group === group) }))
+        .filter((g) => g.devices.length > 0);
 
+/** `1280×800`. */
 export const formatSize = ({ width, height }: Size) => `${width}×${height}`;
+
+/**
+ * The scale that fits a frame inside a box, never above 1: a device blown up
+ * past its real size stops showing the type sizes and touch targets under
+ * review. A box that holds the frame at 1:1 shows it at 1:1, even when the
+ * margin would not fit as well.
+ */
+export function fitScale(frame: Size, box: Size, margin = 0): number {
+    const w = box.width - margin * 2;
+    const h = box.height - margin * 2;
+    if (w <= 0 || h <= 0) return 1;
+    if (box.width >= frame.width && box.height >= frame.height) return 1;
+    return Math.min(1, w / frame.width, h / frame.height);
+}

@@ -21,6 +21,10 @@ import { brand, fontFamily, neutral, radius } from "../theme/tokens";
  *    `http://localhost:5181`.
  *
  * They open in a new tab: a same-frame link would load the whole POS inside the docs iframe.
+ *
+ * Every prototype page opens on a **device stage** (`app/src-presenter/`): the app in a device
+ * frame, with the presenter's device panel in the corner. `?device=` picks the device and
+ * `?presenter=0` hides the panel. Both go in the query, before the `#/route`.
  */
 
 /* ------------------------------------------------------------------ surfaces */
@@ -41,7 +45,7 @@ export const SURFACES = {
         app: "tablet",
         version: "v1",
         label: "V1 tablet",
-        device: "Counter terminal, 1280×800 landscape",
+        device: "Counter terminal, opens on the Clover Mini at 1280×800",
         detail: "The counter terminal as it ships today, frozen so V2 can be diffed against it. PIN: any four digits.",
     },
     "v1-mobile": {
@@ -50,7 +54,7 @@ export const SURFACES = {
         app: "mobile",
         version: "v1",
         label: "V1 handheld",
-        device: "Handheld, 402×797 portrait",
+        device: "Handheld, opens on the Quest at 360×800",
         detail: "The same app laid out for a phone held in one hand. Same PIN, same store, same routes as the V1 tablet.",
     },
     "v2-tablet": {
@@ -59,7 +63,7 @@ export const SURFACES = {
         app: "tablet",
         version: "v2",
         label: "V2 tablet",
-        device: "Counter terminal, 1280×800 landscape",
+        device: "Counter terminal, opens on the Clover Mini at 1280×800",
         detail: "Where new work lands: the bay sheet rebuilt (every dialog has an address), plus Clinics, Memberships and Refunds.",
     },
     "v2-mobile": {
@@ -68,7 +72,7 @@ export const SURFACES = {
         app: "mobile",
         version: "v2",
         label: "V2 handheld",
-        device: "Handheld, 402×797 portrait",
+        device: "Handheld, opens on the Quest at 360×800",
         detail: "The V2 build on the handheld.",
     },
     site: {
@@ -413,8 +417,8 @@ export function PrototypeLinks({ app }: { app?: PrototypeApp } = {}) {
 const LAUNCH_GROUPS: { title: string; spec: string; body: string; links: { to: PrototypeSurfaceId; label: string }[] }[] = [
     {
         title: "Tablet",
-        spec: "Counter terminal, 1280×800 landscape",
-        body: "The POS at the counter: register, tee sheet, court and bay sheets, the restaurant, operations.",
+        spec: "Clover Mini 1280×800, or the 21.5″ large display",
+        body: "The POS at the counter: register, tee sheet, court and bay sheets, the restaurant, operations. Pick the device from the panel in the bottom right corner.",
         links: [
             { to: "v1-tablet", label: "Open V1" },
             { to: "v2-tablet", label: "Open V2" },
@@ -422,8 +426,8 @@ const LAUNCH_GROUPS: { title: string; spec: string; body: string; links: { to: P
     },
     {
         title: "Handheld",
-        spec: "Phone, 402×797 portrait",
-        body: "The same app, the same store and the same routes, laid out for one hand.",
+        spec: "Quest 360×800, Clover Flex 360×720, or the 402×797 canvas",
+        body: "The same app, the same store and the same routes, laid out for one hand. Pick the handheld from the same panel.",
         links: [
             { to: "v1-mobile", label: "Open V1" },
             { to: "v2-mobile", label: "Open V2" },

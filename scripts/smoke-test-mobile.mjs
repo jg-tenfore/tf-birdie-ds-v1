@@ -12,9 +12,13 @@ import { chromium } from "playwright";
  * The viewport is the device: 402x797, the same canvas the Storybook `Mobile
  * Screens` category is drawn against. A test at desktop width would pass on
  * layouts that overflow on the hardware.
+ *
+ * `?embed=1` is the app alone, which takes its frame from the window. Without
+ * it the page is the device stage (`app/src-presenter/`), which has its own
+ * suite in `smoke-test-presenter.mjs`.
  */
 
-const BASE = process.env.SMOKE_URL ?? "http://localhost:8098/tf-birdie-ds-v1/prototype/mobile.html";
+const BASE = process.env.SMOKE_URL ?? "http://localhost:8098/tf-birdie-ds-v1/prototype/mobile.html?embed=1";
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 402, height: 797 } });
 
