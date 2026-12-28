@@ -63,7 +63,7 @@ import { DevicePair, DeviceTable } from "./start-parts";
 <div style={{ fontSize: 14, lineHeight: "22px" }}>
   <Bullets
     items={[
-      ["In the prototype,", "the app fills the browser window. For a true read, size the window to 1280×800, or use the browser’s device toolbar at 402×797 for the handheld."],
+      ["In the prototype,", <>the app sits in a device frame at the device’s own size: the Clover Mini at 1280×800 for the terminal, the Quest handheld at 360×800 for the phone. The pill in the bottom right corner picks another device, and <Code>?device=</Code> in the address carries it in a link.</>],
       ["Same paths on both.", <>A deep link like <Code>#/teesheet</Code> is the same screen on the tablet and the handheld.</>],
     ]}
   />
